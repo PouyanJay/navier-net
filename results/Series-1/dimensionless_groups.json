@@ -1,0 +1,60 @@
+{
+  "experiment": {
+    "name": "highest_t",
+    "fluid": "FC-72",
+    "T_sat_C": 56.6,
+    "q_wall_W_cm2": 2.0,
+    "flow_rate_mL_hr": 5.0,
+    "channel_width_um": 291.0,
+    "channel_height_um": 150.0,
+    "dt_frame_ms": 0.5,
+    "flow_direction": "right_to_left",
+    "n_frames_raw": 12,
+    "n_frames_usable": 12,
+    "n_frames_event": 12,
+    "excluded_frames": [
+      12
+    ],
+    "notes": "Frame 11 is truncated by the field-of-view edge (masked via imaging.truncated_cols); frame 12 belongs to the next ebullition cycle and is excluded. Inlet temperature is uncertain (~55 C at the ceiling) and is treated as an inverse unknown in Stage B."
+  },
+  "fluid": {
+    "name": "FC-72",
+    "T_sat_C": 56.6,
+    "rho_l": 1601.6,
+    "rho_v": 13.39,
+    "mu_l": 0.000446,
+    "mu_v": 1.2e-05,
+    "k_l": 0.0522,
+    "k_v": 0.0124,
+    "cp_l": 1101.5,
+    "cp_v": 885.0,
+    "sigma": 0.00835,
+    "h_lv": 84500.0
+  },
+  "scales": {
+    "L_ref_um": 300.0,
+    "U_ref": 0.2
+  },
+  "groups": {
+    "Dh_um": 197.95918367346937,
+    "U_in_m_s": 0.03181876034109712,
+    "u_inlet_star": 0.15909380170548557,
+    "t_ref_ms": 1.4999999999999998,
+    "t_star_per_frame": 0.33333333333333337,
+    "Re": 215.4618834080717,
+    "Re_in": 22.619245339723665,
+    "We": 2.301700598802395,
+    "Ca": 0.010682634730538923,
+    "Bond": 0.0731209401276913,
+    "Pr": 9.411283524904213,
+    "Pe": 2027.772873563218,
+    "Ja_per_5K": 0.0651775147928994,
+    "dT_ref": 28.73563218390804,
+    "Ja": 0.37458341834999653,
+    "q_wall_star": 0.003945215021020741,
+    "rho_ratio": 119.61165048543688,
+    "mu_ratio": 37.166666666666664,
+    "hele_shaw": 0.2227772227772228,
+    "bretherton_film_um": 4.874742139843807
+  }
+}
