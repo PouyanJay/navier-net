@@ -1,0 +1,30 @@
+[2026-08-07 19:12:18,649][naviernet.cli][INFO] - run_name=film-t0-smoke dataset=Series-1 stage=train
+[2026-08-07 19:12:18,649][naviernet.cli][INFO] - output dir: ../naviernet/outputs/film-t0-smoke
+[2026-08-07 19:12:18,652][naviernet.pipeline][INFO] - === stage: train ===
+[2026-08-07 19:12:18,678][naviernet.training][INFO] - front geometry on: root (x*=0.7493, y*=0.4877), nose from x*=2.5912 at rate 0.896, w0=0.4550
+[2026-08-07 19:12:19,017][naviernet.training][INFO] - training steps 1-600 on cpu
+[2026-08-07 19:12:19,108][naviernet.training][INFO] - step     1 | lr=2.00e-03 | data=2.00e-01 vof=2.85e-01 div=4.18e-02 src=1.16e-03 bc=3.63e-02 darcy=1.03e-01 kinematic=3.10e-02 laplace=3.34e+00 film=1.34e-04 film_depletion=7.73e-05 energy=6.63e-01 film_source=1.03e+01
+[2026-08-07 19:12:25,709][naviernet.training][INFO] - step   101 | Stage-B physics engaged (darcy, kinematic, laplace, film, film_depletion, energy, film_source)
+[2026-08-07 19:12:38,925][naviernet.training][INFO] - step   300 | lr=2.00e-03 | data=8.54e-03 vof=1.67e-01 div=2.75e-01 src=1.13e-01 bc=9.56e-03 darcy=3.52e-02 kinematic=2.12e-02 laplace=2.05e-01 film=1.42e-05 film_depletion=1.38e-05 energy=2.29e-01 film_source=2.96e-01
+[2026-08-07 19:12:52,133][naviernet.training][INFO] - step   500 | rebalanced weights: data=10 vof=0.785 div=0.644 src=0.1 bc=5.11 darcy=1.55 kinematic=2.95 laplace=1 film=1 film_depletion=1 energy=2.17 film_source=1
+[2026-08-07 19:12:58,764][naviernet.training][INFO] - step   600 | lr=2.00e-03 | data=6.01e-03 vof=5.33e-02 div=1.99e-01 src=6.04e-02 bc=2.54e-03 darcy=1.83e-02 kinematic=6.21e-03 laplace=1.87e-01 film=3.17e-06 film_depletion=1.56e-06 energy=7.84e-02 film_source=1.43e-01
+[2026-08-07 19:12:58,770][naviernet.training][INFO] - checkpoint written to ../naviernet/outputs/film-t0-smoke/checkpoints/ckpt.pt (600 steps total)
+[2026-08-07 19:17:01,601][naviernet.cli][INFO] - run_name=film-t0-smoke dataset=Series-1 stage=evaluate
+[2026-08-07 19:17:01,601][naviernet.cli][INFO] - output dir: ../naviernet/outputs/film-t0-smoke
+[2026-08-07 19:17:01,604][naviernet.pipeline][INFO] - === stage: evaluate ===
+[2026-08-07 19:17:01,634][naviernet.training][INFO] - front geometry on: root (x*=0.7438, y*=0.4904), nose from x*=2.5912 at rate 0.896, w0=0.4550
+[2026-08-07 19:17:01,815][naviernet.evaluation][INFO] - trajectory written to ../naviernet/outputs/film-t0-smoke/trajectory.json
+[2026-08-07 19:17:02,169][naviernet.front_kinematics][INFO] - front-velocity report written to ../naviernet/outputs/film-t0-smoke/front_velocity.json
+[2026-08-07 19:17:02,220][naviernet.evaluation][INFO] - IoU per frame: {1: 0.903, 2: 0.924, 3: 0.932, 4: 0.933, 5: 0.933, 6: 0.937, 7: 0.933, 8: 0.944, 9: 0.948, 10: 0.936, 11: 0.903}
+[2026-08-07 19:17:02,220][naviernet.evaluation][INFO] - holdout frame 6 IoU = 0.937 (never supervised)
+[2026-08-07 19:17:02,220][naviernet.evaluation][INFO] - inferred nose speed: 172 mm/s
+[2026-08-07 19:17:02,220][naviernet.evaluation][INFO] - metrics written to ../naviernet/outputs/film-t0-smoke/metrics.json
+[2026-08-08 00:16:26,255][naviernet.cli][INFO] - run_name=film-t0-smoke dataset=Series-1 stage=evaluate
+[2026-08-08 00:16:26,256][naviernet.cli][INFO] - output dir: ../naviernet/outputs/film-t0-smoke
+[2026-08-08 00:16:26,258][naviernet.pipeline][INFO] - === stage: evaluate ===
+[2026-08-08 00:16:26,286][naviernet.training][INFO] - front geometry on: root (x*=0.7493, y*=0.4877), nose from x*=2.5912 at rate 0.896, w0=0.4550
+[2026-08-08 00:16:26,508][naviernet.evaluation][INFO] - trajectory written to ../naviernet/outputs/film-t0-smoke/trajectory.json
+[2026-08-08 00:16:26,944][naviernet.front_kinematics][INFO] - front-velocity report written to ../naviernet/outputs/film-t0-smoke/front_velocity.json
+[2026-08-08 00:16:27,001][naviernet.evaluation][INFO] - IoU per frame: {1: 0.909, 2: 0.923, 3: 0.93, 4: 0.935, 5: 0.94, 6: 0.939, 7: 0.937, 8: 0.939, 9: 0.949, 10: 0.943, 11: 0.906}
+[2026-08-08 00:16:27,001][naviernet.evaluation][INFO] - inferred nose speed: 172 mm/s
+[2026-08-08 00:16:27,002][naviernet.evaluation][INFO] - metrics written to ../naviernet/outputs/film-t0-smoke/metrics.json

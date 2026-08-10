@@ -1,0 +1,22 @@
+[2026-08-07 19:35:12,174][naviernet.cli][INFO] - run_name=film-bench-base-s1 dataset=Series-1 stage=train
+[2026-08-07 19:35:12,174][naviernet.cli][INFO] - output dir: ~/Developer/personal/naviernet-film-bench/outputs/film-bench-base-s1
+[2026-08-07 19:35:12,176][naviernet.pipeline][INFO] - === stage: train ===
+[2026-08-07 19:35:12,237][naviernet.training][INFO] - front geometry on: root (x*=0.7493, y*=0.4877), nose from x*=2.5912 at rate 0.860, w0=0.4550
+[2026-08-07 19:35:12,690][naviernet.training][INFO] - training steps 1-3000 on cpu
+[2026-08-07 19:35:13,631][naviernet.training][INFO] - step     1 | lr=2.00e-03 | data=1.76e-01 vof=4.30e-01 div=4.24e-03 src=4.47e-04 bc=3.21e-02 darcy=1.85e-04 kinematic=3.67e-02 laplace=3.08e+00 energy=6.92e-01 evap=7.08e-01
+[2026-08-07 19:47:05,667][naviernet.training][INFO] - step  1000 | lr=1.00e-03 | data=2.50e-03 vof=3.56e-03 div=1.03e-03 src=1.72e-02 bc=6.23e-04 darcy=7.08e-03 kinematic=1.14e-04 laplace=3.61e+00 energy=1.17e+00 evap=8.09e-01
+[2026-08-07 19:53:03,417][naviernet.training][INFO] - step  1500 | rebalanced weights: data=10 vof=0.931 div=0.995 src=0.1 bc=3.43 darcy=1.1 kinematic=6.04 laplace=1 energy=0.518 evap=1
+[2026-08-07 19:53:04,149][naviernet.training][INFO] - step  1501 | Stage-B physics engaged (darcy, kinematic, laplace, energy, evap)
+[2026-08-07 19:59:03,847][naviernet.training][INFO] - step  2000 | lr=5.00e-04 | data=2.61e-03 vof=6.05e-03 div=2.74e-02 src=2.46e-02 bc=3.01e-04 darcy=5.81e+00 kinematic=9.96e-05 laplace=4.13e-02 energy=2.81e-01 evap=6.29e-02
+[2026-08-07 20:10:37,934][naviernet.training][INFO] - step  3000 | rebalanced weights: data=10 vof=1.38 div=0.667 src=0.1 bc=6.94 darcy=0.5 kinematic=45.6 laplace=1 energy=0.625 evap=1
+[2026-08-07 20:10:38,423][naviernet.training][INFO] - step  3000 | lr=2.50e-04 | data=2.25e-03 vof=6.00e-03 div=4.09e-02 src=2.92e-02 bc=1.65e-04 darcy=1.17e+01 kinematic=3.55e-05 laplace=2.50e-02 energy=2.64e-01 evap=6.09e-02
+[2026-08-07 20:10:38,447][naviernet.training][INFO] - checkpoint written to ~/Developer/personal/naviernet-film-bench/outputs/film-bench-base-s1/checkpoints/ckpt.pt (3000 steps total)
+[2026-08-07 20:10:39,895][naviernet.cli][INFO] - run_name=film-bench-base-s1 dataset=Series-1 stage=evaluate
+[2026-08-07 20:10:39,895][naviernet.cli][INFO] - output dir: ~/Developer/personal/naviernet-film-bench/outputs/film-bench-base-s1
+[2026-08-07 20:10:39,897][naviernet.pipeline][INFO] - === stage: evaluate ===
+[2026-08-07 20:10:39,931][naviernet.training][INFO] - front geometry on: root (x*=0.7493, y*=0.4877), nose from x*=2.5912 at rate 0.860, w0=0.4550
+[2026-08-07 20:10:40,240][naviernet.evaluation][INFO] - trajectory written to ~/Developer/personal/naviernet-film-bench/outputs/film-bench-base-s1/trajectory.json
+[2026-08-07 20:10:40,663][naviernet.front_kinematics][INFO] - front-velocity report written to ~/Developer/personal/naviernet-film-bench/outputs/film-bench-base-s1/front_velocity.json
+[2026-08-07 20:10:40,691][naviernet.evaluation][INFO] - IoU per frame: {1: 0.932, 2: 0.944, 3: 0.954, 4: 0.962, 5: 0.96, 6: 0.955, 7: 0.947, 8: 0.959, 9: 0.952, 10: 0.907, 11: 0.833}
+[2026-08-07 20:10:40,691][naviernet.evaluation][INFO] - inferred nose speed: 172 mm/s
+[2026-08-07 20:10:40,692][naviernet.evaluation][INFO] - metrics written to ~/Developer/personal/naviernet-film-bench/outputs/film-bench-base-s1/metrics.json
