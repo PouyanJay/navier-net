@@ -1,0 +1,168 @@
+dataset: Series-1
+run_name: run-20260806-122950
+datasets: []
+heldout_datasets: []
+stage: all
+experiment:
+  name: highest_t
+  fluid: ${fluid.name}
+  T_sat_C: ${fluid.T_sat_C}
+  q_wall_W_cm2: 2.0
+  flow_rate_mL_hr: 5.0
+  channel_width_um: 291.0
+  channel_height_um: 150.0
+  dt_frame_ms: 0.5
+  flow_direction: right_to_left
+  n_frames_raw: 12
+  n_frames_usable: 12
+  n_frames_event: 12
+  excluded_frames:
+  - 12
+  notes: Frame 11 is truncated by the field-of-view edge (masked via imaging.truncated_cols);
+    frame 12 belongs to the next ebullition cycle and is excluded. Inlet temperature
+    is uncertain (~55 C at the ceiling) and is treated as an inverse unknown in Stage
+    B.
+fluid:
+  name: FC-72
+  T_sat_C: 56.6
+  rho_l: 1601.6
+  rho_v: 13.39
+  mu_l: 0.000446
+  mu_v: 1.2e-05
+  k_l: 0.0522
+  k_v: 0.0124
+  cp_l: 1101.5
+  cp_v: 885.0
+  sigma: 0.00835
+  h_lv: 84500.0
+imaging:
+  wall_search_rows:
+  - 300
+  - 700
+  wall_margin_top: 3
+  wall_margin_bottom: 2
+  dark_thresh: 100
+  open_kernel: 9
+  close_kernel: 7
+  min_rim_hole_fraction: 0.05
+  contour_smooth_px: 5.0
+  truncated_cols: 60
+scales:
+  L_ref_um: 300.0
+  U_ref: 0.2
+model:
+  hidden: 112
+  layers: 6
+  fourier_feats: 80
+  fourier_scale: 3.0
+  alpha_eps: 0.05
+  nodewise_activation: true
+  fields:
+  - phi
+  - u
+  - v
+  - s
+  - T
+  - p
+  per_field:
+    p:
+      hidden: 149
+      layers: 8
+      fourier_feats: null
+      fourier_scale: null
+    T:
+      hidden: 149
+      layers: 8
+      fourier_feats: null
+      fourier_scale: null
+  nucleation_pulse: false
+  pulse_t0: 0.1
+  pulse_width: 0.05
+  hard_pin: false
+  pin_d_ref: 0.1
+  front_geometry: true
+  allow_pinch: false
+  evolving_width: false
+  sharp_interface: true
+  depletable_superheat: true
+  film_pressure: true
+  front_body_samples: 64
+  front_cap_samples: 16
+  front_times: 16
+training:
+  steps: 3000
+  lr: 0.002
+  lr_halflife: 800
+  n_data: 3072
+  n_coll: 3072
+  n_bc: 512
+  holdout_frame: -1
+  evap_closure_two_way: true
+  alpha_eps_anneal_steps: 500
+  alpha_eps_final: 0.015
+  val_fraction: 0.1
+  val_strategy: tail
+  weights:
+    data: 10.0
+    vof: 1.0
+    div: 1.0
+    src: 0.1
+    bc: 5.0
+    mom: 1.0
+    energy: 1.0
+    evap: 1.0
+    darcy: 1.0
+    kinematic: 1.0
+    laplace: 1.0
+  rebalance_every: 1500
+  curriculum_steps: 0
+  stage_b_warmup_steps: 1500
+  causal_weighting: false
+  causal_time_chunks: 16
+  causal_eps_schedule:
+  - 0.01
+  - 0.1
+  - 1.0
+  - 10.0
+  - 100.0
+  causal_mode: weight
+  causal_march_full_frac: 0.5
+  weighting: gradnorm
+  rba_gamma: 0.999
+  rba_eta: 0.01
+  adaptive_collocation: false
+  resample_every: 500
+  resample_fraction: 0.5
+  kinematics: false
+  kin_weight_mono: 1.0
+  kin_weight_balance: 1.0
+  kin_weight_evap: 0.0
+  kin_margin_frac: 0.3
+  kin_evap_floor: 0.5
+  kin_time_frac: 0.4
+  kin_times: 12
+  kin_grid: 48
+  kin_ramp: 300
+  front_velocity: false
+  fv_weight: 10.0
+  fv_apex_weight: 10.0
+  fv_samples_per_bin: 4
+  fv_smooth_px: 1.5
+  seed: 0
+  device: cpu
+  log_every: 10
+evaluation:
+  stride: 4
+  n_traj_points: 61
+  threshold: 0.5
+video:
+  n_timesteps: 100
+  fps: 22
+  width: 1600
+  hold_frames: 14
+  background_dark_thresh: 110
+paths:
+  root: ../naviernet
+  raw_dir: ${paths.root}/data/raw/${dataset}
+  processed_dir: ${paths.root}/data/processed/${dataset}
+  output_dir: ${paths.root}/outputs/${run_name}
