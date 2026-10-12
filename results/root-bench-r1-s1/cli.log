@@ -1,0 +1,23 @@
+[2026-08-08 11:49:51,311][naviernet.cli][INFO] - run_name=root-bench-r1-s1 dataset=Series-1 stage=train
+[2026-08-08 11:49:51,311][naviernet.cli][INFO] - output dir: ~/Developer/personal/naviernet-root-bench/outputs/root-bench-r1-s1
+[2026-08-08 11:49:51,314][naviernet.pipeline][INFO] - === stage: train ===
+[2026-08-08 11:49:51,347][naviernet.training][INFO] - front geometry on: root (x*=0.7493, y*=0.4877), nose from x*=2.5912 at rate 0.860, w0=0.4550
+[2026-08-08 11:49:51,852][naviernet.training][INFO] - root supervision on: 9 frames [1, 2, 3, 4, 5, 6, 7, 8, 9], bluntness targets 0.638 -> 0.872, 48 cap samples
+[2026-08-08 11:49:51,852][naviernet.training][INFO] - training steps 1-3000 on cpu
+[2026-08-08 11:49:52,690][naviernet.training][INFO] - step     1 | lr=2.00e-03 | data=1.79e-01 vof=3.65e-01 div=2.61e-03 src=2.06e-04 bc=1.43e-02 darcy=4.16e-04 kinematic=3.02e-02 laplace=2.99e+00 energy=1.03e+00 evap=1.02e+00 root_sdf=1.45e-01 root_blunt=6.52e-03
+[2026-08-08 12:02:52,102][naviernet.training][INFO] - step  1000 | lr=1.00e-03 | data=1.36e-03 vof=4.97e-03 div=1.40e-03 src=5.76e-02 bc=7.24e-04 darcy=2.76e-03 kinematic=1.35e-04 laplace=3.75e+00 energy=1.18e+00 evap=9.39e-01 root_sdf=1.16e-03 root_blunt=7.03e-05
+[2026-08-08 12:09:22,047][naviernet.training][INFO] - step  1500 | rebalanced weights: data=10 vof=1.42 div=1.47 src=0.1 bc=7.28 darcy=4.13 kinematic=14 laplace=1 energy=0.537 evap=1
+[2026-08-08 12:09:22,822][naviernet.training][INFO] - step  1501 | Stage-B physics engaged (darcy, kinematic, laplace, energy, evap)
+[2026-08-08 12:15:53,257][naviernet.training][INFO] - step  2000 | lr=5.00e-04 | data=1.14e-03 vof=8.16e-03 div=6.05e-02 src=3.61e-02 bc=3.13e-04 darcy=9.61e+00 kinematic=1.33e-04 laplace=5.66e-02 energy=3.41e-01 evap=1.56e-01 root_sdf=1.30e-03 root_blunt=6.80e-05
+[2026-08-08 12:28:19,464][naviernet.training][INFO] - step  3000 | rebalanced weights: data=10 vof=0.874 div=0.535 src=0.1 bc=6.01 darcy=0.5 kinematic=13.2 laplace=1 energy=0.56 evap=1
+[2026-08-08 12:28:19,992][naviernet.training][INFO] - step  3000 | lr=2.50e-04 | data=9.82e-04 vof=9.08e-03 div=1.23e-01 src=3.97e-02 bc=1.77e-04 darcy=4.20e+01 kinematic=7.46e-05 laplace=2.87e-02 energy=3.21e-01 evap=1.37e-01 root_sdf=1.35e-03 root_blunt=6.06e-05
+[2026-08-08 12:28:20,015][naviernet.training][INFO] - checkpoint written to ~/Developer/personal/naviernet-root-bench/outputs/root-bench-r1-s1/checkpoints/ckpt.pt (3000 steps total)
+[2026-08-08 12:28:21,451][naviernet.cli][INFO] - run_name=root-bench-r1-s1 dataset=Series-1 stage=evaluate
+[2026-08-08 12:28:21,452][naviernet.cli][INFO] - output dir: ~/Developer/personal/naviernet-root-bench/outputs/root-bench-r1-s1
+[2026-08-08 12:28:21,454][naviernet.pipeline][INFO] - === stage: evaluate ===
+[2026-08-08 12:28:21,515][naviernet.training][INFO] - front geometry on: root (x*=0.7493, y*=0.4877), nose from x*=2.5912 at rate 0.860, w0=0.4550
+[2026-08-08 12:28:21,871][naviernet.evaluation][INFO] - trajectory written to ~/Developer/personal/naviernet-root-bench/outputs/root-bench-r1-s1/trajectory.json
+[2026-08-08 12:28:22,366][naviernet.front_kinematics][INFO] - front-velocity report written to ~/Developer/personal/naviernet-root-bench/outputs/root-bench-r1-s1/front_velocity.json
+[2026-08-08 12:28:22,421][naviernet.evaluation][INFO] - IoU per frame: {1: 0.948, 2: 0.956, 3: 0.971, 4: 0.97, 5: 0.984, 6: 0.97, 7: 0.976, 8: 0.977, 9: 0.979, 10: 0.944, 11: 0.867}
+[2026-08-08 12:28:22,422][naviernet.evaluation][INFO] - inferred nose speed: 173 mm/s
+[2026-08-08 12:28:22,422][naviernet.evaluation][INFO] - metrics written to ~/Developer/personal/naviernet-root-bench/outputs/root-bench-r1-s1/metrics.json
