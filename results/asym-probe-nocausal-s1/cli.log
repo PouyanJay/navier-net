@@ -1,0 +1,26 @@
+[2026-10-14 19:10:38,782][naviernet.cli][INFO] - run_name=asym-probe-nocausal-s1 dataset=Series-1 stage=train
+[2026-10-14 19:10:38,782][naviernet.cli][INFO] - output dir: ./outputs/asym-probe-nocausal-s1
+[2026-10-14 19:10:38,784][naviernet.pipeline][INFO] - === stage: train ===
+[2026-10-14 19:10:38,827][naviernet.training][INFO] - front geometry on: root (x*=0.7493, y*=0.4877), nose from x*=2.5912 at rate 0.860, w0=0.4550
+[2026-10-14 19:10:39,290][naviernet.training][INFO] - root supervision on: 9 frames [1, 2, 3, 4, 5, 6, 7, 8, 9], bluntness targets 0.638 -> 0.872, 48 cap samples
+[2026-10-14 19:10:39,291][naviernet.training][INFO] - training steps 1-3000 on cpu
+[2026-10-14 19:10:39,727][naviernet.training][INFO] - step     1 | lr=2.00e-03 | data=1.79e-01 vof=3.65e-01 div=2.61e-03 src=2.06e-04 bc=1.43e-02 darcy=4.16e-04 kinematic=3.02e-02 laplace=2.89e+00 energy=1.03e+00 evap=1.02e+00 root_sdf=1.45e-01 root_blunt=6.52e-03
+[2026-10-14 19:13:29,281][naviernet.training][INFO] - step   500 | lr=2.00e-03 | data=3.90e-03 vof=5.49e-03 div=2.00e-03 src=7.61e-02 bc=1.16e-03 darcy=2.29e-03 kinematic=3.03e-04 laplace=3.50e+00 energy=1.20e+00 evap=1.04e+00 root_sdf=1.85e-03 root_blunt=1.30e-04
+[2026-10-14 19:16:04,763][naviernet.training][INFO] - step  1000 | lr=1.00e-03 | data=1.44e-03 vof=4.89e-03 div=1.83e-03 src=5.66e-02 bc=7.81e-04 darcy=2.75e-03 kinematic=1.37e-04 laplace=3.50e+00 energy=1.18e+00 evap=9.42e-01 root_sdf=1.16e-03 root_blunt=7.05e-05
+[2026-10-14 19:18:36,681][naviernet.training][INFO] - step  1500 | rebalanced weights: data=10 vof=1.47 div=1.36 src=0.1 bc=6.32 darcy=4.06 kinematic=14.9 laplace=1 energy=0.537 evap=1
+[2026-10-14 19:18:36,842][naviernet.training][INFO] - step  1500 | lr=1.00e-03 | data=1.27e-03 vof=4.42e-03 div=1.40e-03 src=4.76e-02 bc=5.91e-04 darcy=3.11e-03 kinematic=1.08e-04 laplace=3.50e+00 energy=1.19e+00 evap=9.20e-01 root_sdf=1.15e-03 root_blunt=6.80e-05
+[2026-10-14 19:18:36,969][naviernet.training][INFO] - step  1501 | Stage-B physics engaged (darcy, kinematic, laplace, energy, evap)
+[2026-10-14 19:21:06,111][naviernet.training][INFO] - step  2000 | lr=5.00e-04 | data=1.48e-03 vof=7.71e-03 div=8.92e-03 src=2.00e-02 bc=1.08e-03 darcy=3.51e-02 kinematic=1.93e-04 laplace=2.03e-01 energy=2.72e-01 evap=1.02e-02 root_sdf=2.14e-03 root_blunt=8.92e-05
+[2026-10-14 19:23:34,410][naviernet.training][INFO] - step  2500 | lr=2.50e-04 | data=1.50e-03 vof=6.37e-03 div=4.73e-03 src=1.34e-02 bc=7.79e-04 darcy=3.08e-02 kinematic=1.51e-04 laplace=1.96e-01 energy=1.87e-01 evap=5.18e-03 root_sdf=2.12e-03 root_blunt=8.91e-05
+[2026-10-14 19:26:01,949][naviernet.training][INFO] - step  3000 | rebalanced weights: data=10 vof=2.9 div=1.77 src=0.1 bc=11.6 darcy=1.02 kinematic=43.1 laplace=1 energy=1.19 evap=1
+[2026-10-14 19:26:02,048][naviernet.training][INFO] - step  3000 | lr=2.50e-04 | data=1.31e-03 vof=5.10e-03 div=4.33e-03 src=1.13e-02 bc=7.44e-04 darcy=3.76e-02 kinematic=1.08e-04 laplace=1.87e-01 energy=1.56e-01 evap=7.95e-03 root_sdf=2.08e-03 root_blunt=8.06e-05
+[2026-10-14 19:26:02,061][naviernet.training][INFO] - checkpoint written to ./outputs/asym-probe-nocausal-s1/checkpoints/ckpt.pt (3000 steps total)
+[2026-10-14 19:26:46,418][naviernet.cli][INFO] - run_name=asym-probe-nocausal-s1 dataset=Series-1 stage=evaluate
+[2026-10-14 19:26:46,418][naviernet.cli][INFO] - output dir: ./outputs/asym-probe-nocausal-s1
+[2026-10-14 19:26:46,420][naviernet.pipeline][INFO] - === stage: evaluate ===
+[2026-10-14 19:26:46,484][naviernet.training][INFO] - front geometry on: root (x*=0.7493, y*=0.4877), nose from x*=2.5912 at rate 0.860, w0=0.4550
+[2026-10-14 19:26:46,848][naviernet.evaluation][INFO] - trajectory written to ./outputs/asym-probe-nocausal-s1/trajectory.json
+[2026-10-14 19:26:47,243][naviernet.front_kinematics][INFO] - front-velocity report written to ./outputs/asym-probe-nocausal-s1/front_velocity.json
+[2026-10-14 19:26:47,324][naviernet.evaluation][INFO] - IoU per frame: {1: 0.95, 2: 0.953, 3: 0.964, 4: 0.96, 5: 0.976, 6: 0.966, 7: 0.969, 8: 0.974, 9: 0.953, 10: 0.906, 11: 0.837}
+[2026-10-14 19:26:47,324][naviernet.evaluation][INFO] - inferred nose speed: 173 mm/s
+[2026-10-14 19:26:47,324][naviernet.evaluation][INFO] - metrics written to ./outputs/asym-probe-nocausal-s1/metrics.json
