@@ -1,0 +1,7 @@
+[2026-10-15 01:36:38,632][naviernet.cli][INFO] - run_name=Series-1-w300 dataset=Series-1-w300 stage=preprocess
+[2026-10-15 01:36:38,632][naviernet.cli][INFO] - output dir: ./outputs/Series-1-w300
+[2026-10-15 01:36:38,634][naviernet.pipeline][INFO] - === stage: preprocess ===
+[2026-10-15 01:36:38,635][naviernet.pipeline][INFO] - dimensionless groups: Dh_um=200  U_in_m_s=0.03086  u_inlet_star=0.1543  t_ref_ms=1.5  t_star_per_frame=0.3333  Re=215.5  Re_in=22.17  We=2.302  Ca=0.01068  Bond=0.07464  Pr=9.411  Pe=2028  Ja_per_5K=0.06518  dT_ref=28.74  Ja=0.3746  q_wall_star=0.003945  rho_ratio=119.6  mu_ratio=37.17  hele_shaw=0.2228  H_star=0.5  bretherton_film_um=4.875  R_gamma_star=0.003803  film_depletion=0.0001847  film_dryout_star=0.0003333  theta_app_min_deg=0  theta_app_max_deg=87.45  theta_app_init_deg=57.45  wetting_ca_crit=0.0112
+[2026-10-15 01:36:38,643][naviernet.data.preprocess][INFO] - walls at rows 469/647 -> 1.685 um/px, ROI rows 472-645
+[2026-10-15 01:36:38,968][naviernet.data.preprocess][INFO] - wrote data/processed/Series-1-w300/tensors.npz  alpha(11, 173, 1024)
+[2026-10-15 01:36:39,317][naviernet.viz.qc][INFO] - QC figure written to data/processed/Series-1-w300/qc_preprocess.png
