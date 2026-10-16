@@ -1,0 +1,2 @@
+== wpf2-s0-preview: evaluate + audit
+{'mirror': {'worst': 0.6516804251262976, 'max': 0.05, 'pass': False}, 'residuals': {'worst': 0.11694108389380915, 'max': 0.05, 'pass': False}, 'flux': {'worst': 0.8746045231819153, 'max': 0.05, 'pass': False}, 'heat': {'worst': 1.0000081026042904, 'max': 0.3, 'pass': False}}
