@@ -1,0 +1,54 @@
+[2026-10-15 23:31:15,807][__main__][INFO] - run_name=wpf3-s0 dataset=Series-1-w300 stage=train
+[2026-10-15 23:31:15,807][__main__][INFO] - output dir: ./outputs/wpf3-s0
+[2026-10-15 23:31:15,810][naviernet.pipeline][INFO] - === stage: train ===
+[2026-10-15 23:31:15,866][naviernet.training][INFO] - front geometry on: root (x*=0.7725, y*=0.5028), nose from x*=2.6713 at rate 0.887, w0=0.4691
+[2026-10-15 23:31:16,315][naviernet.training][INFO] - front velocity on: 8 frame pairs [(1, 2), (2, 3), (3, 4), (4, 5), (5, 6), (6, 7), (7, 8), (8, 9)], v_ref=0.8869, 16 body / 4 cap bins at 4 samples each, blur 1.5 px
+[2026-10-15 23:31:16,315][naviernet.training][INFO] - front velocity: no target from frames [9] (held out of supervision, or across an excluded frame)
+[2026-10-15 23:31:16,318][naviernet.training][INFO] - root supervision on: 9 frames [1, 2, 3, 4, 5, 6, 7, 8, 9], bluntness targets 0.637 -> 0.872, 48 cap samples
+[2026-10-15 23:31:16,319][naviernet.training][INFO] - energy budget of the measured growth: latent_power_mW_mean=3.08 latent_power_mW_max=3.84 footprint_power_mW_mean=3.02 wet_fraction_estimate=0.877
+[2026-10-15 23:31:16,319][naviernet.training][INFO] - training steps 1-4500 on cpu
+[2026-10-15 23:31:17,301][naviernet.training][INFO] - step     1 | lr=2.00e-03 | data=1.99e-01 vof=4.79e-01 div=3.57e-03 bc=3.14e-02 brinkman=1.53e-04 vapour_potential=1.05e-03 kinematic=3.76e-02 laplace=4.20e+00 energy_liquid=1.21e-03 theta_bc=1.95e+00 fv_normal=2.53e-02 fv_apex=2.68e-03 root_sdf=1.44e-01 root_blunt=6.66e-03 mass_bal=1.69e+00 mass_bal_max=1.81e+00 grad_norm=8.18e+01 causal_eps=1.00e-02 causal_min_weight=9.29e-01
+[2026-10-15 23:34:40,934][naviernet.training][INFO] - step   500 | rebalanced weights: data=10 vof=1.52 div=1.55 bc=6.46 brinkman=7.51 vapour_potential=0.565 kinematic=9.21 laplace=1 energy_liquid=12.2 theta_bc=10
+[2026-10-15 23:34:41,191][naviernet.training][INFO] - checkpoint written to ./outputs/wpf3-s0/checkpoints/ckpt.pt (500 steps total)
+[2026-10-15 23:34:41,286][naviernet.training][INFO] - step   500 | lr=2.00e-03 | data=6.17e-03 vof=1.06e-02 div=4.55e-03 bc=1.21e-03 brinkman=4.04e-03 vapour_potential=4.32e-01 kinematic=1.02e-03 laplace=4.92e+00 energy_liquid=2.66e-03 theta_bc=2.04e+00 fv_normal=1.60e-03 fv_apex=7.99e-04 root_sdf=1.62e-03 root_blunt=1.03e-04 mass_bal=2.20e-02 mass_bal_max=3.78e-01 grad_norm=7.76e+00 causal_eps=1.00e-02 causal_min_weight=9.97e-01
+[2026-10-15 23:38:07,709][naviernet.training][INFO] - step  1000 | rebalanced weights: data=10 vof=2.22 div=2.01 bc=4.88 brinkman=8.64 vapour_potential=0.344 kinematic=18.4 laplace=1 energy_liquid=19 theta_bc=10
+[2026-10-15 23:38:07,994][naviernet.training][INFO] - checkpoint written to ./outputs/wpf3-s0/checkpoints/ckpt.pt (1000 steps total)
+[2026-10-15 23:38:08,111][naviernet.training][INFO] - step  1000 | lr=2.00e-03 | data=1.98e-03 vof=8.05e-03 div=7.65e-03 bc=2.73e-03 brinkman=4.97e-03 vapour_potential=3.89e-01 kinematic=6.90e-04 laplace=4.86e+00 energy_liquid=2.60e-03 theta_bc=2.02e+00 fv_normal=1.40e-03 fv_apex=6.93e-04 root_sdf=1.17e-03 root_blunt=5.51e-05 mass_bal=1.29e-02 mass_bal_max=2.89e-01 grad_norm=3.96e+00 causal_eps=1.00e-02 causal_min_weight=9.95e-01
+[2026-10-15 23:41:35,327][naviernet.training][INFO] - step  1500 | rebalanced weights: data=10 vof=3.32 div=2.61 bc=8 brinkman=5.45 vapour_potential=0.245 kinematic=46.3 laplace=1 energy_liquid=18.9 theta_bc=10
+[2026-10-15 23:41:35,590][naviernet.training][INFO] - checkpoint written to ./outputs/wpf3-s0/checkpoints/ckpt.pt (1500 steps total)
+[2026-10-15 23:41:35,682][naviernet.training][INFO] - step  1500 | lr=2.00e-03 | data=1.36e-03 vof=3.12e-03 div=1.41e-03 bc=7.67e-04 brinkman=1.49e-02 vapour_potential=2.24e-01 kinematic=1.30e-04 laplace=4.87e+00 energy_liquid=2.79e-03 theta_bc=2.03e+00 fv_normal=9.70e-04 fv_apex=5.30e-04 root_sdf=1.14e-03 root_blunt=5.82e-05 mass_bal=9.25e-04 mass_bal_max=9.70e-02 grad_norm=7.67e-01 causal_eps=1.00e-02 causal_min_weight=9.98e-01
+[2026-10-15 23:45:01,401][naviernet.training][INFO] - step  2000 | rebalanced weights: data=10 vof=3.56 div=2.68 bc=6.76 brinkman=2.93 vapour_potential=0.171 kinematic=42.5 laplace=1 energy_liquid=15.7 theta_bc=10
+[2026-10-15 23:45:01,646][naviernet.training][INFO] - checkpoint written to ./outputs/wpf3-s0/checkpoints/ckpt.pt (2000 steps total)
+[2026-10-15 23:45:01,736][naviernet.training][INFO] - step  2000 | lr=2.00e-03 | data=1.12e-03 vof=1.95e-03 div=1.18e-03 bc=6.09e-04 brinkman=4.73e-02 vapour_potential=2.11e-01 kinematic=1.15e-04 laplace=4.91e+00 energy_liquid=2.75e-03 theta_bc=2.02e+00 fv_normal=9.13e-04 fv_apex=5.20e-04 root_sdf=1.11e-03 root_blunt=6.32e-05 mass_bal=3.26e-03 mass_bal_max=1.46e-01 grad_norm=1.22e+00 causal_eps=1.00e-02 causal_min_weight=9.99e-01
+[2026-10-15 23:48:20,626][naviernet.training][INFO] - step  2500 | rebalanced weights: data=10 vof=4.27 div=2.96 bc=6.52 brinkman=1.55 vapour_potential=0.112 kinematic=53.7 laplace=1 energy_liquid=12.3 theta_bc=10
+[2026-10-15 23:48:20,893][naviernet.training][INFO] - checkpoint written to ./outputs/wpf3-s0/checkpoints/ckpt.pt (2500 steps total)
+[2026-10-15 23:48:20,986][naviernet.training][INFO] - step  2500 | lr=1.00e-03 | data=1.02e-03 vof=1.27e-03 div=8.95e-04 bc=4.25e-04 brinkman=7.32e-02 vapour_potential=2.14e-01 kinematic=5.34e-05 laplace=4.92e+00 energy_liquid=2.86e-03 theta_bc=2.06e+00 fv_normal=8.79e-04 fv_apex=5.09e-04 root_sdf=1.05e-03 root_blunt=5.08e-05 mass_bal=8.56e-04 mass_bal_max=8.99e-02 grad_norm=4.88e-01 causal_eps=1.00e-02 causal_min_weight=9.99e-01
+[2026-10-15 23:51:57,735][naviernet.training][INFO] - step  3000 | rebalanced weights: data=10 vof=5.78 div=2.98 bc=4.13 brinkman=0.813 vapour_potential=0.084 kinematic=64.1 laplace=1 energy_liquid=10.6 theta_bc=10
+[2026-10-15 23:51:58,219][naviernet.training][INFO] - checkpoint written to ./outputs/wpf3-s0/checkpoints/ckpt.pt (3000 steps total)
+[2026-10-15 23:51:58,341][naviernet.training][INFO] - step  3000 | lr=1.00e-03 | data=9.36e-04 vof=8.46e-04 div=7.42e-04 bc=8.22e-04 brinkman=1.10e-01 vapour_potential=2.01e-01 kinematic=3.55e-05 laplace=4.92e+00 energy_liquid=2.81e-03 theta_bc=2.05e+00 fv_normal=8.14e-04 fv_apex=5.07e-04 root_sdf=1.04e-03 root_blunt=5.14e-05 mass_bal=4.86e-04 mass_bal_max=6.41e-02 grad_norm=4.98e-01 causal_eps=1.00e-02 causal_min_weight=9.99e-01
+[2026-10-15 23:51:59,093][naviernet.training][INFO] - warm-up fit recorded: IoU mean 0.972, min 0.949
+[2026-10-15 23:51:59,093][naviernet.training][INFO] - step  3001 | Stage-B physics engaged (brinkman, vapour_potential, kinematic, laplace, energy_liquid, theta_bc)
+[2026-10-15 23:56:04,682][naviernet.training][INFO] - step  3500 | rebalanced weights: data=10 vof=0.795 div=1.62 bc=5.66 brinkman=0.953 vapour_potential=1.23 kinematic=4 laplace=1 energy_liquid=0.708 theta_bc=10
+[2026-10-15 23:56:04,968][naviernet.training][INFO] - checkpoint written to ./outputs/wpf3-s0/checkpoints/ckpt.pt (3500 steps total)
+[2026-10-15 23:56:05,023][naviernet.training][INFO] - step  3500 | outline guard: IoU mean 0.956 (floor 0.922)
+[2026-10-15 23:56:05,176][naviernet.training][INFO] - step  3500 | lr=1.00e-03 | data=1.86e-03 vof=6.65e-02 div=2.66e-02 bc=3.55e-03 brinkman=6.69e-02 vapour_potential=2.92e-02 kinematic=5.55e-03 laplace=1.50e-01 energy_liquid=1.35e-01 theta_bc=2.46e-01 fv_normal=1.07e-03 fv_apex=6.57e-04 root_sdf=2.00e-03 root_blunt=7.11e-05 mass_bal=4.90e-03 mass_bal_max=3.26e-01 grad_norm=6.51e+00 causal_eps=1.00e-02 causal_min_weight=9.56e-01
+[2026-10-16 00:00:28,033][naviernet.training][INFO] - step  4000 | rebalanced weights: data=10 vof=0.832 div=2.58 bc=5.67 brinkman=0.915 vapour_potential=1.42 kinematic=6.03 laplace=1 energy_liquid=0.516 theta_bc=10
+[2026-10-16 00:00:28,320][naviernet.training][INFO] - checkpoint written to ./outputs/wpf3-s0/checkpoints/ckpt.pt (4000 steps total)
+[2026-10-16 00:00:28,361][naviernet.training][INFO] - step  4000 | outline guard: IoU mean 0.957 (floor 0.922)
+[2026-10-16 00:00:28,491][naviernet.training][INFO] - step  4000 | lr=1.00e-03 | data=2.11e-03 vof=3.87e-02 div=1.22e-02 bc=3.78e-03 brinkman=6.74e-02 vapour_potential=2.62e-02 kinematic=4.67e-03 laplace=1.40e-01 energy_liquid=1.89e-01 theta_bc=1.84e-01 fv_normal=1.07e-03 fv_apex=6.82e-04 root_sdf=1.93e-03 root_blunt=7.03e-05 mass_bal=3.10e-03 mass_bal_max=2.22e-01 grad_norm=4.12e+00 causal_eps=1.00e-02 causal_min_weight=9.60e-01
+[2026-10-16 00:04:59,418][naviernet.training][INFO] - step  4500 | rebalanced weights: data=10 vof=0.954 div=3.29 bc=5.36 brinkman=0.968 vapour_potential=2.04 kinematic=8.01 laplace=1 energy_liquid=0.341 theta_bc=10
+[2026-10-16 00:04:59,745][naviernet.training][INFO] - checkpoint written to ./outputs/wpf3-s0/checkpoints/ckpt.pt (4500 steps total)
+[2026-10-16 00:04:59,788][naviernet.training][INFO] - step  4500 | outline guard: IoU mean 0.957 (floor 0.922)
+[2026-10-16 00:04:59,914][naviernet.training][INFO] - step  4500 | lr=1.00e-03 | data=1.95e-03 vof=3.12e-02 div=8.02e-03 bc=4.87e-03 brinkman=7.14e-02 vapour_potential=1.82e-02 kinematic=3.58e-03 laplace=1.31e-01 energy_liquid=3.62e-01 theta_bc=1.70e-01 fv_normal=1.06e-03 fv_apex=6.66e-04 root_sdf=1.87e-03 root_blunt=5.61e-05 mass_bal=1.49e-02 mass_bal_max=4.79e-01 grad_norm=4.17e+00 causal_eps=1.00e-02 causal_min_weight=9.59e-01
+[2026-10-16 00:04:59,925][naviernet.training][INFO] - checkpoint written to ./outputs/wpf3-s0/checkpoints/ckpt.pt (4500 steps total)
+[2026-10-16 00:05:01,492][__main__][INFO] - run_name=wpf3-s0 dataset=Series-1-w300 stage=evaluate
+[2026-10-16 00:05:01,492][__main__][INFO] - output dir: ./outputs/wpf3-s0
+[2026-10-16 00:05:01,495][naviernet.pipeline][INFO] - === stage: evaluate ===
+[2026-10-16 00:05:01,557][naviernet.training][INFO] - front geometry on: root (x*=0.7725, y*=0.5028), nose from x*=2.6713 at rate 0.887, w0=0.4691
+[2026-10-16 00:05:01,853][naviernet.evaluation][INFO] - trajectory written to ./outputs/wpf3-s0/trajectory.json
+[2026-10-16 00:05:02,401][naviernet.front_kinematics][INFO] - front-velocity report written to ./outputs/wpf3-s0/front_velocity.json
+[2026-10-16 00:05:02,486][naviernet.evaluation][INFO] - IoU per frame: {1: 0.933, 2: 0.952, 3: 0.962, 4: 0.965, 5: 0.971, 6: 0.96, 7: 0.968, 8: 0.97, 9: 0.959, 10: 0.928}
+[2026-10-16 00:05:02,486][naviernet.evaluation][INFO] - inferred nose speed: 177 mm/s
+[2026-10-16 00:05:02,487][naviernet.evaluation][INFO] - metrics written to ./outputs/wpf3-s0/metrics.json
+[2026-10-16 00:05:06,501][naviernet.audit][INFO] - audit: outline=pass(0.928) nose=FAIL(0.112) outline_drop=pass(0.0393) mirror=FAIL(0.933) residuals=FAIL(1.14) flux=FAIL(1.62) heat=FAIL(0.488)
+RUN_FINISHED exit=0
