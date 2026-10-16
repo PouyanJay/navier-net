@@ -1,0 +1,8 @@
+- dataset=Series-1-w300
+- experiment=trusted_w300
+- model=trusted
+- training=trusted
+- run_name=wpf5-check
+- training.seed=0
+- stage=evaluate
+- training.device=cpu
