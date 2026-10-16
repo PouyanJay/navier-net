@@ -1,0 +1,12 @@
+- paths.root=.
+- dataset=Series-1-w300
+- run_name=trust-wp2-s2
+- training=trusted
+- training.seed=2
+- experiment=trusted_w300
+- experiment.q_wall_mode=fixed
+- model=trusted
+- model.pressure_representation=single
+- model.thermal_model=legacy
+- model.source_mode=free
+- stage=train

@@ -1,0 +1,7 @@
+- paths.root=.
+- dataset=Series-1-w300
+- run_name=trust-wp1-s2
+- model=trusted
+- training=trusted
+- training.seed=2
+- stage=evaluate

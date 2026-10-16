@@ -1,0 +1,13 @@
+- paths.root=/root/navier-net
+- dataset=Series-1-w300
+- experiment=trusted_w300
+- model=trusted
+- training=trusted
+- run_name=trust-wpf-timing
+- training.seed=0
+- training.device=cuda
+- training.steps=60
+- training.log_every=20
+- training.stage_b_warmup_steps=20
+- training.rebalance_every=20
+- stage=train
