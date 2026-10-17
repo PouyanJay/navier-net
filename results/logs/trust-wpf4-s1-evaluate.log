@@ -1,0 +1,10 @@
+[2026-10-16 03:31:27,026][__main__][INFO] - run_name=trust-wpf4-s1 dataset=Series-1-w300 stage=evaluate
+[2026-10-16 03:31:27,026][__main__][INFO] - output dir: ./outputs/trust-wpf4-s1
+[2026-10-16 03:31:27,029][naviernet.pipeline][INFO] - === stage: evaluate ===
+[2026-10-16 03:31:27,127][naviernet.training][INFO] - front geometry on: root (x*=0.7725, y*=0.5028), nose from x*=2.6713 at rate 0.887, w0=0.4691
+[2026-10-16 03:31:27,578][naviernet.evaluation][INFO] - trajectory written to ./outputs/trust-wpf4-s1/trajectory.json
+[2026-10-16 03:31:28,249][naviernet.front_kinematics][INFO] - front-velocity report written to ./outputs/trust-wpf4-s1/front_velocity.json
+[2026-10-16 03:31:28,352][naviernet.evaluation][INFO] - IoU per frame: {1: 0.951, 2: 0.964, 3: 0.973, 4: 0.978, 5: 0.984, 6: 0.97, 7: 0.98, 8: 0.978, 9: 0.981, 10: 0.949}
+[2026-10-16 03:31:28,353][naviernet.evaluation][INFO] - inferred nose speed: 177 mm/s
+[2026-10-16 03:31:28,353][naviernet.evaluation][INFO] - metrics written to ./outputs/trust-wpf4-s1/metrics.json
+[2026-10-16 03:31:35,709][naviernet.audit][INFO] - audit: outline=pass(0.949) nose=pass(0.0899) outline_drop=pass(0.0198) mirror=FAIL(0.773) residuals=FAIL(2.94) flux=FAIL(2.41) heat=FAIL(0.515)
