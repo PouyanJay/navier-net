@@ -1,0 +1,26 @@
+[2026-10-16 18:19:32,196][__main__][INFO] - run_name=exp-sym-control dataset=Series-1-w300 stage=train
+[2026-10-16 18:19:32,196][__main__][INFO] - output dir: ./outputs/exp-sym-control
+[2026-10-16 18:19:32,199][naviernet.pipeline][INFO] - === stage: train ===
+[2026-10-16 18:19:32,251][naviernet.training][INFO] - front geometry on: root (x*=0.7725, y*=0.5028), nose from x*=2.6713 at rate 0.887, w0=0.4691
+[2026-10-16 18:19:32,639][naviernet.training][INFO] - front velocity on: 8 frame pairs [(1, 2), (2, 3), (3, 4), (4, 5), (5, 6), (6, 7), (7, 8), (8, 9)], v_ref=0.8869, 16 body / 4 cap bins at 4 samples each, blur 1.5 px
+[2026-10-16 18:19:32,640][naviernet.training][INFO] - front velocity: no target from frames [9] (held out of supervision, or across an excluded frame)
+[2026-10-16 18:19:32,642][naviernet.training][INFO] - root supervision on: 9 frames [1, 2, 3, 4, 5, 6, 7, 8, 9], bluntness targets 0.637 -> 0.872, 48 cap samples
+[2026-10-16 18:19:32,644][naviernet.training][INFO] - energy budget of the measured growth: latent_power_mW_mean=3.08 latent_power_mW_max=3.84 footprint_power_mW_mean=3.02 wet_fraction_estimate=0.877
+[2026-10-16 18:19:32,651][naviernet.training][INFO] - resuming from ./outputs/exp-sym-control/checkpoints/ckpt.pt at step 19000
+[2026-10-16 18:19:32,651][naviernet.training][INFO] - geometry frozen at the warm-up's fit: the physics stage trains the fields
+[2026-10-16 18:19:32,651][naviernet.training][INFO] - training steps 19001-20500 on cpu
+[2026-10-16 18:19:34,477][naviernet.training][INFO] - step 19001 | lr=1.00e-03 | data=1.11e-03 vof=1.28e-01 div=1.97e-05 bc=6.55e-03 brinkman=4.14e-01 vapour_potential=4.26e-03 kinematic=1.47e-02 laplace=4.53e-02 energy_liquid=4.76e-01 theta_bc=3.19e-02 mass_bal=5.21e-03 mass_bal_max=3.69e-01 grad_norm=1.29e+01 causal_eps=1.00e-02 causal_min_weight=8.57e-01
+[2026-10-16 18:22:25,914][naviernet.training][INFO] - step 19250 | lr=1.00e-03 | data=1.02e-03 vof=7.26e-02 div=1.77e-02 bc=3.12e-03 brinkman=7.80e-02 vapour_potential=2.00e-02 kinematic=7.11e-03 laplace=1.65e-01 energy_liquid=7.41e-02 theta_bc=8.58e-02 mass_bal=1.53e-02 mass_bal_max=5.95e-01 grad_norm=6.67e+00 causal_eps=1.00e-02 causal_min_weight=9.60e-01
+[2026-10-16 18:25:26,947][naviernet.training][INFO] - checkpoint written to ./outputs/exp-sym-control/checkpoints/ckpt.pt (19500 steps total)
+[2026-10-16 18:25:27,017][naviernet.training][INFO] - step 19500 | outline guard: IoU mean 0.973 (floor 0.923)
+[2026-10-16 18:25:27,207][naviernet.training][INFO] - step 19500 | lr=1.00e-03 | data=1.04e-03 vof=6.59e-02 div=1.98e-02 bc=2.22e-03 brinkman=7.65e-02 vapour_potential=2.27e-02 kinematic=7.15e-03 laplace=1.58e-01 energy_liquid=9.70e-02 theta_bc=6.42e-02 mass_bal=1.28e-02 mass_bal_max=4.75e-01 grad_norm=4.16e+00 causal_eps=1.00e-02 causal_min_weight=9.58e-01
+[2026-10-16 18:28:32,252][naviernet.training][INFO] - step 19750 | lr=1.00e-03 | data=9.54e-04 vof=8.88e-02 div=2.98e-02 bc=2.49e-03 brinkman=7.96e-02 vapour_potential=2.48e-02 kinematic=7.71e-03 laplace=1.58e-01 energy_liquid=8.38e-01 theta_bc=6.29e-02 mass_bal=8.72e-03 mass_bal_max=5.68e-01 grad_norm=9.02e+00 causal_eps=1.00e-02 causal_min_weight=8.46e-01
+[2026-10-16 18:31:23,139][naviernet.training][INFO] - checkpoint written to ./outputs/exp-sym-control/checkpoints/ckpt.pt (20000 steps total)
+[2026-10-16 18:31:23,206][naviernet.training][INFO] - step 20000 | outline guard: IoU mean 0.973 (floor 0.923)
+[2026-10-16 18:31:23,389][naviernet.training][INFO] - step 20000 | lr=1.00e-03 | data=1.03e-03 vof=7.64e-02 div=1.79e-02 bc=2.51e-03 brinkman=8.49e-02 vapour_potential=2.28e-02 kinematic=7.96e-03 laplace=1.57e-01 energy_liquid=8.46e-02 theta_bc=6.27e-02 mass_bal=1.04e-02 mass_bal_max=6.09e-01 grad_norm=2.38e+01 causal_eps=1.00e-02 causal_min_weight=9.57e-01
+[2026-10-16 18:34:14,274][naviernet.training][INFO] - step 20250 | lr=1.00e-03 | data=1.10e-03 vof=7.27e-02 div=2.50e-02 bc=3.52e-03 brinkman=8.13e-02 vapour_potential=2.59e-02 kinematic=7.87e-03 laplace=1.61e-01 energy_liquid=3.42e-01 theta_bc=5.60e-02 mass_bal=1.46e-02 mass_bal_max=7.54e-01 grad_norm=3.99e+00 causal_eps=1.00e-02 causal_min_weight=9.18e-01
+[2026-10-16 18:36:58,369][naviernet.training][INFO] - checkpoint written to ./outputs/exp-sym-control/checkpoints/ckpt.pt (20500 steps total)
+[2026-10-16 18:36:58,428][naviernet.training][INFO] - step 20500 | outline guard: IoU mean 0.973 (floor 0.923)
+[2026-10-16 18:36:58,586][naviernet.training][INFO] - step 20500 | lr=1.00e-03 | data=1.11e-03 vof=7.17e-02 div=2.29e-02 bc=3.29e-03 brinkman=7.13e-02 vapour_potential=1.99e-02 kinematic=8.21e-03 laplace=1.60e-01 energy_liquid=2.09e-01 theta_bc=4.77e-02 mass_bal=1.05e-02 mass_bal_max=6.11e-01 grad_norm=1.13e+01 causal_eps=1.00e-02 causal_min_weight=9.41e-01
+[2026-10-16 18:36:58,594][naviernet.training][INFO] - checkpoint written to ./outputs/exp-sym-control/checkpoints/ckpt.pt (20500 steps total)
+RUN_FINISHED exit=0
