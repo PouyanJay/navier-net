@@ -1,0 +1,29 @@
+✓ Initialized. View run at 
+https://modal.com/apps/jahangiri-pouyan/main/ap-S0MMz7pFMILyFjrzeCy8JZ
+✓ Created objects.
+├── ✓ Uploaded 
+│   ./scripts/modal_bench.py
+├── ✓ Uploaded 
+│   ./data/processed/Series-1-w300/ten
+│   sors.npz
+├── ✓ Uploaded ./configs
+├── ✓ Uploaded ./src
+├── ✓ Created Function time_steps.
+├── ✓ Created Function bench.
+├── ✓ Created Function sweep_gpu.
+└── ✓ Created Function sweep_cpu.
+  A10G x1: 1.396 s per step (NVIDIA A10)
+  A10G x2: 1.346 s per step (NVIDIA A10)
+  A10G x4: 1.414 s per step (NVIDIA A10)
+  A10G x8: 1.801 s per step (NVIDIA A10G)
+    L4 x1: 2.304 s per step (NVIDIA L4)
+Container terminated due to preemption. Your Function will be restarted with the same input. For more details, see https://modal.com/docs/guide/preemption
+    L4 x4: 2.376 s per step (NVIDIA L4)
+  A100 x1: 1.854 s per step (NVIDIA A100-SXM4-80GB)
+  A100 x4: 1.879 s per step (NVIDIA A100-SXM4-80GB)
+  H100 x1: 1.029 s per step (NVIDIA H100 80GB HBM3)
+  H100 x4: 1.274 s per step (NVIDIA H100 80GB HBM3)
+  cpu8 x1: 2.066 s per step (cpu)
+Stopping app - local entrypoint completed.
+✓ App completed. View run at 
+https://modal.com/apps/jahangiri-pouyan/main/ap-S0MMz7pFMILyFjrzeCy8JZ
