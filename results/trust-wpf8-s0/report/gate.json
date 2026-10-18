@@ -1,0 +1,220 @@
+{
+  "run": "trust-wpf8-s0",
+  "seeds": [
+    "trust-wpf8-s1"
+  ],
+  "checks": [
+    {
+      "id": "equations",
+      "name": "The equations hold everywhere",
+      "question": "Do momentum, continuity, energy and the vapour flow hold at the frames and between them?",
+      "verdicts": [
+        {
+          "worst": 0.5777225188725988,
+          "max": 0.05,
+          "pass": false,
+          "label": "at the camera frames"
+        },
+        {
+          "worst": 0.5507842675858418,
+          "max": 0.05,
+          "pass": false,
+          "label": "between the frames"
+        }
+      ],
+      "table": {
+        "head": [
+          "equation",
+          "worst RMS at frames",
+          "worst RMS between"
+        ],
+        "rows": [
+          [
+            "vof",
+            0.3731832832456107,
+            0.36857607483626326
+          ],
+          [
+            "div",
+            0.14470765594264445,
+            0.14664180642735428
+          ],
+          [
+            "brinkman",
+            0.267981861040766,
+            0.27651555650592907
+          ],
+          [
+            "vapour_potential",
+            0.2080391707499517,
+            0.23253967401011805
+          ],
+          [
+            "energy_liquid",
+            0.5777225188725988,
+            0.5507842675858418
+          ]
+        ]
+      },
+      "pass": false
+    },
+    {
+      "id": "seeds",
+      "name": "The seeds agree",
+      "question": "Do independently trained seeds give the same velocity, pressure and temperature?",
+      "verdicts": [
+        {
+          "label": "u",
+          "worst": 0.9722534418106079,
+          "min": 0.95,
+          "pass": true
+        },
+        {
+          "label": "v",
+          "worst": 0.7918210625648499,
+          "min": 0.95,
+          "pass": false
+        },
+        {
+          "label": "p",
+          "worst": 0.999710738658905,
+          "min": 0.95,
+          "pass": true
+        },
+        {
+          "label": "T",
+          "worst": 0.9938903450965881,
+          "min": 0.95,
+          "pass": true
+        },
+        {
+          "label": "s",
+          "worst": 0.9963188767433167,
+          "min": 0.95,
+          "pass": true
+        }
+      ],
+      "pending": null,
+      "pass": false
+    },
+    {
+      "id": "symmetry",
+      "name": "The fields are mirror-symmetric",
+      "question": "Is u, p, T even and v odd about the centreline, as the channel is?",
+      "verdicts": [
+        {
+          "label": "u",
+          "worst": 0.24193678863556056,
+          "max": 0.05,
+          "pass": false
+        },
+        {
+          "label": "v",
+          "worst": 0.4918288585169903,
+          "max": 0.05,
+          "pass": false
+        },
+        {
+          "label": "p",
+          "worst": 0.03849180837784375,
+          "max": 0.05,
+          "pass": true
+        },
+        {
+          "label": "T",
+          "worst": 0.09836333462956195,
+          "max": 0.05,
+          "pass": false
+        },
+        {
+          "label": "s",
+          "worst": 0.09344993805609883,
+          "max": 0.05,
+          "pass": false
+        }
+      ],
+      "pass": false
+    },
+    {
+      "id": "balances",
+      "name": "Mass and heat close",
+      "question": "Does the flux through every cross-section equal the inlet flow plus the vapour made upstream, and does the heat budget close?",
+      "verdicts": [
+        {
+          "worst": 0.3535673916339874,
+          "max": 0.05,
+          "pass": false,
+          "label": "flux at the frames"
+        },
+        {
+          "worst": 0.3535673916339874,
+          "max": 0.05,
+          "pass": false,
+          "label": "flux between the frames"
+        },
+        {
+          "worst": 1.6098237757195744,
+          "max": 0.3,
+          "pass": false,
+          "label": "heat budget spread"
+        }
+      ],
+      "pass": false
+    },
+    {
+      "id": "jump",
+      "name": "Where the shape blocks the physics",
+      "question": "How far would the outline have to move for the Young-Laplace condition to hold, in camera pixels?",
+      "verdicts": [
+        {
+          "worst": 61.974830627441406,
+          "max": 2.0,
+          "pass": false,
+          "label": "90th percentile, worst frame"
+        }
+      ],
+      "table": {
+        "head": [
+          "segment",
+          "median pixels, worst frame"
+        ],
+        "rows": [
+          [
+            "upper",
+            26.296707153320312
+          ],
+          [
+            "lower",
+            26.556175231933594
+          ],
+          [
+            "root",
+            19.92825698852539
+          ],
+          [
+            "nose",
+            33.00287628173828
+          ]
+        ]
+      },
+      "pending": null,
+      "pass": false
+    }
+  ],
+  "outline": {
+    "iou": [
+      0.9522560335781742,
+      0.9661181968649596,
+      0.9709849157054126,
+      0.9776800260671228,
+      0.9819696969696969,
+      0.9748939179632249,
+      0.9723000934454679,
+      0.974306400973922,
+      0.9848983904045739,
+      0.9707955088389871
+    ],
+    "nose_speed_measured": 180.83759084546173,
+    "nose_speed_model": 180.30644106355714
+  }
+}

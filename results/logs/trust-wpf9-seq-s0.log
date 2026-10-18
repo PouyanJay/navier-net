@@ -1,0 +1,60 @@
+[2026-10-17 11:47:39,607][__main__][INFO] - run_name=trust-wpf9-seq-s0 dataset=Series-1-w300 stage=train
+[2026-10-17 11:47:39,608][__main__][INFO] - output dir: ./outputs/trust-wpf9-seq-s0
+[2026-10-17 11:47:39,610][naviernet.pipeline][INFO] - === stage: train ===
+[2026-10-17 11:47:39,662][naviernet.training][INFO] - front geometry on: root (x*=0.7725, y*=0.5028), nose from x*=2.6713 at rate 0.887, w0=0.4691
+[2026-10-17 11:47:40,181][naviernet.training][INFO] - front velocity on: 8 frame pairs [(1, 2), (2, 3), (3, 4), (4, 5), (5, 6), (6, 7), (7, 8), (8, 9)], v_ref=0.8869, 16 body / 4 cap bins at 4 samples each, blur 1.5 px
+[2026-10-17 11:47:40,181][naviernet.training][INFO] - front velocity: no target from frames [9] (held out of supervision, or across an excluded frame)
+[2026-10-17 11:47:40,184][naviernet.training][INFO] - root supervision on: 9 frames [1, 2, 3, 4, 5, 6, 7, 8, 9], bluntness targets 0.637 -> 0.872, 48 cap samples
+[2026-10-17 11:47:40,187][naviernet.training][INFO] - energy budget of the measured growth: latent_power_mW_mean=3.08 latent_power_mW_max=3.84 footprint_power_mW_mean=3 wet_fraction_estimate=0.878
+[2026-10-17 11:47:40,197][naviernet.training][INFO] - resuming from ./outputs/trust-wpf9-seq-s0/checkpoints/ckpt.pt at step 12000
+[2026-10-17 11:47:40,197][naviernet.training][INFO] - geometry frozen at the warm-up's fit: the physics stage trains the fields
+[2026-10-17 11:47:40,197][naviernet.training][INFO] - flow locked: the temperature-only stage trains the temperature net alone
+[2026-10-17 11:47:40,198][naviernet.training][INFO] - training steps 12001-16000 on cpu
+[2026-10-17 11:47:40,198][naviernet.training][INFO] - flow locked: the temperature-only stage trains the temperature net alone
+[2026-10-17 11:47:40,198][naviernet.training][INFO] - step 12001 | temperature-only stage engaged
+[2026-10-17 11:47:40,566][naviernet.training][INFO] - step 12001 | lr=2.00e-03 | energy_liquid=8.92e-02 theta_bc=9.36e-03 grad_norm=1.32e+00 causal_eps=1.00e-02 causal_min_weight=8.77e-01
+[2026-10-17 11:48:10,957][naviernet.training][INFO] - step 12250 | lr=2.00e-03 | energy_liquid=1.72e-01 theta_bc=5.61e-02 grad_norm=8.76e+00 causal_eps=1.00e-02 causal_min_weight=7.68e-01
+[2026-10-17 11:48:42,759][naviernet.training][INFO] - step 12500 | outline guard: IoU mean 0.973 (floor 0.923)
+[2026-10-17 11:48:42,938][naviernet.training][INFO] - step 12500 | lr=2.00e-03 | energy_liquid=1.01e-01 theta_bc=1.48e-02 grad_norm=1.71e+00 causal_eps=1.00e-02 causal_min_weight=8.56e-01
+[2026-10-17 11:49:14,526][naviernet.training][INFO] - step 12750 | lr=2.00e-03 | energy_liquid=8.59e-02 theta_bc=5.85e-02 grad_norm=4.31e+00 causal_eps=1.00e-02 causal_min_weight=8.80e-01
+[2026-10-17 11:49:45,214][naviernet.training][INFO] - checkpoint written to ./outputs/trust-wpf9-seq-s0/checkpoints/ckpt.pt (13000 steps total)
+[2026-10-17 11:49:45,252][naviernet.training][INFO] - step 13000 | outline guard: IoU mean 0.973 (floor 0.923)
+[2026-10-17 11:49:45,404][naviernet.training][INFO] - step 13000 | lr=2.00e-03 | energy_liquid=1.04e-01 theta_bc=3.26e-02 grad_norm=2.80e+00 causal_eps=1.00e-02 causal_min_weight=8.53e-01
+[2026-10-17 11:50:16,177][naviernet.training][INFO] - step 13250 | lr=2.00e-03 | energy_liquid=8.55e-02 theta_bc=4.04e-02 grad_norm=6.48e+00 causal_eps=1.00e-02 causal_min_weight=8.79e-01
+[2026-10-17 11:50:46,675][naviernet.training][INFO] - step 13500 | outline guard: IoU mean 0.973 (floor 0.923)
+[2026-10-17 11:50:46,798][naviernet.training][INFO] - step 13500 | lr=2.00e-03 | energy_liquid=9.62e-02 theta_bc=2.32e-02 grad_norm=2.30e+00 causal_eps=1.00e-02 causal_min_weight=8.63e-01
+[2026-10-17 11:51:17,485][naviernet.training][INFO] - step 13750 | lr=2.00e-03 | energy_liquid=9.38e-02 theta_bc=3.05e-02 grad_norm=4.16e+00 causal_eps=1.00e-02 causal_min_weight=8.69e-01
+[2026-10-17 11:51:49,538][naviernet.training][INFO] - checkpoint written to ./outputs/trust-wpf9-seq-s0/checkpoints/ckpt.pt (14000 steps total)
+[2026-10-17 11:51:49,575][naviernet.training][INFO] - step 14000 | outline guard: IoU mean 0.973 (floor 0.923)
+[2026-10-17 11:51:49,741][naviernet.training][INFO] - step 14000 | lr=2.00e-03 | energy_liquid=8.66e-02 theta_bc=1.48e-02 grad_norm=3.60e+00 causal_eps=1.00e-02 causal_min_weight=8.78e-01
+[2026-10-17 11:52:21,814][naviernet.training][INFO] - step 14250 | lr=2.00e-03 | energy_liquid=8.48e-02 theta_bc=3.26e-02 grad_norm=6.64e+00 causal_eps=1.00e-02 causal_min_weight=8.81e-01
+[2026-10-17 11:52:53,912][naviernet.training][INFO] - step 14500 | outline guard: IoU mean 0.973 (floor 0.923)
+[2026-10-17 11:52:54,081][naviernet.training][INFO] - step 14500 | lr=1.00e-03 | energy_liquid=8.55e-02 theta_bc=5.03e-02 grad_norm=8.04e+00 causal_eps=1.00e-02 causal_min_weight=8.78e-01
+[2026-10-17 11:53:24,909][naviernet.training][INFO] - step 14750 | lr=1.00e-03 | energy_liquid=1.13e-01 theta_bc=1.07e-02 grad_norm=1.25e+00 causal_eps=1.00e-02 causal_min_weight=8.43e-01
+[2026-10-17 11:53:55,102][naviernet.training][INFO] - checkpoint written to ./outputs/trust-wpf9-seq-s0/checkpoints/ckpt.pt (15000 steps total)
+[2026-10-17 11:53:55,138][naviernet.training][INFO] - step 15000 | outline guard: IoU mean 0.973 (floor 0.923)
+[2026-10-17 11:53:55,255][naviernet.training][INFO] - step 15000 | lr=1.00e-03 | energy_liquid=8.07e-02 theta_bc=9.14e-03 grad_norm=9.93e-01 causal_eps=1.00e-02 causal_min_weight=8.83e-01
+[2026-10-17 11:54:25,605][naviernet.training][INFO] - step 15250 | lr=1.00e-03 | energy_liquid=1.07e-01 theta_bc=7.78e-03 grad_norm=1.21e+00 causal_eps=1.00e-02 causal_min_weight=8.54e-01
+[2026-10-17 11:54:55,675][naviernet.training][INFO] - step 15500 | outline guard: IoU mean 0.973 (floor 0.923)
+[2026-10-17 11:54:55,810][naviernet.training][INFO] - step 15500 | lr=1.00e-03 | energy_liquid=8.10e-02 theta_bc=2.10e-02 grad_norm=2.00e+00 causal_eps=1.00e-02 causal_min_weight=8.89e-01
+[2026-10-17 11:55:26,022][naviernet.training][INFO] - step 15750 | lr=1.00e-03 | energy_liquid=9.17e-02 theta_bc=8.26e-03 grad_norm=1.43e+00 causal_eps=1.00e-02 causal_min_weight=8.72e-01
+[2026-10-17 11:55:56,073][naviernet.training][INFO] - checkpoint written to ./outputs/trust-wpf9-seq-s0/checkpoints/ckpt.pt (16000 steps total)
+[2026-10-17 11:55:56,107][naviernet.training][INFO] - step 16000 | outline guard: IoU mean 0.973 (floor 0.923)
+[2026-10-17 11:55:56,235][naviernet.training][INFO] - step 16000 | lr=1.00e-03 | energy_liquid=9.19e-02 theta_bc=8.77e-03 grad_norm=8.96e-01 causal_eps=1.00e-02 causal_min_weight=8.69e-01
+[2026-10-17 11:55:56,240][naviernet.training][INFO] - checkpoint written to ./outputs/trust-wpf9-seq-s0/checkpoints/ckpt.pt (16000 steps total)
+[2026-10-17 11:55:57,849][__main__][INFO] - run_name=trust-wpf9-seq-s0 dataset=Series-1-w300 stage=evaluate
+[2026-10-17 11:55:57,849][__main__][INFO] - output dir: ./outputs/trust-wpf9-seq-s0
+[2026-10-17 11:55:57,852][naviernet.pipeline][INFO] - === stage: evaluate ===
+[2026-10-17 11:55:57,889][naviernet.training][INFO] - front geometry on: root (x*=0.7725, y*=0.5028), nose from x*=2.6713 at rate 0.887, w0=0.4691
+[2026-10-17 11:55:58,140][naviernet.evaluation][INFO] - trajectory written to ./outputs/trust-wpf9-seq-s0/trajectory.json
+[2026-10-17 11:55:58,608][naviernet.front_kinematics][INFO] - front-velocity report written to ./outputs/trust-wpf9-seq-s0/front_velocity.json
+[2026-10-17 11:55:58,691][naviernet.evaluation][INFO] - IoU per frame: {1: 0.954, 2: 0.965, 3: 0.972, 4: 0.979, 5: 0.98, 6: 0.97, 7: 0.978, 8: 0.975, 9: 0.985, 10: 0.968}
+[2026-10-17 11:55:58,691][naviernet.evaluation][INFO] - inferred nose speed: 177 mm/s
+[2026-10-17 11:55:58,692][naviernet.evaluation][INFO] - metrics written to ./outputs/trust-wpf9-seq-s0/metrics.json
+[2026-10-17 11:56:08,498][naviernet.audit][INFO] - audit: outline=pass(0.954) nose=pass(0.0449) outline_drop=pass(0) mirror=FAIL(0.345) residuals=FAIL(0.295) flux=FAIL(0.37) heat=FAIL(1.52) residuals_in_time=FAIL(0.297) flux_in_time=FAIL(0.37) jump_shape=FAIL(72.6)
+wrote ./outputs/trust-wpf9-seq-s0/report/index.html
+  FAIL  The equations hold everywhere
+  PENDING  The seeds agree
+  FAIL  The fields are mirror-symmetric
+  FAIL  Mass and heat close
+  FAIL  Where the shape blocks the physics

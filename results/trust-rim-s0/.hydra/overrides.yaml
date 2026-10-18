@@ -1,0 +1,17 @@
+- paths.root=/root/navier-net
+- dataset=Series-1-w300
+- experiment=trusted_w300
+- model=trusted
+- training=trusted
+- run_name=trust-rim-s0
+- training.seed=0
+- training.device=cuda
+- training.checkpoint_every=1000
+- training.weights.energy_liquid=10.0
+- training.weights.brinkman=5.0
+- experiment.footprint_wetting=microlayer
+- experiment.microlayer_mode=fit
+- experiment.microlayer_um=0.5
+- training.growth_closure_weight=1.0
+- training.growth_closure_stride=6
+- stage=evaluate

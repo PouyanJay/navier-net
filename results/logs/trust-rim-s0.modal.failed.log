@@ -1,0 +1,206 @@
+Note that running a local entrypoint in detached mode only keeps the last triggered Modal function alive after the parent process has been killed or disconnected.
+✓ Initialized. View run at 
+https://modal.com/apps/jahangiri-pouyan/main/ap-S9Njxh6KUp72dMqTG0LJ1q
+✓ Created objects.
+├── ✓ Uploaded 
+│   ./scripts/modal_bench.py
+├── ✓ Uploaded 
+│   ./data/processed/Series-1-w300/ten
+│   sors.rim-centre-only.npz
+├── ✓ Uploaded ./configs
+├── ✓ Uploaded ./src
+├── ✓ Created Function time_steps.
+└── ✓ Created Function bench.
+dispatching seeds [0] on A10G as trust-rim-s* training.weights.energy_liquid=10.0 training.weights.brinkman=5.0 experiment.footprint_wetting=microlayer experiment.microlayer_mode=fit experiment.microlayer_um=0.5 training.growth_closure_weight=1.0 training.growth_closure_stride=6
+trust-rim-s0: 10000 steps to train
+[2026-10-17 23:10:12,169][__main__][INFO] - run_name=trust-rim-s0 dataset=Series-1-w300 stage=train
+[2026-10-17 23:10:12,408][__main__][INFO] - output dir: /root/navier-net/outputs/trust-rim-s0
+[2026-10-17 23:10:12,419][naviernet.pipeline][INFO] - === stage: train ===
+[2026-10-17 23:10:12,590][naviernet.training][INFO] - front geometry on: root (x*=0.7725, y*=0.5028), nose from x*=2.6713 at rate 0.889, w0=0.3848
+[2026-10-17 23:10:14,511][naviernet.training][INFO] - front velocity on: 8 frame pairs [(1, 2), (2, 3), (3, 4), (4, 5), (5, 6), (6, 7), (7, 8), (8, 9)], v_ref=0.8890, 16 body / 4 cap bins at 4 samples each, blur 1.5 px
+[2026-10-17 23:10:14,512][naviernet.training][INFO] - front velocity: no target from frames [9] (held out of supervision, or across an excluded frame)
+[2026-10-17 23:10:14,524][naviernet.training][INFO] - root supervision on: 9 frames [1, 2, 3, 4, 5, 6, 7, 8, 9], bluntness targets 0.619 -> 0.872, 48 cap samples
+[2026-10-17 23:10:14,555][naviernet.training][INFO] - energy budget of the measured growth: latent_power_mW_mean=3.29 latent_power_mW_max=4.06 footprint_power_mW_mean=2.94 wet_fraction_estimate=0.895
+[2026-10-17 23:10:14,623][naviernet.training][INFO] - resuming from /root/navier-net/outputs/trust-rim-s0/checkpoints/ckpt.pt at step 2000
+[2026-10-17 23:10:14,624][naviernet.training][INFO] - training steps 2001-12000 on cuda
+[2026-10-17 23:10:16,062][naviernet.training][INFO] - step  2001 | lr=2.00e-03 | data=5.78e-04 vof=1.74e-03 div=6.03e-04 bc=4.44e-04 brinkman=1.72e-02 vapour_potential=1.63e-01 kinematic=2.77e-05 laplace=5.04e+00 energy_liquid=3.65e-03 theta_bc=1.95e+00 fv_normal=3.24e-04 fv_apex=2.90e-04 root_sdf=1.04e-03 root_blunt=9.56e-06 mass_bal=2.76e-03 mass_bal_max=1.36e-01 film_um=5.00e-01 grad_norm=1.95e+00 causal_eps=1.00e-02 causal_min_weight=9.99e-01
+[2026-10-17 23:13:18,151][naviernet.training][INFO] - step  2500 | rebalanced weights: data=10 vof=2.9 div=2.89 bc=3.37 brinkman=1.67 vapour_potential=0.136 kinematic=39.4 laplace=1 energy_liquid=3.06 theta_bc=10
+[2026-10-17 23:13:18,453][naviernet.training][INFO] - step  2500 | lr=1.00e-03 | data=5.34e-04 vof=1.34e-03 div=9.65e-04 bc=6.12e-04 brinkman=2.47e-02 vapour_potential=1.30e-01 kinematic=2.94e-05 laplace=5.06e+00 energy_liquid=3.52e-03 theta_bc=1.95e+00 fv_normal=3.05e-04 fv_apex=2.79e-04 root_sdf=1.05e-03 root_blunt=1.09e-05 mass_bal=5.79e-03 mass_bal_max=1.82e-01 film_um=5.00e-01 grad_norm=2.10e+00 causal_eps=1.00e-02 causal_min_weight=9.99e-01
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/root/navier-net/src/naviernet/cli.py", line 48, in <module>
+    main()
+  File "/usr/local/lib/python3.12/site-packages/hydra/main.py", line 94, in decorated_main
+    _run_hydra(
+  File "/usr/local/lib/python3.12/site-packages/hydra/_internal/utils.py", line 394, in _run_hydra
+    _run_app(
+  File "/usr/local/lib/python3.12/site-packages/hydra/_internal/utils.py", line 457, in _run_app
+    run_and_report(
+  File "/usr/local/lib/python3.12/site-packages/hydra/_internal/utils.py", line 220, in run_and_report
+    return func()
+           ^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/hydra/_internal/utils.py", line 458, in <lambda>
+    lambda: hydra.run(
+            ^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/hydra/_internal/hydra.py", line 119, in run
+    ret = run_job(
+          ^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/hydra/core/utils.py", line 189, in run_job
+    ret.return_value = task_function(task_cfg)
+                       ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/navier-net/src/naviernet/cli.py", line 44, in main
+    Pipeline(cfg).run(cfg.stage)
+  File "/root/navier-net/src/naviernet/pipeline.py", line 141, in run
+    getattr(self, name)()
+  File "/root/navier-net/src/naviernet/pipeline.py", line 48, in train
+    model, data, state = training.train(self.cfg, self.paths, steps=steps, on_log=on_log)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/navier-net/src/naviernet/training.py", line 1956, in train
+    losses[eq.weight_key] = eq.term(ctx)
+                            ^^^^^^^^^^^^
+  File "/root/navier-net/src/naviernet/physics/registry.py", line 305, in _theta_bc_term
+    return thermal_boundary_losses(ctx.model, ctx.groups, batches, ctx.c)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/navier-net/src/naviernet/physics/residuals.py", line 501, in thermal_boundary_losses
+    liquid * (model.temperature(batches.initial, cx) - groups["theta_init"]) ** 2
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/navier-net/src/naviernet/models/pinn.py", line 1069, in temperature
+    return self._temperature_gate(x, c) * self._even(self._require("T"), x, c)
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/navier-net/src/naviernet/models/pinn.py", line 350, in _even
+    return net(x, c)
+           ^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/navier-net/src/naviernet/models/pinn.py", line 93, in forward
+    return self.mlp(feats)
+           ^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+            ^^^^^^^^^^^^^
+KeyboardInterrupt
+╭───────────────────── Traceback (most recent call last) ──────────────────────╮
+│ ./scripts/modal_bench.py:240 in    │
+│ main                                                                         │
+│                                                                              │
+│   239 │   # One seed's failure must not end the app and cancel the others mi │
+│ ❱ 240 │   for result in runner.map(                                          │
+│   241 │   │   wanted,                                                        │
+│                                                                              │
+│ ~/.local/share/uv/tools/modal/lib/python3.13/site-packages/modal │
+│ /_utils/async_utils.py:856 in __iter__                                       │
+│                                                                              │
+│    855 │   │   │   with Runner() as runner:                                  │
+│ ❱  856 │   │   │   │   yield from run_async_gen(runner, self._async_iterable │
+│    857 │   │   except NestedEventLoops:                                      │
+│                                                                              │
+│ ~/.local/share/uv/tools/modal/lib/python3.13/site-packages/modal │
+│ /_utils/async_utils.py:934 in run_async_gen                                  │
+│                                                                              │
+│    933 │   │   │   else:                                                     │
+│ ❱  934 │   │   │   │   next_yield = runner.run(gen.asend(next_send))  # type │
+│    935 │   │   except KeyboardInterrupt as e:                                │
+│                                                                              │
+│ ~/.local/share/uv/python/cpython-3.13.13-macos-aarch64-none/lib/ │
+│ python3.13/asyncio/base_events.py:725 in run_until_complete                  │
+│                                                                              │
+│    724 │   │                                                                 │
+│ ❱  725 │   │   return future.result()                                        │
+│    726                                                                       │
+│                                                                              │
+│ ~/.local/share/uv/tools/modal/lib/python3.13/site-packages/modal │
+│ /_utils/async_utils.py:766 in asend                                          │
+│                                                                              │
+│    765 │   │   self.iterated = True                                          │
+│ ❱  766 │   │   return await self.gen.asend(value)                            │
+│    767                                                                       │
+│                                                                              │
+│ ~/.local/share/uv/tools/modal/lib/python3.13/site-packages/modal │
+│ /parallel_map.py:1042 in _map_async                                          │
+│                                                                              │
+│   1041 │   async_input_gen = async_zip(*[sync_or_async_iter(it) for it in in │
+│ ❱ 1042 │   async for output in _map_helper(                                  │
+│   1043 │   │   self,                                                         │
+│                                                                              │
+│ ~/.local/share/uv/tools/modal/lib/python3.13/site-packages/modal │
+│ /parallel_map.py:1015 in _map_helper                                         │
+│                                                                              │
+│   1014 │   ) as map_output_stream:                                           │
+│ ❱ 1015 │   │   async for output in map_output_stream:                        │
+│   1016 │   │   │   yield output                                              │
+│                                                                              │
+│ ~/.local/share/uv/tools/modal/lib/python3.13/site-packages/modal │
+│ /_utils/async_utils.py:1108 in async_merge                                   │
+│                                                                              │
+│   1107 │   │   │   │   │   assert_type(item, ExceptionWrapper)               │
+│ ❱ 1108 │   │   │   │   │   raise item.value                                  │
+│   1109                                                                       │
+│                                                                              │
+│ ~/.local/share/uv/tools/modal/lib/python3.13/site-packages/modal │
+│ /_utils/async_utils.py:1087 in producer                                      │
+│                                                                              │
+│   1086 │   │   │   async with aclosing(generator) as stream:                 │
+│ ❱ 1087 │   │   │   │   async for item in stream:                             │
+│   1088 │   │   │   │   │   await queue.put(ValueWrapper(item))               │
+│                                                                              │
+│ ~/.local/share/uv/tools/modal/lib/python3.13/site-packages/modal │
+│ /_object.py:61 in wrapped                                                    │
+│                                                                              │
+│    60 │   │   async with aclosing(method(self, *args, **kwargs)) as stream:  │
+│ ❱  61 │   │   │   async for item in stream:                                  │
+│    62 │   │   │   │   yield item                                             │
+│                                                                              │
+│ ~/.local/share/uv/tools/modal/lib/python3.13/site-packages/modal │
+│ /_functions.py:1948 in _map                                                  │
+│                                                                              │
+│   1947 │   │   │   ) as stream:                                              │
+│ ❱ 1948 │   │   │   │   async for item in stream:                             │
+│   1949 │   │   │   │   │   yield item                                        │
+│                                                                              │
+│ ~/.local/share/uv/tools/modal/lib/python3.13/site-packages/modal │
+│ /parallel_map.py:971 in _map_invocation_inputplane                           │
+│                                                                              │
+│    970 │   ) as merged:                                                      │
+│ ❱  971 │   │   async for maybe_output in merged:                             │
+│    972 │   │   │   if maybe_output is not None:  # ignore None sentinels     │
+│                                                                              │
+│ ~/.local/share/uv/tools/modal/lib/python3.13/site-packages/modal │
+│ /_utils/async_utils.py:1108 in async_merge                                   │
+│                                                                              │
+│   1107 │   │   │   │   │   assert_type(item, ExceptionWrapper)               │
+│ ❱ 1108 │   │   │   │   │   raise item.value                                  │
+│   1109                                                                       │
+│                                                                              │
+│ ~/.local/share/uv/tools/modal/lib/python3.13/site-packages/modal │
+│ /_utils/async_utils.py:1087 in producer                                      │
+│                                                                              │
+│   1086 │   │   │   async with aclosing(generator) as stream:                 │
+│ ❱ 1087 │   │   │   │   async for item in stream:                             │
+│   1088 │   │   │   │   │   await queue.put(ValueWrapper(item))               │
+│                                                                              │
+│ ~/.local/share/uv/tools/modal/lib/python3.13/site-packages/modal │
+│ /parallel_map.py:791 in retry_inputs                                         │
+│                                                                              │
+│    790 │   │   │   await map_items_manager.add_items_inputplane(request_item │
+│ ❱  791 │   │   │   await send_map_start_or_continue(request_items)           │
+│    792 │   │   yield                                                         │
+│                                                                              │
+│ ~/.local/share/uv/tools/modal/lib/python3.13/site-packages/modal │
+│ /parallel_map.py:749 in send_map_start_or_continue                           │
+│                                                                              │
+│    748 │   │                                                                 │
+│ ❱  749 │   │   response: api_pb2.MapStartOrContinueResponse = await input_pl │
+│    750 │   │   │   request,                                                  │
+╰──────────────────────────────────────────────────────────────────────────────╯
+ConflictError: workspace ac-qGM4V5aorrwr9X7CBLnO5A is disabled
