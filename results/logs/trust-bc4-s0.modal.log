@@ -1,0 +1,47 @@
+Note that running a local entrypoint in detached mode only keeps the last triggered Modal function alive after the parent process has been killed or disconnected.
+✓ Initialized. View run at 
+https://modal.com/apps/jahangiri-pouyan/main/ap-oeGOAK1xjEwRdHDXhuMsWA
+✓ Created objects.
+├── ✓ Uploaded 
+│   ./scripts/modal_bench.py
+├── ✓ Uploaded 
+│   ./data/processed/Series-1-w300/ten
+│   sors.npz
+├── ✓ Uploaded ./configs
+├── ✓ Uploaded ./src
+├── ✓ Created Function time_steps.
+├── ✓ Created Function bench.
+├── ✓ Created Function sweep_gpu.
+└── ✓ Created Function sweep_cpu.
+dispatching seeds [0] on A10G as trust-bc4-s* experiment.flow_rate_mL_hr=10.0 training.weights.energy_liquid=10.0 training.weights.brinkman=5.0 experiment.footprint_wetting=microlayer experiment.microlayer_mode=fit experiment.microlayer_um=0.5 training.growth_closure_weight=1.0 training.growth_closure_stride=6 training.n_coll=12288 training.n_data=12288 training.n_bc=2048 training.steps=5250 training.physics_lr_halflife=625 training.outline_guard_every=125 training.kin_ramp=75 training.log_every=125
+trust-bc4-s0: 250 steps to train
+[2026-10-19 06:55:38,742][__main__][INFO] - run_name=trust-bc4-s0 dataset=Series-1-w300 stage=train
+[2026-10-19 06:55:38,978][__main__][INFO] - output dir: /root/navier-net/outputs/trust-bc4-s0
+[2026-10-19 06:55:38,990][naviernet.pipeline][INFO] - === stage: train ===
+[2026-10-19 06:55:39,166][naviernet.training][INFO] - front geometry on: root (x*=0.7837, y*=0.4860), nose from x*=2.6713 at rate 0.889, w0=0.3820
+[2026-10-19 06:55:41,136][naviernet.training][INFO] - front velocity on: 8 frame pairs [(1, 2), (2, 3), (3, 4), (4, 5), (5, 6), (6, 7), (7, 8), (8, 9)], v_ref=0.8890, 16 body / 4 cap bins at 4 samples each, blur 1.5 px
+[2026-10-19 06:55:41,136][naviernet.training][INFO] - front velocity: no target from frames [9] (held out of supervision, or across an excluded frame)
+[2026-10-19 06:55:41,148][naviernet.training][INFO] - root supervision on: 9 frames [1, 2, 3, 4, 5, 6, 7, 8, 9], bluntness targets 0.653 -> 0.875, 48 cap samples
+[2026-10-19 06:55:41,180][naviernet.training][INFO] - energy budget of the measured growth: latent_power_mW_mean=3.25 latent_power_mW_max=4.03 footprint_power_mW_mean=2.93 wet_fraction_estimate=0.891
+[2026-10-19 06:55:41,236][naviernet.training][INFO] - resuming from /root/navier-net/outputs/trust-bc4-s0/checkpoints/ckpt.pt at step 5000
+[2026-10-19 06:55:41,237][naviernet.training][INFO] - geometry frozen at the warm-up's fit: the physics stage trains the fields
+[2026-10-19 06:55:41,238][naviernet.training][INFO] - training steps 5001-5250 on cuda
+[2026-10-19 06:55:43,274][naviernet.training][INFO] - step  5001 | lr=1.25e-04 | data=5.03e-04 vof=3.20e-02 div=1.21e-02 bc=1.46e-03 brinkman=1.30e-02 vapour_potential=2.99e-02 kinematic=3.43e-03 laplace=2.94e-01 energy_liquid=6.87e-02 theta_bc=1.02e-02 mass_bal=1.17e-02 mass_bal_max=3.12e-01 growth_closure=5.65e-02 growth_closure_max=4.58e-01 film_um=2.67e-01 grad_norm=1.44e+00 causal_eps=1.00e-02 causal_min_weight=8.85e-01
+[2026-10-19 06:57:29,581][naviernet.training][INFO] - step  5125 | outline guard: IoU mean 0.984 (floor 0.934)
+[2026-10-19 06:57:29,824][naviernet.training][INFO] - step  5125 | lr=1.25e-04 | data=5.00e-04 vof=3.51e-02 div=1.17e-02 bc=1.46e-03 brinkman=1.25e-02 vapour_potential=2.80e-02 kinematic=3.65e-03 laplace=2.93e-01 energy_liquid=7.69e-02 theta_bc=1.12e-02 mass_bal=1.01e-02 mass_bal_max=3.01e-01 growth_closure=5.31e-02 growth_closure_max=4.39e-01 film_um=2.65e-01 grad_norm=2.30e+00 causal_eps=1.00e-02 causal_min_weight=8.75e-01
+[2026-10-19 06:59:17,060][naviernet.training][INFO] - step  5250 | outline guard: IoU mean 0.984 (floor 0.934)
+[2026-10-19 06:59:17,299][naviernet.training][INFO] - step  5250 | lr=1.25e-04 | data=5.23e-04 vof=3.16e-02 div=1.20e-02 bc=1.28e-03 brinkman=1.26e-02 vapour_potential=2.87e-02 kinematic=3.51e-03 laplace=2.93e-01 energy_liquid=7.40e-02 theta_bc=1.15e-02 mass_bal=1.14e-02 mass_bal_max=3.09e-01 growth_closure=5.45e-02 growth_closure_max=4.44e-01 film_um=2.64e-01 grad_norm=2.65e+00 causal_eps=1.00e-02 causal_min_weight=8.81e-01
+[2026-10-19 06:59:17,352][naviernet.training][INFO] - checkpoint written to /root/navier-net/outputs/trust-bc4-s0/checkpoints/ckpt.pt (5250 steps total)
+[2026-10-19 06:59:23,284][__main__][INFO] - run_name=trust-bc4-s0 dataset=Series-1-w300 stage=evaluate
+[2026-10-19 06:59:23,285][__main__][INFO] - output dir: /root/navier-net/outputs/trust-bc4-s0
+[2026-10-19 06:59:23,296][naviernet.pipeline][INFO] - === stage: evaluate ===
+[2026-10-19 06:59:23,619][naviernet.training][INFO] - front geometry on: root (x*=0.7837, y*=0.4860), nose from x*=2.6713 at rate 0.889, w0=0.3820
+[2026-10-19 06:59:24,092][naviernet.evaluation][INFO] - trajectory written to /root/navier-net/outputs/trust-bc4-s0/trajectory.json
+[2026-10-19 06:59:24,970][naviernet.front_kinematics][INFO] - front-velocity report written to /root/navier-net/outputs/trust-bc4-s0/front_velocity.json
+[2026-10-19 06:59:25,509][naviernet.evaluation][INFO] - IoU per frame: {1: 0.979, 2: 0.982, 3: 0.984, 4: 0.984, 5: 0.981, 6: 0.983, 7: 0.989, 8: 0.986, 9: 0.986, 10: 0.982}
+[2026-10-19 06:59:25,509][naviernet.evaluation][INFO] - inferred nose speed: 177 mm/s
+[2026-10-19 06:59:25,512][naviernet.evaluation][INFO] - metrics written to /root/navier-net/outputs/trust-bc4-s0/metrics.json
+[2026-10-19 06:59:47,320][naviernet.audit][INFO] - audit: outline=pass(0.979) nose=pass(0.0225) outline_drop=pass(0) mirror=FAIL(0.514) residuals=FAIL(0.549) flux=FAIL(0.301) heat=FAIL(0.677) residuals_in_time=FAIL(0.563) flux_in_time=FAIL(0.31) jump_shape=FAIL(49.2)
+downloaded ./outputs/trust-bc4-s0
+✓ App completed. View run at 
+https://modal.com/apps/jahangiri-pouyan/main/ap-oeGOAK1xjEwRdHDXhuMsWA
