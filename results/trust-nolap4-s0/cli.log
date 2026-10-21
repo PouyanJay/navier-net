@@ -1,0 +1,25 @@
+[2026-10-21 02:05:59,838][__main__][INFO] - run_name=trust-nolap4-s0 dataset=Series-1-w300 stage=train
+[2026-10-21 02:05:59,838][__main__][INFO] - output dir: /root/navier-net/outputs/trust-nolap4-s0
+[2026-10-21 02:05:59,850][naviernet.pipeline][INFO] - === stage: train ===
+[2026-10-21 02:06:00,774][naviernet.warmup_cache][INFO] - warm-up reused from /root/navier-net/outputs/_warmup/Series-1-w300/845a3e3748258900 (3000 steps not retrained)
+[2026-10-21 02:06:00,900][naviernet.training][INFO] - front geometry on: root (x*=0.7837, y*=0.4860), nose from x*=2.6713 at rate 0.889, w0=0.3820
+[2026-10-21 02:06:03,128][naviernet.training][INFO] - front velocity on: 8 frame pairs [(1, 2), (2, 3), (3, 4), (4, 5), (5, 6), (6, 7), (7, 8), (8, 9)], v_ref=0.8890, 16 body / 4 cap bins at 4 samples each, blur 1.5 px
+[2026-10-21 02:06:03,128][naviernet.training][INFO] - front velocity: no target from frames [9] (held out of supervision, or across an excluded frame)
+[2026-10-21 02:06:03,141][naviernet.training][INFO] - root supervision on: 9 frames [1, 2, 3, 4, 5, 6, 7, 8, 9], bluntness targets 0.653 -> 0.875, 48 cap samples
+[2026-10-21 02:06:03,202][naviernet.training][INFO] - energy budget of the measured growth: latent_power_mW_mean=3.25 latent_power_mW_max=4.03 footprint_power_mW_mean=2.93 wet_fraction_estimate=0.891
+[2026-10-21 02:06:03,272][naviernet.training][INFO] - resuming from /root/navier-net/outputs/trust-nolap4-s0/checkpoints/ckpt.pt at step 3000
+[2026-10-21 02:06:03,273][naviernet.training][WARNING] - outline guard: this run was resumed past its warm-up without a record of the warm-up's fit, so the guard cannot fire; the audit's outline_drop verdict is absent for the same reason.
+[2026-10-21 02:06:03,273][naviernet.training][INFO] - geometry frozen at the warm-up's fit: the physics stage trains the fields
+[2026-10-21 02:06:03,273][naviernet.training][INFO] - training steps 3001-5250 on cuda
+[2026-10-21 02:06:04,438][naviernet.training][INFO] - warm-up fit recorded: IoU mean 0.984, min 0.979
+[2026-10-21 02:06:04,439][naviernet.training][INFO] - geometry frozen at the warm-up's fit: the physics stage trains the fields
+[2026-10-21 02:06:04,440][naviernet.training][INFO] - step  3001 | Stage-B physics engaged (brinkman, vapour_potential, kinematic, laplace, energy_liquid, theta_bc)
+[2026-10-21 02:06:05,506][naviernet.training][INFO] - step  3001 | lr=1.00e-03 | data=5.22e-04 vof=4.81e-04 div=1.48e-01 bc=1.40e-04 brinkman=9.88e-02 vapour_potential=1.21e-01 kinematic=7.52e-06 laplace=5.14e+00 energy_liquid=3.48e-03 theta_bc=1.99e+00 mass_bal=9.40e-01 mass_bal_max=1.85e+00 growth_closure=1.40e-01 growth_closure_max=6.66e-01 film_um=5.01e-01 grad_norm=5.59e+01 causal_eps=1.00e-02 causal_min_weight=8.89e-01
+[2026-10-21 02:07:59,518][naviernet.training][INFO] - step  3125 | outline guard: IoU mean 0.984 (floor 0.934)
+[2026-10-21 02:07:59,784][naviernet.training][INFO] - step  3125 | lr=1.00e-03 | data=5.02e-04 vof=2.75e-02 div=2.00e-02 bc=4.74e-03 brinkman=4.16e-03 vapour_potential=3.84e-02 kinematic=3.38e-03 laplace=8.03e+00 energy_liquid=9.77e-02 theta_bc=1.29e-01 mass_bal=1.60e-02 mass_bal_max=5.25e-01 growth_closure=1.22e-01 growth_closure_max=5.13e-01 film_um=4.48e-01 grad_norm=1.17e+01 causal_eps=1.00e-02 causal_min_weight=8.50e-01
+[2026-10-21 02:09:52,431][naviernet.training][INFO] - step  3250 | outline guard: IoU mean 0.984 (floor 0.934)
+[2026-10-21 02:09:52,699][naviernet.training][INFO] - step  3250 | lr=1.00e-03 | data=5.32e-04 vof=4.07e-02 div=1.48e-02 bc=3.02e-03 brinkman=3.55e-03 vapour_potential=3.59e-02 kinematic=3.73e-03 laplace=8.22e+00 energy_liquid=1.08e-01 theta_bc=9.33e-02 mass_bal=7.82e-03 mass_bal_max=3.31e-01 growth_closure=9.12e-02 growth_closure_max=4.62e-01 film_um=4.06e-01 grad_norm=8.92e+00 causal_eps=1.00e-02 causal_min_weight=8.38e-01
+[2026-10-21 02:11:41,305][naviernet.training][INFO] - step  3375 | outline guard: IoU mean 0.984 (floor 0.934)
+[2026-10-21 02:11:41,588][naviernet.training][INFO] - step  3375 | lr=1.00e-03 | data=5.12e-04 vof=2.91e-02 div=1.33e-02 bc=1.98e-03 brinkman=2.91e-03 vapour_potential=3.19e-02 kinematic=3.29e-03 laplace=8.54e+00 energy_liquid=9.86e-02 theta_bc=6.20e-02 mass_bal=7.34e-03 mass_bal_max=3.56e-01 growth_closure=8.48e-02 growth_closure_max=4.68e-01 film_um=3.78e-01 grad_norm=6.12e+00 causal_eps=1.00e-02 causal_min_weight=8.56e-01
+[2026-10-21 02:13:31,524][naviernet.training][INFO] - step  3500 | outline guard: IoU mean 0.984 (floor 0.934)
+[2026-10-21 02:13:31,790][naviernet.training][INFO] - step  3500 | lr=5.00e-04 | data=5.20e-04 vof=3.06e-02 div=1.17e-02 bc=1.73e-03 brinkman=3.15e-03 vapour_potential=3.38e-02 kinematic=3.18e-03 laplace=8.66e+00 energy_liquid=8.85e-02 theta_bc=4.44e-02 mass_bal=7.65e-03 mass_bal_max=3.31e-01 growth_closure=8.21e-02 growth_closure_max=5.09e-01 film_um=3.47e-01 grad_norm=5.16e+00 causal_eps=1.00e-02 causal_min_weight=8.67e-01
