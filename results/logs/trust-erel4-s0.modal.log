@@ -1,0 +1,86 @@
+Note that running a local entrypoint in detached mode only keeps the last triggered Modal function alive after the parent process has been killed or disconnected.
+✓ Initialized. View run at 
+https://modal.com/apps/jahangiri-pouyan/main/ap-naJ0IWpXBgsb8vEH7FESRt
+✓ Created objects.
+├── ✓ Uploaded 
+│   ./scripts/modal_bench.py
+├── ✓ Uploaded 
+│   ./data/processed/Series-1-w300/ten
+│   sors.npz
+├── ✓ Uploaded ./configs
+├── ✓ Uploaded ./src
+├── ✓ Created Function time_steps.
+├── ✓ Created Function bench.
+├── ✓ Created Function sweep_gpu.
+└── ✓ Created Function sweep_cpu.
+dispatching seeds [0] on A10G as trust-erel4-s* training.energy_relative=true
+trust-erel4-s0: 1250 steps to train
+[2026-10-21 06:16:38,532][__main__][INFO] - run_name=trust-erel4-s0 dataset=Series-1-w300 stage=train
+[2026-10-21 06:16:38,632][__main__][INFO] - output dir: /root/navier-net/outputs/trust-erel4-s0
+[2026-10-21 06:16:38,644][naviernet.pipeline][INFO] - === stage: train ===
+[2026-10-21 06:16:38,822][naviernet.training][INFO] - front geometry on: root (x*=0.7837, y*=0.4860), nose from x*=2.6713 at rate 0.889, w0=0.3820
+[2026-10-21 06:16:40,814][naviernet.training][INFO] - front velocity on: 8 frame pairs [(1, 2), (2, 3), (3, 4), (4, 5), (5, 6), (6, 7), (7, 8), (8, 9)], v_ref=0.8890, 16 body / 4 cap bins at 4 samples each, blur 1.5 px
+[2026-10-21 06:16:40,815][naviernet.training][INFO] - front velocity: no target from frames [9] (held out of supervision, or across an excluded frame)
+[2026-10-21 06:16:40,827][naviernet.training][INFO] - root supervision on: 9 frames [1, 2, 3, 4, 5, 6, 7, 8, 9], bluntness targets 0.653 -> 0.875, 48 cap samples
+[2026-10-21 06:16:40,859][naviernet.training][INFO] - energy budget of the measured growth: latent_power_mW_mean=3.25 latent_power_mW_max=4.03 footprint_power_mW_mean=2.93 wet_fraction_estimate=0.891
+[2026-10-21 06:16:40,914][naviernet.training][INFO] - resuming from /root/navier-net/outputs/trust-erel4-s0/checkpoints/ckpt.pt at step 4000
+[2026-10-21 06:16:40,915][naviernet.training][INFO] - geometry frozen at the warm-up's fit: the physics stage trains the fields
+[2026-10-21 06:16:40,915][naviernet.training][INFO] - training steps 4001-5250 on cuda
+[2026-10-21 06:16:42,939][naviernet.training][INFO] - step  4001 | lr=5.00e-04 | data=5.60e-04 vof=2.78e-02 div=1.18e-02 bc=1.44e-03 brinkman=3.37e-03 vapour_potential=3.38e-02 kinematic=3.02e-03 laplace=6.87e-05 energy_liquid=3.21e+01 theta_bc=5.53e-03 mass_bal=5.53e-03 mass_bal_max=3.01e-01 growth_closure=9.97e-02 growth_closure_max=6.16e-01 film_um=2.88e-01 grad_norm=2.23e+00 causal_eps=1.00e-02 causal_min_weight=7.94e-01
+[2026-10-21 06:18:31,937][naviernet.training][INFO] - step  4125 | outline guard: IoU mean 0.984 (floor 0.934)
+[2026-10-21 06:18:32,201][naviernet.training][INFO] - step  4125 | lr=2.50e-04 | data=5.35e-04 vof=2.71e-02 div=1.14e-02 bc=1.61e-03 brinkman=3.21e-03 vapour_potential=3.30e-02 kinematic=2.98e-03 laplace=8.81e-05 energy_liquid=2.53e-01 theta_bc=5.45e-03 mass_bal=5.92e-03 mass_bal_max=3.25e-01 growth_closure=9.18e-02 growth_closure_max=6.00e-01 film_um=2.78e-01 grad_norm=2.49e+00 causal_eps=1.00e-02 causal_min_weight=7.85e-01
+[2026-10-21 06:20:20,659][naviernet.training][INFO] - step  4250 | outline guard: IoU mean 0.984 (floor 0.934)
+[2026-10-21 06:20:20,910][naviernet.training][INFO] - step  4250 | lr=2.50e-04 | data=4.81e-04 vof=3.02e-02 div=1.14e-02 bc=1.31e-03 brinkman=3.21e-03 vapour_potential=3.37e-02 kinematic=3.05e-03 laplace=1.43e-05 energy_liquid=1.14e-01 theta_bc=4.74e-03 mass_bal=6.67e-03 mass_bal_max=3.84e-01 growth_closure=9.08e-02 growth_closure_max=5.99e-01 film_um=2.73e-01 grad_norm=1.83e+00 causal_eps=1.00e-02 causal_min_weight=8.08e-01
+[2026-10-21 06:22:08,652][naviernet.training][INFO] - step  4375 | outline guard: IoU mean 0.984 (floor 0.934)
+[2026-10-21 06:22:08,900][naviernet.training][INFO] - step  4375 | lr=2.50e-04 | data=5.03e-04 vof=3.03e-02 div=1.05e-02 bc=1.33e-03 brinkman=3.21e-03 vapour_potential=2.97e-02 kinematic=2.99e-03 laplace=1.32e-05 energy_liquid=1.81e-01 theta_bc=4.21e-03 mass_bal=5.53e-03 mass_bal_max=2.83e-01 growth_closure=8.85e-02 growth_closure_max=5.95e-01 film_um=2.69e-01 grad_norm=1.67e+00 causal_eps=1.00e-02 causal_min_weight=8.10e-01
+[2026-10-21 06:23:57,505][naviernet.training][INFO] - step  4500 | outline guard: IoU mean 0.984 (floor 0.934)
+[2026-10-21 06:23:57,762][naviernet.training][INFO] - step  4500 | lr=2.50e-04 | data=5.42e-04 vof=2.83e-02 div=1.07e-02 bc=1.51e-03 brinkman=2.99e-03 vapour_potential=3.04e-02 kinematic=3.14e-03 laplace=1.85e-05 energy_liquid=1.43e+00 theta_bc=4.34e-03 mass_bal=6.25e-03 mass_bal_max=3.08e-01 growth_closure=8.67e-02 growth_closure_max=5.92e-01 film_um=2.64e-01 grad_norm=2.15e+00 causal_eps=1.00e-02 causal_min_weight=8.29e-01
+[2026-10-21 06:25:45,099][naviernet.training][INFO] - step  4625 | outline guard: IoU mean 0.984 (floor 0.934)
+[2026-10-21 06:25:45,349][naviernet.training][INFO] - step  4625 | lr=2.50e-04 | data=5.19e-04 vof=3.25e-02 div=1.08e-02 bc=1.32e-03 brinkman=3.23e-03 vapour_potential=3.41e-02 kinematic=2.82e-03 laplace=1.29e-05 energy_liquid=1.18e+00 theta_bc=4.10e-03 mass_bal=7.18e-03 mass_bal_max=3.06e-01 growth_closure=8.37e-02 growth_closure_max=5.84e-01 film_um=2.59e-01 grad_norm=2.88e+00 causal_eps=1.00e-02 causal_min_weight=8.22e-01
+[2026-10-21 06:27:34,225][naviernet.training][INFO] - step  4750 | outline guard: IoU mean 0.984 (floor 0.934)
+[2026-10-21 06:27:34,467][naviernet.training][INFO] - step  4750 | lr=1.25e-04 | data=5.05e-04 vof=2.92e-02 div=1.24e-02 bc=1.78e-03 brinkman=3.15e-03 vapour_potential=3.12e-02 kinematic=2.87e-03 laplace=2.03e-05 energy_liquid=9.17e-02 theta_bc=3.88e-03 mass_bal=5.36e-03 mass_bal_max=3.29e-01 growth_closure=8.42e-02 growth_closure_max=5.88e-01 film_um=2.55e-01 grad_norm=2.23e+00 causal_eps=1.00e-02 causal_min_weight=8.34e-01
+[2026-10-21 06:29:22,409][naviernet.training][INFO] - step  4875 | outline guard: IoU mean 0.984 (floor 0.934)
+[2026-10-21 06:29:22,655][naviernet.training][INFO] - step  4875 | lr=1.25e-04 | data=5.08e-04 vof=2.75e-02 div=1.05e-02 bc=1.25e-03 brinkman=3.09e-03 vapour_potential=3.11e-02 kinematic=2.85e-03 laplace=7.91e-06 energy_liquid=7.20e-02 theta_bc=4.05e-03 mass_bal=6.88e-03 mass_bal_max=3.36e-01 growth_closure=8.26e-02 growth_closure_max=5.84e-01 film_um=2.52e-01 grad_norm=2.03e+00 causal_eps=1.00e-02 causal_min_weight=8.37e-01
+[2026-10-21 06:31:09,654][naviernet.training][INFO] - checkpoint written to /root/navier-net/outputs/trust-erel4-s0/checkpoints/ckpt.pt (5000 steps total)
+[2026-10-21 06:31:09,680][naviernet.training][INFO] - step  5000 | outline guard: IoU mean 0.984 (floor 0.934)
+[2026-10-21 06:31:09,923][naviernet.training][INFO] - step  5000 | lr=1.25e-04 | data=5.27e-04 vof=2.95e-02 div=1.08e-02 bc=1.62e-03 brinkman=2.98e-03 vapour_potential=2.78e-02 kinematic=2.90e-03 laplace=8.06e-06 energy_liquid=8.05e-02 theta_bc=3.71e-03 mass_bal=5.67e-03 mass_bal_max=2.79e-01 growth_closure=8.26e-02 growth_closure_max=5.85e-01 film_um=2.50e-01 grad_norm=1.97e+00 causal_eps=1.00e-02 causal_min_weight=8.50e-01
+[2026-10-21 06:32:58,176][naviernet.training][INFO] - step  5125 | outline guard: IoU mean 0.984 (floor 0.934)
+[2026-10-21 06:32:58,411][naviernet.training][INFO] - step  5125 | lr=1.25e-04 | data=5.18e-04 vof=2.91e-02 div=1.03e-02 bc=1.19e-03 brinkman=3.02e-03 vapour_potential=3.11e-02 kinematic=2.92e-03 laplace=2.68e-05 energy_liquid=1.33e-01 theta_bc=3.79e-03 mass_bal=5.93e-03 mass_bal_max=2.53e-01 growth_closure=8.27e-02 growth_closure_max=5.86e-01 film_um=2.48e-01 grad_norm=2.58e+00 causal_eps=1.00e-02 causal_min_weight=8.35e-01
+[2026-10-21 06:34:46,489][naviernet.training][INFO] - step  5250 | outline guard: IoU mean 0.984 (floor 0.934)
+[2026-10-21 06:34:46,745][naviernet.training][INFO] - step  5250 | lr=1.25e-04 | data=5.06e-04 vof=3.25e-02 div=1.10e-02 bc=1.25e-03 brinkman=2.93e-03 vapour_potential=3.12e-02 kinematic=3.06e-03 laplace=1.10e-05 energy_liquid=1.11e+01 theta_bc=3.73e-03 mass_bal=5.07e-03 mass_bal_max=2.28e-01 growth_closure=8.03e-02 growth_closure_max=5.79e-01 film_um=2.45e-01 grad_norm=2.55e+00 causal_eps=1.00e-02 causal_min_weight=8.40e-01
+[2026-10-21 06:34:46,797][naviernet.training][INFO] - checkpoint written to /root/navier-net/outputs/trust-erel4-s0/checkpoints/ckpt.pt (5250 steps total)
+[2026-10-21 06:34:51,647][__main__][INFO] - run_name=trust-erel4-s0 dataset=Series-1-w300 stage=evaluate
+[2026-10-21 06:34:51,648][__main__][INFO] - output dir: /root/navier-net/outputs/trust-erel4-s0
+[2026-10-21 06:34:51,659][naviernet.pipeline][INFO] - === stage: evaluate ===
+[2026-10-21 06:34:51,980][naviernet.training][INFO] - front geometry on: root (x*=0.7837, y*=0.4860), nose from x*=2.6713 at rate 0.889, w0=0.3820
+[2026-10-21 06:34:52,449][naviernet.evaluation][INFO] - trajectory written to /root/navier-net/outputs/trust-erel4-s0/trajectory.json
+[2026-10-21 06:34:53,330][naviernet.front_kinematics][INFO] - front-velocity report written to /root/navier-net/outputs/trust-erel4-s0/front_velocity.json
+[2026-10-21 06:34:53,868][naviernet.evaluation][INFO] - IoU per frame: {1: 0.977, 2: 0.985, 3: 0.984, 4: 0.982, 5: 0.981, 6: 0.981, 7: 0.989, 8: 0.987, 9: 0.987, 10: 0.983}
+[2026-10-21 06:34:53,868][naviernet.evaluation][INFO] - inferred nose speed: 177 mm/s
+[2026-10-21 06:34:53,871][naviernet.evaluation][INFO] - metrics written to /root/navier-net/outputs/trust-erel4-s0/metrics.json
+[2026-10-21 06:35:45,074][naviernet.audit][INFO] - audit: outline=pass(0.977) nose=pass(0.0225) outline_drop=pass(0) mirror=FAIL(0.5) residuals=FAIL(0.314) flux=FAIL(0.273) heat=FAIL(0.867) residuals_in_time=FAIL(0.456) flux_in_time=FAIL(0.273) jump_shape=FAIL(71)
+an error occurred during closing of asynchronous generator <async_generator object async_merge at 0x10bfb9e70>
+asyncgen: <async_generator object async_merge at 0x10bfb9e70>
+Traceback (most recent call last):
+  File "~/.local/share/uv/tools/modal/lib/python3.13/site-packages/modal/_utils/async_utils.py", line 856, in __iter__
+    yield from run_async_gen(runner, self._async_iterable)
+GeneratorExit
+
+During handling of the above exception, another exception occurred:
+
+RuntimeError: aclose(): asynchronous generator is already running
+an error occurred during closing of asynchronous generator <async_generator object Synchronizer._run_generator_async at 0x10c161900>
+asyncgen: <async_generator object Synchronizer._run_generator_async at 0x10c161900>
+Traceback (most recent call last):
+  File "~/.local/share/uv/tools/modal/lib/python3.13/site-packages/modal/_utils/async_utils.py", line 856, in __iter__
+    yield from run_async_gen(runner, self._async_iterable)
+GeneratorExit
+
+During handling of the above exception, another exception occurred:
+
+RuntimeError: aclose(): asynchronous generator is already running
+./outputs/trust-erel4-s0 exists; move it aside before downloading
+Task was destroyed but it is pending!
+task: <Task cancelling name='Task-1112' coro=<async_merge.<locals>.producer() running at ~/.local/share/uv/tools/modal/lib/python3.13/site-packages/modal/_utils/async_utils.py:1087> wait_for=<Future pending cb=[shield.<locals>._outer_done_callback() at ~/.local/share/uv/python/cpython-3.13.13-macos-aarch64-none/lib/python3.13/asyncio/tasks.py:975, Task.task_wakeup()]> cb=[gather.<locals>._done_callback() at ~/.local/share/uv/python/cpython-3.13.13-macos-aarch64-none/lib/python3.13/asyncio/tasks.py:820]>
+Task was destroyed but it is pending!
+task: <Task pending name='Task-4765' coro=<<async_generator_athrow without __name__>()> wait_for=<Future pending cb=[shield.<locals>._outer_done_callback() at ~/.local/share/uv/python/cpython-3.13.13-macos-aarch64-none/lib/python3.13/asyncio/tasks.py:975, Task.task_wakeup()]>>
