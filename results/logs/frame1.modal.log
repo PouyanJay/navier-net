@@ -1,0 +1,22 @@
+✓ Initialized. View run at 
+https://modal.com/apps/jahangiri-pouyan/main/ap-4ZYJGM2rWhvBcaTc7be2pz
+✓ Created objects.
+├── ✓ Uploaded 
+│   ./scripts/modal_bench.py
+├── ✓ Uploaded 
+│   ./data/processed/Series-1-w300/ten
+│   sors.npz
+├── ✓ Uploaded ./configs
+├── ✓ Uploaded ./src
+├── ✓ Created Function time_steps.
+├── ✓ Created Function bench.
+├── ✓ Created Function sweep_gpu.
+├── ✓ Created Function sweep_cpu.
+└── ✓ Created Function diagnose.
+FIXED cuda t0+0.0 {'vof': 0.109, 'div': 0.102, 'brinkman': 0.071, 'vapour_potential': 0.146, 'energy_liquid': 0.228}
+FIXED cuda t0+0.0001 {'vof': 0.109, 'div': 0.102, 'brinkman': 0.071, 'vapour_potential': 0.146, 'energy_liquid': 0.227}
+FIXED cpu t0+0.0 {'vof': 0.109, 'div': 0.102, 'brinkman': 0.071, 'vapour_potential': 0.146, 'energy_liquid': 0.228}
+Stopping app - local entrypoint completed.
+FIXED cpu t0+0.0001 {'vof': 0.109, 'div': 0.102, 'brinkman': 0.071, 'vapour_potential': 0.146, 'energy_liquid': 0.227}
+✓ App completed. View run at 
+https://modal.com/apps/jahangiri-pouyan/main/ap-4ZYJGM2rWhvBcaTc7be2pz
