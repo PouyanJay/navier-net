@@ -1,0 +1,77 @@
+Note that running a local entrypoint in detached mode only keeps the last triggered Modal function alive after the parent process has been killed or disconnected.
+✓ Initialized. View run at 
+https://modal.com/apps/jahangiri-pouyan/main/ap-rdtzC0FLigBHJD8VbjNz5Q
+✓ Created objects.
+├── ✓ Uploaded 
+│   ./scripts/modal_bench.py
+├── ✓ Uploaded 
+│   ./data/processed/Series-1-w300/ten
+│   sors.npz
+├── ✓ Uploaded ./configs
+├── ✓ Uploaded ./src
+├── ✓ Created Function time_steps.
+├── ✓ Created Function bench.
+├── ✓ Created Function sweep_gpu.
+└── ✓ Created Function sweep_cpu.
+dispatching seeds [0] on A10G as trust-hold4-s*
+trust-hold4-s0: 5250 steps to train
+[2026-10-22 15:16:11,295][__main__][INFO] - run_name=trust-hold4-s0 dataset=Series-1-w300 stage=train
+[2026-10-22 15:16:11,296][__main__][INFO] - output dir: /root/navier-net/outputs/trust-hold4-s0
+[2026-10-22 15:16:11,311][naviernet.pipeline][INFO] - === stage: train ===
+[2026-10-22 15:16:11,418][naviernet.warmup_cache][INFO] - warm-up 326ae4ee2d27dbc7 not cached: training its 3000 steps once
+[2026-10-22 15:16:11,530][naviernet.training][INFO] - front geometry on: root (x*=0.7837, y*=0.4860), nose from x*=2.6713 at rate 0.889, w0=0.3820
+[2026-10-22 15:16:14,294][naviernet.training][INFO] - front velocity on: 8 frame pairs [(1, 2), (2, 3), (3, 4), (4, 5), (5, 6), (6, 7), (7, 8), (8, 9)], v_ref=0.8890, 16 body / 4 cap bins at 4 samples each, blur 1.5 px
+[2026-10-22 15:16:14,295][naviernet.training][INFO] - front velocity: no target from frames [9] (held out of supervision, or across an excluded frame)
+[2026-10-22 15:16:14,309][naviernet.training][INFO] - root supervision on: 9 frames [1, 2, 3, 4, 5, 6, 7, 8, 9], bluntness targets 0.653 -> 0.875, 48 cap samples
+[2026-10-22 15:16:14,351][naviernet.training][INFO] - energy budget of the measured growth: latent_power_mW_mean=3.25 latent_power_mW_max=4.03 footprint_power_mW_mean=2.93 wet_fraction_estimate=0.891
+[2026-10-22 15:16:14,353][naviernet.training][INFO] - pressure and temperature nets held at their initialisation through the warm-up
+[2026-10-22 15:16:14,354][naviernet.training][INFO] - training steps 1-3000 on cuda
+[2026-10-22 15:16:16,308][naviernet.training][INFO] - step     1 | lr=2.00e-03 | data=1.11e-01 vof=3.71e-01 div=3.52e-03 bc=1.21e-01 brinkman=1.74e-04 vapour_potential=8.33e-04 kinematic=3.78e-02 laplace=4.23e+00 energy_liquid=4.38e-03 theta_bc=1.94e+00 fv_normal=1.02e-02 fv_apex=2.67e-03 root_sdf=1.03e-01 root_blunt=1.20e-02 mass_bal=1.30e+00 mass_bal_max=1.41e+00 film_um=5.00e-01 grad_norm=3.75e+01 causal_eps=1.00e-02 causal_min_weight=9.42e-01
+[2026-10-22 15:17:04,511][naviernet.training][INFO] - step   125 | lr=2.00e-03 | data=1.09e-02 vof=2.16e-02 div=1.36e-02 bc=6.43e-03 brinkman=2.22e-03 vapour_potential=2.28e-01 kinematic=2.17e-03 laplace=4.48e+00 energy_liquid=3.50e-03 theta_bc=1.94e+00 fv_normal=1.27e-03 fv_apex=9.59e-04 root_sdf=3.10e-03 root_blunt=1.07e-03 mass_bal=8.09e-03 mass_bal_max=2.69e-01 film_um=5.00e-01 grad_norm=1.14e+00 causal_eps=1.00e-02 causal_min_weight=9.95e-01
+[2026-10-22 15:17:53,135][naviernet.training][INFO] - step   250 | lr=2.00e-03 | data=1.06e-02 vof=5.88e-03 div=3.53e-03 bc=3.32e-03 brinkman=3.64e-03 vapour_potential=3.41e-01 kinematic=4.34e-04 laplace=4.51e+00 energy_liquid=3.31e-03 theta_bc=1.98e+00 fv_normal=1.47e-03 fv_apex=6.05e-04 root_sdf=2.67e-03 root_blunt=2.78e-04 mass_bal=4.56e-03 mass_bal_max=1.91e-01 film_um=5.00e-01 grad_norm=8.22e-01 causal_eps=1.00e-02 causal_min_weight=9.99e-01
+[2026-10-22 15:18:42,809][naviernet.training][INFO] - step   375 | lr=2.00e-03 | data=9.69e-03 vof=4.96e-03 div=2.34e-03 bc=3.46e-03 brinkman=3.97e-03 vapour_potential=3.35e-01 kinematic=3.80e-04 laplace=4.53e+00 energy_liquid=3.89e-03 theta_bc=1.97e+00 fv_normal=1.29e-03 fv_apex=2.89e-04 root_sdf=2.10e-03 root_blunt=1.95e-04 mass_bal=5.53e-03 mass_bal_max=2.27e-01 film_um=5.00e-01 grad_norm=1.18e+00 causal_eps=1.00e-02 causal_min_weight=9.99e-01
+Error executing job with overrides: ['paths.root=/root/navier-net', 'dataset=Series-1-w300', 'experiment=trusted_w300', 'model=trusted', 'training=trusted', 'run_name=trust-hold4-s0', 'training.seed=0', 'training.device=cuda', 'training.checkpoint_every=1000', 'training.steps=5250', 'stage=train']
+Traceback (most recent call last):
+  File "/root/navier-net/src/naviernet/cli.py", line 44, in main
+    Pipeline(cfg).run(cfg.stage)
+  File "/root/navier-net/src/naviernet/pipeline.py", line 141, in run
+    getattr(self, name)()
+  File "/root/navier-net/src/naviernet/pipeline.py", line 48, in train
+    model, data, state = training.train(self.cfg, self.paths, steps=steps, on_log=on_log)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/navier-net/src/naviernet/training.py", line 1902, in train
+    steps = warmup_cache.reuse_or_train(
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/navier-net/src/naviernet/warmup_cache.py", line 168, in reuse_or_train
+    train_steps(warmup)
+  File "/root/navier-net/src/naviernet/training.py", line 1907, in <lambda>
+    lambda n: train(cfg, paths, steps=n, on_log=on_log, use_warmup_cache=False),
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/navier-net/src/naviernet/training.py", line 2125, in train
+    norms = _gradient_norms(model, measured, opt)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/navier-net/src/naviernet/training.py", line 958, in _gradient_norms
+    norms[name] = float(torch.sqrt(total)) + 1e-12
+                        ^^^^^^^^^^^^^^^^^
+TypeError: sqrt(): argument 'input' (position 1) must be Tensor, not int
+
+Set the environment variable HYDRA_FULL_ERROR=1 for a complete stack trace.
+Traceback (most recent call last):
+  File "/pkg/modal/_runtime/container_io_manager.py", line 987, in handle_input_exception
+    yield
+  File "/pkg/modal/_container_entrypoint.py", line 189, in run_input_sync
+    values = io_context.call_function_sync()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/pkg/modal/_runtime/container_io_manager.py", line 266, in call_function_sync
+    expected_value_or_values = self.finalized_function.callable(*args, **kwargs)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/modal_bench.py", line 194, in bench
+    _cli(_common(run_name, seed, [*extra, f"training.steps={remaining}", "stage=train"]))
+  File "/root/modal_bench.py", line 90, in _cli
+    subprocess.run(command, cwd=REMOTE_ROOT, check=True)
+  File "/usr/local/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/usr/local/bin/python', '-m', 'naviernet.cli', 'paths.root=/root/navier-net', 'dataset=Series-1-w300', 'experiment=trusted_w300', 'model=trusted', 'training=trusted', 'run_name=trust-hold4-s0', 'training.seed=0', 'training.device=cuda', 'training.checkpoint_every=1000', 'training.steps=5250', 'stage=train']' returned non-zero exit status 1.
+a seed failed: Command '['/usr/local/bin/python', '-m', 'naviernet.cli', 'paths.root=/root/navier-net', 'dataset=Series-1-w300', 'experiment=trusted_w300', 'model=trusted', 'training=trusted', 'run_name=trust-hold4-s0', 'training.seed=0', 'training.device=cuda', 'training.checkpoint_every=1000', 'training.steps=5250', 'stage=train']' returned non-zero exit status 1.
+✓ App completed. View run at 
+https://modal.com/apps/jahangiri-pouyan/main/ap-rdtzC0FLigBHJD8VbjNz5Q
