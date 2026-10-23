@@ -1,0 +1,12 @@
+- paths.root=/root/navier-net
+- dataset=Series-1-w300
+- experiment=trusted_w300
+- model=trusted
+- training=trusted
+- run_name=apex-multi4-s0
+- training.seed=0
+- training.device=cuda
+- training.checkpoint_every=1000
+- model.smooth_apex=true
+- model.per_field.T.fourier_scales=[3.0,10.0]
+- stage=evaluate
