@@ -1,0 +1,16 @@
+[2026-10-29 00:23:35,534][__main__][INFO] - run_name=prep-f8 dataset=Series-1-w300 stage=preprocess
+[2026-10-29 00:23:35,534][__main__][INFO] - output dir: ./outputs/prep-f8
+[2026-10-29 00:23:35,538][naviernet.pipeline][INFO] - === stage: preprocess ===
+[2026-10-29 00:23:35,539][naviernet.pipeline][INFO] - dimensionless groups: Dh_um=200  U_in_m_s=0.06173  u_inlet_star=0.3086  t_ref_ms=1.5  t_star_per_frame=0.3333  Re=215.5  Re_in=44.33  We=2.302  Ca=0.01068  Bond=0.07464  Pr=9.411  Pe=2028  Ja_per_5K=0.06518  dT_ref=1.4  Ja=0.01825  q_wall_star=0.08098  theta_inlet=1  theta_init=1  init_layer_star=0.06667  footprint_source_star=0.1753  wet_fraction_init=0.88  q_upstream_ratio=0.225  heater_edge_star=0.8333  microlayer_tau_star_per_um=4.511  microlayer_um_init=0.5  footprint_age_star=0  rho_ratio=119.6  mu_ratio=37.17  mass_flux_to_speed=9e-06  mass_flux_to_source=0.001067  hele_shaw=0.2228  H_star=0.5  bretherton_film_um=4.875  R_gamma_star=0.003803  film_depletion=9e-06  film_dryout_star=0.0003333  theta_app_min_deg=0  theta_app_max_deg=41.24  theta_app_init_deg=11.24  wetting_ca_crit=8.382e-05
+[2026-10-29 00:23:35,549][naviernet.data.preprocess][INFO] - walls at rows 469/647 -> 1.685 um/px, ROI rows 472-645
+[2026-10-29 00:23:35,855][naviernet.data.preprocess][INFO] - wrote <scratch>/w300-f8/tensors.npz  alpha(8, 173, 1024)
+[2026-10-29 00:23:36,284][naviernet.viz.qc][INFO] - QC figure written to <scratch>/w300-f8/qc_preprocess.png
+[2026-10-29 00:23:37,544][naviernet.data.outline][INFO] - outline frame 1: rim 1.57 um rms, 95% within 3.46 um, half length 676 um
+[2026-10-29 00:23:38,775][naviernet.data.outline][INFO] - outline frame 2: rim 0.78 um rms, 95% within 1.53 um, half length 753 um
+[2026-10-29 00:23:40,192][naviernet.data.outline][INFO] - outline frame 3: rim 0.76 um rms, 95% within 1.51 um, half length 839 um
+[2026-10-29 00:23:42,056][naviernet.data.outline][INFO] - outline frame 4: rim 0.80 um rms, 95% within 1.61 um, half length 925 um
+[2026-10-29 00:23:43,965][naviernet.data.outline][INFO] - outline frame 5: rim 0.83 um rms, 95% within 1.79 um, half length 1010 um
+[2026-10-29 00:23:45,630][naviernet.data.outline][INFO] - outline frame 6: rim 0.90 um rms, 95% within 1.92 um, half length 1096 um
+[2026-10-29 00:23:47,706][naviernet.data.outline][INFO] - outline frame 7: rim 0.97 um rms, 95% within 2.06 um, half length 1186 um
+[2026-10-29 00:23:50,456][naviernet.data.outline][INFO] - outline frame 8: rim 0.87 um rms, 95% within 1.78 um, half length 1280 um
+[2026-10-29 00:23:50,458][naviernet.data.outline][INFO] - wrote <scratch>/w300-f8/outline.npz
