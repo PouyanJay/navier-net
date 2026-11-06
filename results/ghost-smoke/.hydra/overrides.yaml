@@ -1,0 +1,15 @@
+- dataset=Series-1-w300
+- experiment=ghost_w300
+- model=trusted
+- training=trusted
+- scales.dT_ref_K=1.0
+- model.measured_outline=true
+- model.momentum_inertia=true
+- training.wall_weight_after_freeze=50.0
+- run_name=ghost-smoke
+- training.warmup_cache=false
+- evaluation.audit_nx=61
+- evaluation.audit_ny=13
+- evaluation.audit_scan_times=7
+- evaluation.relative_error_nx=0
+- stage=evaluate
