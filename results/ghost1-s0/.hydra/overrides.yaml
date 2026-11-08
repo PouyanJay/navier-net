@@ -1,0 +1,17 @@
+- paths.root=/root/navier-net
+- dataset=Series-1-w300
+- model=trusted
+- training=trusted
+- run_name=ghost1-s0
+- training.seed=0
+- training.device=cuda
+- training.checkpoint_every=1000
+- experiment=ghost_w300
+- scales.dT_ref_K=1.0
+- model.momentum_inertia=true
+- training.wall_weight_after_freeze=50.0
+- model.measured_outline=true
+- training.collocation_time_bins=16
+- training.causal_time_chunks=32
+- training.steps=8000
+- stage=evaluate
