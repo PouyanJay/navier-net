@@ -1,0 +1,39 @@
+✓ Initialized. View run at 
+https://modal.com/apps/jahangiri-pouyan/main/ap-f9N6A6HMHyP4145HleADKW
+✓ Created objects.
+├── ✓ Uploaded 
+│   ./studies/drain-loss/ghost15/speed/
+│   modal_profile.py
+├── ✓ Uploaded 
+│   ./data/processed/Series-1-w300/out
+│   line.npz
+├── ✓ Uploaded 
+│   ./data/processed/Series-1-w300/ten
+│   sors.npz
+├── ✓ Uploaded ./configs
+├── ✓ Uploaded ./src
+└── ✓ Created Function profile.
+{'gpu': 'NVIDIA H100 80GB HBM3', 'cpus': 20, 'cpu_model': 'model name\t: unknown'}
+== pass A
+1 causal_eps=1.00e-02 causal_min_weight=7.66e-01
+[2026-11-22 03:40:15,605][naviernet.training][INFO] - step 12011 | lr=1.25e-04 | data=2.50e-04 vof=3.76e-02 div=2.79e-05 bc=6.29e-04 brinkman=8.25e-02 vapour_potential=5.54e-06 kinematic=1.32e-06 laplace=1.68e-02 interface_shear=9.34e-03 energy_liquid=4.53e-03 theta_bc=2.10e-03 theta_floor=7.92e-06 mass_bal=2.56e-03 mass_bal_max=1.07e-01 growth_closure=3.52e-03 growth_closure_max=1.18e-01 film_um=3.95e+00 inflow_min_mL_hr=1.50e+01 inflow_mean_mL_hr=1.50e+01 inflow_max_mL_hr=1.50e+01 edge_kept=2.52e-01 edge_drained=1.42e-01 edge_root=6.06e-01 edge_drain_Pa=9.43e-01 edge_charged_Pa=1.88e-01 grad_norm=1.52e+01 causal_eps=1.00e-02 causal_min_weight=7.60e-01
+[2026-11-22 03:40:19,540][naviernet.training][INFO] - step 12012 | lr=1.25e-04 | data=2.17e-04 vof=4.25e-02 div=2.95e-05 bc=6.31e-04 brinkman=9.02e-02 vapour_potential=4.70e-06 kinematic=1.37e-06 laplace=2.65e-02 interface_shear=1.22e-02 energy_liquid=4.16e-03 theta_bc=1.95e-03 theta_floor=8.36e-06 mass_bal=2.72e-03 mass_bal_max=9.98e-02 growth_closure=3.50e-03 growth_closure_max=1.18e-01 film_um=3.95e+00 inflow_min_mL_hr=1.50e+01 inflow_mean_mL_hr=1.50e+01 inflow_max_mL_hr=1.50e+01 edge_kept=2.45e-01 edge_drained=2.21e-01 edge_root=5.34e-01 edge_drain_Pa=1.72e+00 edge_charged_Pa=3.36e-01 grad_norm=1.34e+01 causal_eps=1.00e-02 causal_min_weight=7.50e-01
+[2026-11-22 03:40:19,599][naviernet.training][INFO] - checkpoint written to /tmp/profA/checkpoints/ckpt.pt (12012 steps total)
+
+== pass B
+1 causal_eps=1.00e-02 causal_min_weight=7.44e-01
+[2026-11-22 03:41:24,228][naviernet.training][INFO] - step 12007 | lr=1.25e-04 | data=2.44e-04 vof=3.98e-02 div=3.07e-05 bc=7.65e-04 brinkman=1.16e-01 vapour_potential=6.40e-06 kinematic=1.24e-06 laplace=1.15e-02 interface_shear=8.40e-03 energy_liquid=6.26e-03 theta_bc=1.62e-03 theta_floor=1.24e-05 mass_bal=2.76e-03 mass_bal_max=1.06e-01 growth_closure=3.53e-03 growth_closure_max=1.18e-01 film_um=3.95e+00 inflow_min_mL_hr=1.50e+01 inflow_mean_mL_hr=1.50e+01 inflow_max_mL_hr=1.50e+01 edge_kept=2.47e-01 edge_drained=8.46e-02 edge_root=6.68e-01 edge_drain_Pa=4.96e-01 edge_charged_Pa=1.11e-01 grad_norm=1.74e+01 causal_eps=1.00e-02 causal_min_weight=7.24e-01
+[2026-11-22 03:41:29,559][naviernet.training][INFO] - step 12008 | lr=1.25e-04 | data=2.25e-04 vof=4.38e-02 div=2.68e-05 bc=1.07e-03 brinkman=9.39e-02 vapour_potential=5.70e-06 kinematic=1.30e-06 laplace=1.50e-02 interface_shear=9.16e-03 energy_liquid=4.38e-03 theta_bc=1.89e-03 theta_floor=3.78e-06 mass_bal=3.61e-03 mass_bal_max=1.23e-01 growth_closure=3.61e-03 growth_closure_max=1.19e-01 film_um=3.95e+00 inflow_min_mL_hr=1.50e+01 inflow_mean_mL_hr=1.50e+01 inflow_max_mL_hr=1.50e+01 edge_kept=2.40e-01 edge_drained=1.28e-01 edge_root=6.32e-01 edge_drain_Pa=8.05e-01 edge_charged_Pa=1.72e-01 grad_norm=1.72e+01 causal_eps=1.00e-02 causal_min_weight=7.53e-01
+[2026-11-22 03:41:29,672][naviernet.training][INFO] - checkpoint written to /tmp/profB/checkpoints/ckpt.pt (12008 steps total)
+
+== pass C
+1 causal_eps=1.00e-02 causal_min_weight=7.54e-01
+[2026-11-22 03:43:21,143][naviernet.training][INFO] - step 12039 | lr=1.25e-04 | data=2.40e-04 vof=4.44e-02 div=3.24e-05 bc=1.29e-03 brinkman=1.17e-01 vapour_potential=6.99e-06 kinematic=1.28e-06 laplace=2.31e-02 interface_shear=1.08e-02 energy_liquid=4.01e-03 theta_bc=1.59e-03 theta_floor=3.71e-06 mass_bal=2.73e-03 mass_bal_max=1.35e-01 growth_closure=3.41e-03 growth_closure_max=1.16e-01 film_um=3.95e+00 inflow_min_mL_hr=1.50e+01 inflow_mean_mL_hr=1.50e+01 inflow_max_mL_hr=1.50e+01 edge_kept=2.38e-01 edge_drained=1.94e-01 edge_root=5.68e-01 edge_drain_Pa=1.33e+00 edge_charged_Pa=2.03e-01 grad_norm=1.78e+01 causal_eps=1.00e-02 causal_min_weight=7.23e-01
+[2026-11-22 03:43:23,285][naviernet.training][INFO] - step 12040 | lr=1.25e-04 | data=2.28e-04 vof=4.26e-02 div=3.75e-05 bc=6.74e-04 brinkman=1.17e-01 vapour_potential=7.51e-06 kinematic=1.21e-06 laplace=1.57e-02 interface_shear=8.74e-03 energy_liquid=4.97e-03 theta_bc=1.77e-03 theta_floor=1.06e-05 mass_bal=3.72e-03 mass_bal_max=1.61e-01 growth_closure=3.41e-03 growth_closure_max=1.16e-01 film_um=3.95e+00 inflow_min_mL_hr=1.50e+01 inflow_mean_mL_hr=1.50e+01 inflow_max_mL_hr=1.50e+01 edge_kept=2.58e-01 edge_drained=1.38e-01 edge_root=6.04e-01 edge_drain_Pa=9.11e-01 edge_charged_Pa=1.88e-01 grad_norm=2.55e+01 causal_eps=1.00e-02 causal_min_weight=7.17e-01
+[2026-11-22 03:43:23,341][naviernet.training][INFO] - checkpoint written to /tmp/profC/checkpoints/ckpt.pt (12040 steps total)
+
+NVIDIA H100 80GB HBM3 | 20 cpus | model name	: unknown
+saved to ./studies/drain-loss/ghost15/speed/gpu_h100
+Stopping app - local entrypoint completed.
+✓ App completed. View run at 
+https://modal.com/apps/jahangiri-pouyan/main/ap-f9N6A6HMHyP4145HleADKW
