@@ -1,0 +1,26 @@
+[2026-11-21 20:05:30,415][naviernet.cli][INFO] - run_name=ghost15-smoke dataset=Series-1-w300 stage=train
+[2026-11-21 20:05:30,415][naviernet.cli][INFO] - output dir: ./studies/drain-loss/ghost15/smoke
+[2026-11-21 20:05:30,419][naviernet.pipeline][INFO] - === stage: train ===
+[2026-11-21 20:05:32,701][naviernet.data.dataset][INFO] - ghost start: 10 ghost frames before frame 1, from t* = -3.333
+[2026-11-21 20:05:32,701][naviernet.data.dataset][INFO] - ghost start: the energy growth takes the seed to the first image in 3.560 t*, arriving at 0.97 times the rate the first two images show
+[2026-11-21 20:05:32,727][naviernet.training][INFO] - mirror symmetry on: root height set to the channel centreline y*=0.4860
+[2026-11-21 20:05:32,727][naviernet.training][INFO] - front geometry on: root (x*=0.7837, y*=0.4860), nose from x*=1.6545 at rate 0.594, w0=0.1629
+[2026-11-21 20:05:32,733][naviernet.training][INFO] - measured outline: frames at t* [1.6666666269302368] held out of the traced outline
+[2026-11-21 20:05:35,419][naviernet.training][INFO] - front velocity on: 17 frame pairs [(-9, -8), (-8, -7), (-7, -6), (-6, -5), (-5, -4), (-4, -3), (-3, -2), (-2, -1), (-1, 0), (0, 1), (1, 2), (2, 3), (3, 4), (4, 5), (7, 8), (8, 9), (9, 10)], v_ref=0.5943, 16 body / 4 cap bins at 4 samples each, blur 1.5 px
+[2026-11-21 20:05:35,419][naviernet.training][INFO] - front velocity: no target from frames [5, 6] (held out of supervision, or across an excluded frame)
+[2026-11-21 20:05:35,424][naviernet.training][INFO] - root supervision on: 19 frames [-9, -8, -7, -6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 7, 8, 9, 10], bluntness targets 0.556 -> 0.917, 48 cap samples
+[2026-11-21 20:05:35,434][naviernet.training][INFO] - energy budget of the measured growth: latent_power_mW_mean=2.91 latent_power_mW_max=4.03 footprint_power_mW_mean=3.33 wet_fraction_estimate=0.88
+[2026-11-21 20:05:35,446][naviernet.training][INFO] - resuming from ./studies/drain-loss/ghost15/smoke/checkpoints/ckpt.pt at step 3000 across model.unsteady_inflow (the optimiser carried over)
+[2026-11-21 20:05:35,446][naviernet.training][WARNING] - outline guard: this run was resumed past its warm-up without a record of the warm-up's fit, so the guard cannot fire; the audit's outline_drop verdict is absent for the same reason.
+[2026-11-21 20:05:35,446][naviernet.training][INFO] - interface: the measured outline traced from the images
+[2026-11-21 20:05:35,446][naviernet.training][INFO] - geometry frozen at the warm-up's fit: the physics stage trains the fields
+[2026-11-21 20:05:35,446][naviernet.training][INFO] - training steps 3001-3003 on cpu
+[2026-11-21 20:05:37,820][naviernet.training][INFO] - warm-up fit recorded: IoU mean 0.994, min 0.981
+[2026-11-21 20:05:37,820][naviernet.training][INFO] - interface: the measured outline traced from the images
+[2026-11-21 20:05:37,820][naviernet.training][INFO] - geometry frozen at the warm-up's fit: the physics stage trains the fields
+[2026-11-21 20:05:37,821][naviernet.training][INFO] - physics-stage weights: vof 0.0, div 1.0, bc 50.0
+[2026-11-21 20:05:37,821][naviernet.training][INFO] - step  3001 | Stage-B physics engaged (brinkman, vapour_potential, kinematic, laplace, interface_shear, energy_liquid, theta_bc, theta_floor)
+[2026-11-21 20:05:42,045][naviernet.training][INFO] - step  3001 | lr=1.00e-03 | data=2.43e-04 vof=1.94e-02 div=1.61e-02 bc=1.29e-01 brinkman=1.17e+00 vapour_potential=7.12e-02 kinematic=4.35e-07 laplace=4.87e+00 interface_shear=2.86e-04 energy_liquid=1.38e-02 theta_bc=1.48e+00 theta_floor=2.35e-03 mass_bal=8.91e-03 mass_bal_max=4.27e-01 growth_closure=3.56e-02 growth_closure_max=2.41e-01 film_um=3.50e+00 inflow_min_mL_hr=1.50e+01 inflow_mean_mL_hr=1.50e+01 inflow_max_mL_hr=1.50e+01 grad_norm=1.05e+02 causal_eps=1.00e-02 causal_min_weight=6.97e-02
+[2026-11-21 20:05:48,527][naviernet.training][INFO] - step  3002 | lr=1.00e-03 | data=2.64e-04 vof=2.08e-02 div=9.19e-03 bc=1.39e-01 brinkman=1.34e+00 vapour_potential=3.39e-02 kinematic=4.19e-07 laplace=4.28e+00 interface_shear=2.81e-04 energy_liquid=1.39e-02 theta_bc=1.31e+00 theta_floor=0.00e+00 mass_bal=9.21e-03 mass_bal_max=2.67e-01 growth_closure=2.12e-02 growth_closure_max=1.81e-01 film_um=3.51e+00 inflow_min_mL_hr=1.50e+01 inflow_mean_mL_hr=1.50e+01 inflow_max_mL_hr=1.50e+01 grad_norm=9.75e+01 causal_eps=1.00e-02 causal_min_weight=9.00e-02
+[2026-11-21 20:05:54,495][naviernet.training][INFO] - step  3003 | lr=1.00e-03 | data=2.53e-04 vof=2.26e-02 div=6.69e-03 bc=1.56e-01 brinkman=1.06e+00 vapour_potential=1.43e-02 kinematic=4.16e-07 laplace=3.68e+00 interface_shear=2.80e-04 energy_liquid=1.40e-02 theta_bc=1.13e+00 theta_floor=0.00e+00 mass_bal=8.12e-03 mass_bal_max=2.98e-01 growth_closure=1.13e-02 growth_closure_max=1.45e-01 film_um=3.51e+00 inflow_min_mL_hr=1.50e+01 inflow_mean_mL_hr=1.50e+01 inflow_max_mL_hr=1.50e+01 grad_norm=9.28e+01 causal_eps=1.00e-02 causal_min_weight=7.84e-02
+[2026-11-21 20:05:54,504][naviernet.training][INFO] - checkpoint written to ./studies/drain-loss/ghost15/smoke/checkpoints/ckpt.pt (3003 steps total)
