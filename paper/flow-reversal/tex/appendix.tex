@@ -1,0 +1,157 @@
+\clearpage
+\section{Computational settings and reproducibility}
+\label{app:repro}
+
+The reconstruction of this report is the run \texttt{ghost15-15-s0}, made with the code \texttt{naviernet} (branch \texttt{feat/depth-drain}, commit \texttt{5286279}) and evaluated at training step 12{,}000. The second reconstruction, with the inflow fixed at \SI{15}{\milli\litre\per\hour}, is the run \texttt{ghost14-15-s0}. \Cref{tab:settings} lists the settings that define the reference reconstruction.
+
+\begin{table}[!htbp]
+\centering
+\caption{Settings of the reference reconstruction.}
+\label{tab:settings}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.30\textwidth}>{\raggedright\arraybackslash}p{0.64\textwidth}@{}}
+\toprule
+Item & Value \\
+\midrule
+Data & twelve frames of the series \texttt{Series-1-w300}; frames 1 to 11 traced, frame 12 not used; frame 6 withheld from the time spline of the outline \\
+Scales & $W=\SI{300}{\micro\metre}$, $U_0=\SI{0.2}{\metre\per\second}$, $\Delta T_0=\SI{1}{\kelvin}$ \\
+Start-up frames & 10, from $t=\SI{-5.0}{\milli\second}$ to \SI{-0.5}{\milli\second}; seed with the area of a disc \SI{150}{\micro\metre} across, reaching the frame-1 area after \SI{5.34}{\milli\second} \\
+Time window & $-5.0$ to \SI{+5.0}{\milli\second} (frame 11); results reported for frames 1 to 10 \\
+Domain & $0\le x\le\SI{2726}{\micro\metre}$, $0\le y\le\SI{300}{\micro\metre}$ \\
+Inflow & nominal \SI{15}{\milli\litre\per\hour}; factor $f(t)$ bounded to $[0.9333,1.0667]$ \\
+Heater zones & 0 for $x<\SI{233}{\micro\metre}$; \SI{6.5}{\watt\per\centi\metre\squared} to \SI{600}{\micro\metre}; \SI{0.75}{\watt\per\centi\metre\squared} beyond \\
+Film & initial thickness \SI{3.5}{\micro\metre}, trainable (result \SI{3.96}{\micro\metre}) \\
+Pressure jump & $\beta_a=3.72$, $\beta_r=1.13$; $\theta_a$ confined to 0 to \ang{39} (result \ang{35}); root cap excluded, edge weighted by length \\
+Networks & six hidden layers of 112 neurons (stream function, vapour velocity) and eight of 149 (pressure, superheat), see \cref{tab:networks} \\
+Fourier features & 80 frequencies per network, scale 3 (temperature network: 40 at scale 3 and 40 at scale 10) \\
+Numerical lengths & phase indicator and kernel of the outline source \SI{15}{\micro\metre}; temperature gate \SI{12}{\micro\metre} \\
+Potentials & 200 sources and 400 boundary points per half outline; Tikhonov parameter $10^{-10}$ of the largest singular value; double precision; solved on a grid of 2049 instants \\
+Loss weights & momentum 5; energy 10; no cooling 10; pressure jump 10; zero shear 10; inlet and walls 50; temperature conditions 10; vapour side, kinematic, growth law and section flux 1 \\
+Causal weighting & 32 time slices; $\epsilon_c=0.01$ throughout (schedule 0.01, 0.1, 1 and 10, threshold 0.99 never passed) \\
+Drained part & tolerance \SI{5}{\micro\metre}; price \SI{20}{\pascal}; easing on; root law with 15 values over \SI{150}{\micro\metre}, fitted at step 5000 \\
+Sampling per step & 19{,}456 interior points on 24 instants; $16\times160$ outline points; 3{,}264 points per boundary \\
+Optimiser & Adam with decay rates 0.9 and 0.999 of its two moment estimates; learning rate $10^{-3}$ to $1.25\times10^{-4}$ (\cref{sec:training}); gradients clipped at a norm of 50 \\
+Steps & 3000 warm-up (inherited), 9000 physics \\
+Random seed & 0 (one realisation) \\
+Hardware, cost & one NVIDIA H100 graphics processor with four processor cores; about 2.1 hours for the physics stage \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Two details of the run history are recorded for completeness. First, the warm-up stage was not recomputed. It was taken from an earlier run (\texttt{ghost8-15-s0}) whose settings for that stage are identical. That run used an earlier state of the code, and its warm-up had been fitted to an earlier version of the processed image file. Second, the physics stage was executed in three consecutive launches (steps 3001 to 5000, 5001 to 7000 and 7001 to 12{,}000), each resumed from the saved state of the previous one. The second launch was stopped at step 7125, and the third resumed from the state saved at step 7000. The generator of the sample points is seeded anew at each launch, with the seed plus the number of steps done, so the sequence of sample points depends on this division into launches.
+
+\section{Implementation details}
+\label{app:details}
+
+This appendix collects the details of the implementation that are needed to reproduce the computation. In the formulas, $\operatorname{sig}$ denotes the logistic function, $\operatorname{sig}(\cdot)=1/[1+\exp(-\,\cdot\,)]$, and $\operatorname{logit}$ its inverse.
+
+\paragraph{Phase indicator.} Where an equation needs the phase, the implementation uses a smoothed indicator $\alpha=\operatorname{sig}(d_s/\epsilon_\alpha)$, with $d_s$ the signed distance to the outline (positive in the vapour) and $\epsilon_\alpha=\SI{15}{\micro\metre}$. The energy residual is $r_\theta=(1-\alpha)\,[\partial_{t^*}\theta+\uu^*\!\cdot\!\nabla^*\theta-\nabla^{*2}\theta/\Pen-q^*\chi\,(1-\alpha)]$, the no-cooling term carries the same factor, and the film term of \cref{eq:source} is multiplied by $\alpha$. In the gaps beside the head $1-\alpha$ is 0.5 at the outline, 0.75 in the middle of the gap and 0.9 at the wall, so the floor heating and the weight of the energy equation are reduced there. The momentum equation uses the sharp indicator.
+
+\paragraph{Film.} The wet indicator is smoothed at the end of the film's life, $\omega=\operatorname{sig}[(t_c+t_f-t)/(0.1\,t_f)]$, which gives the film thickness $\delta_\mu$ a gradient in the training. The cover time $t_c$ is read from the masks of the start-up frames and of the segmented images, not from the time spline of the outline. The masks are binary, so a point first covered between two frames is given the middle of that interval, and the points under the first start-up outline are given $t_c=\SI{-5.0}{\milli\second}$. The edges of the heater zones are smoothed over \SI{1.5}{\micro\metre}.
+
+\paragraph{Inflow factor.} The inflow factor is $f(t)=f_{\min}+(f_{\max}-f_{\min})\,\operatorname{sig}\big[8\sum_{m=-6}^{6}c_m\,B_3(t/\SI{1}{\milli\second}-m)\big]$, with $B_3$ the cubic B-spline on unit knots, so that the thirteen knots lie at $t=-6,-5,\dots,6$~ms. The bounds are $f_{\min}=0.9333$ and $f_{\max}=1.0667$, and the coefficients $c_m$ are zero at the start, so that $f=1$ initially. The mean of $f$ over the event is not constrained.
+
+\paragraph{Root patch.} The weight of the root patch in \cref{sec:interface} is $a=\operatorname{sig}[(\ell_p-\max(x-x_r,0))/(0.25\,\ell_p)]$, where $x_r=\SI{235}{\micro\metre}$ is the position at which the root of the auxiliary shape of the warm-up is pinned. The patch length is $\ell_p(t)=\operatorname{sig}[\operatorname{logit}(0.25)+\varrho_1+\varrho_2\,(t+\SI{5}{\milli\second})/t_0]\,r_r(t)$, where $\varrho_1$ and $\varrho_2\ge0$ are the two trainable patch constants and $r_r$ is the root-cap radius of that auxiliary shape (50 to \SI{53}{\micro\metre} in frames 1 to 10), which is kept fixed. At the end of the training the patch length equals $r_r$, its upper bound, in all imaged frames.
+
+\paragraph{Potentials.} With $Z=x+\mathrm{i}y$, the Green function of the strip for a source at $Z_0=x_0+\mathrm{i}y_0$ is $\mathcal{G}(Z;Z_0)=\frac{1}{2\pi}\operatorname{Re}\ln\sinh[\pi(Z-Z_0)/(2W)]$. For $\Phi$ and $R$ it is summed with equal signs over the source and its images at $x_0-\mathrm{i}y_0$ and at $-x_0\pm\mathrm{i}y_0$ (side walls and inlet plane). For $C$, which is one plus the field of its sources, it is summed over the source and its image at $x_0-\mathrm{i}y_0$ with opposite signs. Each source lies one local point spacing inside the vapour.
+
+\paragraph{Other points.} The network of $p_v(t)$ is a plain $\tanh$ network without feature map. Network weights have the default initialisation of the PyTorch library. The causal weights and the size $\Sigma_\theta$ of the terms in the relative energy residual carry no gradient. The section-flux term is formed with the velocity of whichever phase occupies each point and with the source $S$ upstream of the section.
+
+\section{Internal acceptance tests}
+\label{app:audit}
+
+The code evaluates a fixed set of acceptance tests after every run. Their limits were set before this reconstruction and are deliberately strict. \Cref{tab:audit} gives the outcome for the reference reconstruction over frames 1 to 10. Residuals are in the dimensionless units of \cref{sec:scales}.
+
+\begin{table}[!htbp]
+\centering
+\caption{Outcome of the internal acceptance tests of the code for the reference reconstruction (worst value over frames 1 to 10, unless stated).}
+\label{tab:audit}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.50\textwidth}rrl@{}}
+\toprule
+Test & Worst value & Limit & Outcome \\
+\midrule
+Overlap of the model outline with the segmented images & 0.981 & $\ge0.85$ & passed (by construction) \\
+Loss of this overlap during the physics stage & 0.0 & $\le0.05$ & passed (by construction) \\
+Nose position error (in units of $W$) & 0.0 & $\le0.1$ & passed (by construction) \\
+Symmetry about the centreline (worst field: the vapour source $S$) & 0.006 & $\le0.05$ & passed \\
+Latent power: spread of three estimates & 0.11 & $\le0.3$ & passed (fitted) \\
+Residual of the field equations at the frames (r.m.s. on a grid) & 0.28 (momentum) & $\le0.05$ & not passed \\
+The same, scanned in time up to frame 11 & 0.82 & $\le0.05$ & not passed \\
+Flux of the two-phase mixture through sections (of $Q_0$) & 0.13 & $\le0.05$ & not passed \\
+The same, scanned in time up to frame 11 & 0.29 & $\le0.05$ & not passed \\
+Streamwise temperature gradient in the open liquid & \SI{12.4}{\kelvin\per\milli\metre} & $\le6$ & not passed \\
+Liquid colder than the inlet & \SI{0.012}{\kelvin} & $\le0.01$ & not passed \\
+Pressure jump mismatch, all edge points including the root cap & \SI{69}{\pascal} & $\le5$ & not passed \\
+Pressure jump mismatch expressed as a shift of the outline & 67 pixels & $\le2$ & not passed \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The first three tests compare the prescribed outline with the segmented images, so they cannot fail in this formulation. The same holds for the symmetry of the velocity, the pressure and the temperature, which is built in (asymmetry below $3\times10^{-7}$, \cref{tab:verification}). The value of 0.006 in \cref{tab:audit} belongs to the vapour source $S$. The two scans in time take their worst values after frame 10, that is after the event analysed here: the residual at the instant of frame 11 and the flux at $t=\SI{4.83}{\milli\second}$. Within frames 1 to 10 they give 0.28 and 0.14. The residual test averages over all grid points, including the vapour, where the momentum residual is zero. Over the liquid alone the momentum residual is 0.19 to 0.35 in these units, which corresponds to 40 to \SI{74}{\pascal\per\milli\metre}, and the limit of 0.05 corresponds to \SI{11}{\pascal\per\milli\metre}. The two tests on the pressure jump apply the two-curvature rule to every point of the edge, including the root cap, without the root law. They are dominated by the root (mismatch about \SI{165}{\pascal} on the root cap). Weighted by the length of edge and without the root cap, the same mismatch is 6 to \SI{8}{\pascal} in frames 1 to 9 and \SI{15}{\pascal} in frame 10, still above the limit of \SI{5}{\pascal}. The liquid is colder than the inlet by at most \SI{0.012}{\kelvin} on the grid of the test and by \SI{0.014}{\kelvin} on the finer grid of \cref{sec:verification}. The test on the flux of the mixture compares the flow through each section with the inflow plus the vapour source upstream. In the liquid sections ahead of the nose its defect (3 to 13\% of $Q_0$) is the imbalance between the vapour source and the growth of the outline.
+
+\section{Additional tables}
+\label{app:tables}
+
+\Cref{tab:budget} gives the values behind panels (c) and (d) of \cref{fig:residuals}, \cref{tab:heat} the heat balance discussed in \cref{sec:fields,sec:verification}, and \cref{tab:rootlaw} the root law used in \cref{sec:forces}.
+
+\begin{table}[!htbp]
+\centering
+\caption{Momentum budget of the liquid in the field of view (root mean square of each term, \si{\pascal\per\milli\metre}) and relative residuals. In the relative residuals the unsteady and the advective term are combined into one term.}
+\label{tab:budget}
+\small
+\begin{tabular}{@{}rrrrrrrrr@{}}
+\toprule
+ & pressure & & in-plane & wall & & \multicolumn{2}{c}{residual / terms} & energy: \\
+Frame & gradient & inertia & viscous & friction & residual & r.m.s. & median & residual / terms \\
+\midrule
+1 & 134 & 160 & 155 & 42 & 43 & 0.10 & 0.16 & 0.38 \\
+2 & 121 & 107 & 98 & 40 & 40 & 0.13 & 0.18 & 0.42 \\
+3 & 112 & 80 & 65 & 39 & 51 & 0.21 & 0.20 & 0.42 \\
+4 & 114 & 78 & 87 & 37 & 40 & 0.15 & 0.22 & 0.37 \\
+5 & 107 & 63 & 70 & 36 & 51 & 0.22 & 0.25 & 0.40 \\
+6 & 112 & 73 & 71 & 35 & 63 & 0.26 & 0.31 & 0.46 \\
+7 & 130 & 105 & 84 & 35 & 73 & 0.24 & 0.30 & 0.29 \\
+8 & 174 & 172 & 96 & 35 & 55 & 0.13 & 0.26 & 0.20 \\
+9 & 309 & 367 & 156 & 34 & 48 & 0.06 & 0.14 & 0.17 \\
+10 & 631 & 733 & 306 & 34 & 74 & 0.05 & 0.21 & 0.18 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{Heat balance of the reconstruction. Latent power required by the growth of the segmented images, latent power released by the reconstructed source, and its two parts. A negative value in the last column means net conduction away from the outline.}
+\label{tab:heat}
+\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+ & required by growth & released by source & film under the bubble & conduction to the outline \\
+Frame & (\si{\milli\watt}) & (\si{\milli\watt}) & (\si{\milli\watt}) & (\si{\milli\watt}) \\
+\midrule
+1 & 4.03 & 4.09 & 4.01 & 0.077 \\
+2 & 4.03 & 3.91 & 3.84 & 0.077 \\
+3 & 3.99 & 3.75 & 3.67 & 0.079 \\
+4 & 3.77 & 3.63 & 3.56 & 0.074 \\
+5 & 3.46 & 3.51 & 3.43 & 0.082 \\
+6 & 3.18 & 3.30 & 3.27 & 0.029 \\
+7 & 2.81 & 3.06 & 3.06 & $-0.002$ \\
+8 & 2.54 & 2.82 & 2.80 & 0.018 \\
+9 & 2.44 & 2.57 & 2.53 & 0.044 \\
+10 & 2.33 & 2.36 & 2.28 & 0.081 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{The root law $\mathcal{R}(\xi)$ fitted at step 5000 and held fixed (piecewise linear between the values, zero from \SI{150}{\micro\metre}).}
+\label{tab:rootlaw}
+\small
+\begin{tabular}{@{}lrrrrrrrrrrrrrrr@{}}
+\toprule
+$\xi$ (\si{\micro\metre}) & 0 & 10 & 20 & 30 & 40 & 50 & 60 & 70 & 80 & 90 & 100 & 110 & 120 & 130 & 140 \\
+$\mathcal{R}$ (\si{\pascal}) & $-242$ & $-154$ & $-92$ & $-59$ & $-36$ & $-25$ & $-19$ & $-15$ & $-13$ & $-11$ & $-9$ & $-7$ & $-6$ & $-4$ & $-4$ \\
+\bottomrule
+\end{tabular}
+\end{table}
