@@ -1,0 +1,282 @@
+{
+ "1": {
+  "layer": 0.04,
+  "temperature": {
+   "near edge": 0.07429299503564835,
+   "edge band": 0.08465515822172165,
+   "open liquid": 0.10488396883010864,
+   "all liquid": 0.10236946493387222
+  },
+  "momentum": {
+   "near edge": 0.28446534276008606,
+   "edge band": 0.35545340180397034,
+   "open liquid": 0.3089280426502228,
+   "all liquid": 0.32244420051574707
+  },
+  "continuity": {
+   "near edge": 0.0,
+   "edge band": 0.0,
+   "open liquid": 0.0,
+   "all liquid": 0.0,
+   "vapour": 0.01254801731556654
+  },
+  "edge transport": {
+   "near edge": 0.08407146483659744,
+   "edge band": 0.20962750911712646,
+   "open liquid": 0.3078230619430542,
+   "all liquid": 0.16225261986255646
+  }
+ },
+ "2": {
+  "layer": 0.04,
+  "temperature": {
+   "near edge": 0.06996321678161621,
+   "edge band": 0.0998370349407196,
+   "open liquid": 0.118758425116539,
+   "all liquid": 0.11312399059534073
+  },
+  "momentum": {
+   "near edge": 0.2899676561355591,
+   "edge band": 0.29329079389572144,
+   "open liquid": 0.315744012594223,
+   "all liquid": 0.304025799036026
+  },
+  "continuity": {
+   "near edge": 0.0,
+   "edge band": 0.0,
+   "open liquid": 0.0,
+   "all liquid": 0.0,
+   "vapour": 0.010430026799440384
+  },
+  "edge transport": {
+   "near edge": 0.054159197956323624,
+   "edge band": 0.13385045528411865,
+   "open liquid": 0.22555886209011078,
+   "all liquid": 0.10744483768939972
+  }
+ },
+ "3": {
+  "layer": 0.04,
+  "temperature": {
+   "near edge": 0.07316391170024872,
+   "edge band": 0.12572260200977325,
+   "open liquid": 0.114725261926651,
+   "all liquid": 0.11088189482688904
+  },
+  "momentum": {
+   "near edge": 0.23392361402511597,
+   "edge band": 0.18940570950508118,
+   "open liquid": 0.28794440627098083,
+   "all liquid": 0.25180551409721375
+  },
+  "continuity": {
+   "near edge": 0.0,
+   "edge band": 0.0,
+   "open liquid": 0.0,
+   "all liquid": 0.0,
+   "vapour": 0.010681752115488052
+  },
+  "edge transport": {
+   "near edge": 0.047490574419498444,
+   "edge band": 0.1200268343091011,
+   "open liquid": 0.20595353841781616,
+   "all liquid": 0.09649783372879028
+  }
+ },
+ "4": {
+  "layer": 0.04,
+  "temperature": {
+   "near edge": 0.07773391157388687,
+   "edge band": 0.12196779996156693,
+   "open liquid": 0.10213326662778854,
+   "all liquid": 0.10080858319997787
+  },
+  "momentum": {
+   "near edge": 0.33588749170303345,
+   "edge band": 0.23470327258110046,
+   "open liquid": 0.2991361916065216,
+   "all liquid": 0.2829039990901947
+  },
+  "continuity": {
+   "near edge": 0.0,
+   "edge band": 0.0,
+   "open liquid": 0.0,
+   "all liquid": 0.0,
+   "vapour": 0.011704538948833942
+  },
+  "edge transport": {
+   "near edge": 0.04982849955558777,
+   "edge band": 0.11983577162027359,
+   "open liquid": 0.20418135821819305,
+   "all liquid": 0.09695377945899963
+  }
+ },
+ "5": {
+  "layer": 0.04,
+  "temperature": {
+   "near edge": 0.07494820654392242,
+   "edge band": 0.11927219480276108,
+   "open liquid": 0.12013567984104156,
+   "all liquid": 0.1160360649228096
+  },
+  "momentum": {
+   "near edge": 0.3582036793231964,
+   "edge band": 0.2619725465774536,
+   "open liquid": 0.3755813539028168,
+   "all liquid": 0.332417756319046
+  },
+  "continuity": {
+   "near edge": 0.0,
+   "edge band": 0.0,
+   "open liquid": 0.0,
+   "all liquid": 0.0,
+   "vapour": 0.013811266049742699
+  },
+  "edge transport": {
+   "near edge": 0.04714915156364441,
+   "edge band": 0.11767688393592834,
+   "open liquid": 0.1992274820804596,
+   "all liquid": 0.09454162418842316
+  }
+ },
+ "6": {
+  "layer": 0.04,
+  "temperature": {
+   "near edge": 0.17969714105129242,
+   "edge band": 0.17101328074932098,
+   "open liquid": 0.12388342618942261,
+   "all liquid": 0.13607725501060486
+  },
+  "momentum": {
+   "near edge": 0.42460352182388306,
+   "edge band": 0.34673425555229187,
+   "open liquid": 0.4641726613044739,
+   "all liquid": 0.4184161424636841
+  },
+  "continuity": {
+   "near edge": 0.0,
+   "edge band": 0.0,
+   "open liquid": 0.0,
+   "all liquid": 0.0,
+   "vapour": 0.01778513938188553
+  },
+  "edge transport": {
+   "near edge": 0.05010342597961426,
+   "edge band": 0.12586160004138947,
+   "open liquid": 0.21827645599842072,
+   "all liquid": 0.101433664560318
+  }
+ },
+ "7": {
+  "layer": 0.04,
+  "temperature": {
+   "near edge": 0.13395047187805176,
+   "edge band": 0.07419884949922562,
+   "open liquid": 0.09022616595029831,
+   "all liquid": 0.08852243423461914
+  },
+  "momentum": {
+   "near edge": 0.5353127121925354,
+   "edge band": 0.4468604624271393,
+   "open liquid": 0.53754061460495,
+   "all liquid": 0.5067686438560486
+  },
+  "continuity": {
+   "near edge": 0.0,
+   "edge band": 0.0,
+   "open liquid": 0.0,
+   "all liquid": 0.0,
+   "vapour": 0.018436966463923454
+  },
+  "edge transport": {
+   "near edge": 0.05841918662190437,
+   "edge band": 0.14782516658306122,
+   "open liquid": 0.24288466572761536,
+   "all liquid": 0.1159062460064888
+  }
+ },
+ "8": {
+  "layer": 0.04,
+  "temperature": {
+   "near edge": 0.15031665563583374,
+   "edge band": 0.04970376193523407,
+   "open liquid": 0.06263620406389236,
+   "all liquid": 0.06281489133834839
+  },
+  "momentum": {
+   "near edge": 0.6322600841522217,
+   "edge band": 0.6148555278778076,
+   "open liquid": 0.5003930330276489,
+   "all liquid": 0.5803255438804626
+  },
+  "continuity": {
+   "near edge": 0.0,
+   "edge band": 0.0,
+   "open liquid": 0.0,
+   "all liquid": 0.0,
+   "vapour": 0.01971249096095562
+  },
+  "edge transport": {
+   "near edge": 0.07126782834529877,
+   "edge band": 0.17946726083755493,
+   "open liquid": 0.2722163796424866,
+   "all liquid": 0.13430377840995789
+  }
+ },
+ "9": {
+  "layer": 0.04,
+  "temperature": {
+   "near edge": 0.14839357137680054,
+   "edge band": 0.03080628253519535,
+   "open liquid": 0.04579110071063042,
+   "all liquid": 0.044734008610248566
+  },
+  "momentum": {
+   "near edge": 0.6495199203491211,
+   "edge band": 0.7569943070411682,
+   "open liquid": 0.5775827765464783,
+   "all liquid": 0.6697049140930176
+  },
+  "continuity": {
+   "near edge": 0.0,
+   "edge band": 0.0,
+   "open liquid": 0.0,
+   "all liquid": 0.0,
+   "vapour": 0.018504828214645386
+  },
+  "edge transport": {
+   "near edge": 0.07828670740127563,
+   "edge band": 0.20374195277690887,
+   "open liquid": 0.28397470712661743,
+   "all liquid": 0.14173661172389984
+  }
+ },
+ "10": {
+  "layer": 0.04,
+  "temperature": {
+   "near edge": 0.1253141611814499,
+   "edge band": 0.026609262451529503,
+   "open liquid": 0.0456436462700367,
+   "all liquid": 0.04071374237537384
+  },
+  "momentum": {
+   "near edge": 0.6121880412101746,
+   "edge band": 0.841347336769104,
+   "open liquid": 0.7033247351646423,
+   "all liquid": 0.683883011341095
+  },
+  "continuity": {
+   "near edge": 0.0,
+   "edge band": 0.0,
+   "open liquid": 0.0,
+   "all liquid": 0.0,
+   "vapour": 0.015627356246113777
+  },
+  "edge transport": {
+   "near edge": 0.08367953449487686,
+   "edge band": 0.2418433427810669,
+   "open liquid": 0.3182988464832306,
+   "all liquid": 0.14995191991329193
+  }
+ }
+}
