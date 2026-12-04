@@ -1,0 +1,56 @@
+\begin{tikzpicture}[font=\footnotesize,>=Latex,line cap=round,line join=round,
+  box/.style={draw=ink,rounded corners=2pt,line width=0.5pt,align=flush center,inner sep=3pt,fill=white,minimum height=0.82cm},
+  net/.style={box,fill=acc!10,draw=acc!80!black,text width=3.0cm},
+  fld/.style={box,text width=5.35cm},
+  fix/.style={box,fill=org!10,draw=org!80!black,text width=5.35cm},
+  loss/.style={box,fill=mut!10,draw=mut,text width=4.25cm},
+  ar/.style={->,line width=0.5pt,draw=ink}]
+\definecolor{ink}{HTML}{1C2430}\definecolor{mut}{HTML}{5B6675}\definecolor{acc}{HTML}{2F6FB5}\definecolor{org}{HTML}{D9631E}
+% rows
+\def\ya{5.75}\def\yb{4.35}\def\yc{2.95}\def\yd{1.55}\def\ye{0.1}
+% titles
+\node[font=\small\bfseries,anchor=south] at (1.65,7.95) {trainable};
+\node[font=\small\bfseries,anchor=south] at (7.25,7.95) {assembled fields};
+\node[font=\small\bfseries,anchor=south] at (13.3,7.95) {loss terms};
+% feature map
+\node[box,draw=mut,text width=3.0cm] (ff) at (1.65,7.25) {each network: $(x,y,t)$\\$\rightarrow$ fixed features\\$\rightarrow$ hidden layers};
+% networks
+\node[net] (npsi) at (1.65,\ya) {stream network $N_\psi$\\{\scriptsize 6 layers $\times$ 112}};
+\node[net] (np) at (1.65,\yb) {pressure network $N_p$\\{\scriptsize 8 layers $\times$ 149}};
+\node[net] (nt) at (1.65,\yc) {temperature net.\ $N_T$\\{\scriptsize 8 layers $\times$ 149}};
+\node[net] (nf) at (1.65,\yd) {vapour pressure $p_v(t)$,\\inflow factor $f(t)$};
+\node[net] (sc) at (1.65,\ye) {film thickness $\delta_\mu$};
+\node[net] (ta) at (1.65,-1.2) {contact angle $\theta_a$,\\root patch};
+
+% fixed
+\node[fix] (gam) at (7.25,7.25) {measured outline $\Gamma(t)$:\\$\nn$, $\kpar$, $V_n$, distance $d$;\\potentials $\Phi$, $R$, $C$ solved on it};
+% fields
+\node[fld] (u) at (7.25,\ya) {liquid velocity \eqref{eq:velocity}:\\$\uu=f\,U_{\mathrm{in}}\vect{e}_x+\nabla[\Phi+(f-1)R]$\\${}+\nabla^{\!\perp}(\zeta\,C\,N_\psi)$};
+\node[fld] (p) at (7.25,\yb) {liquid pressure $p_l=N_p$,\\vapour pressure $p_v(t)$};
+\node[fld] (T) at (7.25,\yc) {superheat $\theta=\tanh(d/\ell_g)\,N_T$};
+\node[fld] (s) at (7.25,\yd) {vapour source $S$: flux at the outline\\($\propto N_T/\ell_g$) and film under the bubble};
+\node[box,fill=white,draw=mut,densely dashed,text width=5.35cm] (ex) at (7.25,\ye) {by construction, exact: $\nabla\!\cdot\uu=0$,\\no penetration, inlet flow rate, symmetry;\\to solver accuracy: $\uu\!\cdot\!\nn=V_n$, $T=\Tsat$};
+\draw[ar] (npsi) -- (u);
+\draw[ar] (np) -- (p);
+\draw[ar] (nt) -- (T);
+\draw[ar] (nf.east) -- ++(0.42,0) |- ([yshift=-7pt]u.west);
+\draw[ar] (nf.east) -- ++(0.42,0) |- ([yshift=-7pt]p.west);
+\draw[ar] (sc.east) -- ++(0.62,0) |- ([yshift=-7pt]s.west);
+\draw[ar] (gam) -- (u);
+\draw[ar] (T) -- (s);
+% losses
+\node[loss] (l1) at (13.3,\ya) {momentum \eqref{eq:momentumstar};\\inlet profile, no slip};
+\node[loss] (l2) at (13.3,\yb) {pressure jump \eqref{eq:laplace} with root\\law and drained part \eqref{eq:split};\\zero shear \eqref{eq:shear}};
+\node[loss] (l3) at (13.3,\yc) {energy \eqref{eq:energystar}; inlet, wall\\and start temperature};
+\node[loss] (l4) at (13.3,\yd) {growth law \eqref{eq:growth};\\section flux of the mixture};
+\draw[ar] (u) -- (l1);
+\draw[ar] (p) -- (l2);
+\draw[ar] (T) -- (l3);
+\draw[ar] (s) -- (l4);
+\draw[ar] ([yshift=5pt]u.east) -- ++(0.32,0) |- ([yshift=8pt]l2.west);
+\draw[ar] ([yshift=-5pt]p.east) -- ++(0.2,0) |- ([yshift=-8pt]l1.west);
+\draw[ar] ([yshift=5pt]u.east) -- ++(0.32,0) |- ([yshift=8pt]l3.west);
+\node[loss,fill=white,text width=4.25cm] (tot) at (13.3,\ye) {weighted sum $\mathcal{L}$ \eqref{eq:loss},\\minimised by Adam};
+\draw[mut,line width=0.4pt] (l4.south) -- (tot.north);
+\draw[ar] (ta.east) -- ++(12.6,0) |- (l2.east);
+\end{tikzpicture}
