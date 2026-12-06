@@ -1,0 +1,212 @@
+\noindent The unit given is the one in which the quantity is quoted in the article and in this Supplementary Information. No unit is given for dimensionless quantities and for mathematical objects. A symbol that is used in one place only is listed with that place. Constants are listed with their values.
+
+\small
+\setlength{\LTleft}{0pt}\setlength{\LTright}{\fill}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.18\textwidth}>{\raggedright\arraybackslash}p{\dimexpr0.71\textwidth-4\tabcolsep\relax}>{\raggedright\arraybackslash}p{0.11\textwidth}@{}}
+\toprule
+Symbol & Meaning & Unit \\
+\midrule
+\endfirsthead
+\toprule
+Symbol & Meaning & Unit \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\multicolumn{3}{@{}l}{\emph{Latin symbols}} \\*
+$A$ & projected area of the bubble, enclosed by the traced outline & \si{\micro\metre\squared} \\
+$A_v(x,t)$ & cross-section of vapour at the axial position $x$, taken as $wH$ & \si{\micro\metre\squared} \\
+$a$ & weight of the root patch in the pressure-jump condition, one at the root tip and zero beyond the patch (\cref{sec:interface}) & \\
+$a_l$ & thermal diffusivity of the liquid, $k_l/(\rho_lc_{p,l})$ & \si{\metre\squared\per\second} \\
+$\vect{B}$, $B_{ij}$ & frequency matrix of the Fourier feature map, and its entries (\cref{sec:networks}) & \\
+$B_3$ & cubic B-spline on unit knots (\cref{app:details}) & \\
+$C$ & harmonic function that is zero on the outline and one on the side walls, a factor of the stream function (\cref{sec:hard}) & \\
+$c$ & uniform pressure offset that closes the rebuilt outline (\cref{eq:rebuildlin}) & \si{\pascal} \\
+$c_m$ & coefficients of the spline of the inflow factor (\cref{app:details}) & \\
+$c_{p,l}$ & specific heat of the liquid & \si{\joule\per\kilogram\per\kelvin} \\
+$D(x,t)$ & vapour transfer rate at $x$: the rate at which the vapour volume upstream of $x$ decreases, $-\partial V_{\mathrm{up}}/\partial t$ & \si{\milli\litre\per\hour} \\
+$D_h$ & hydraulic diameter of the channel, $2WH/(W+H)=\SI{200}{\micro\metre}$ & \si{\micro\metre} \\
+$d$ & distance from a point in the liquid to the outline, zero on the outline and in the vapour & \si{\micro\metre} \\
+$d_s$ & signed distance to the outline, positive in the vapour (\cref{app:details}) & \si{\micro\metre} \\
+$\mathbb{E}[\cdot]$, $\mathbb{E}_t[\cdot]$ & mean over the sample points of a loss term, and mean over the outline instants of a training step & \\
+$e$ & pressure error on the edge from which an outline is rebuilt (\cref{eq:rebuildlin}) & \si{\pascal} \\
+$\vect{e}_x$ & unit vector along the channel & \\
+$f(t)$ & inflow factor, $\Qin/Q_0$, confined between $f_{\min}=0.9333$ and $f_{\max}=1.0667$ & \\
+$\mathcal{G}$ & Green function of the channel strip (\cref{app:details}) & \\
+$g$ & gap between the traced outline of the head and a side wall, $(W-w_h)/2$ & \si{\micro\metre} \\
+$\vect{g}$ & acceleration of gravity & \si{\metre\per\second\squared} \\
+$H$ & depth of the channel, \SI{150}{\micro\metre} & \si{\micro\metre} \\
+$\hlv$ & latent heat of evaporation & \si{\joule\per\kilogram} \\
+$i$, $j$, $m$ & running indices: time slice of the causal weighting, station of the outline, knot of the inflow spline & \\
+$k$ & number of a frame; frame $k$ is at $t_k=0.5\,(k-1)$~ms. In \cref{sec:hard} also the constant $\sqrt{12}\,W/(2H)=3.46$ of the inlet profile & \\
+$k_l$, $k_v$ & thermal conductivity of the liquid and of the vapour & \si{\watt\per\metre\per\kelvin} \\
+$\mathcal{L}$ & loss function (\cref{eq:loss}). Its terms carry the subscripts jump, shear, kin, bc, $\theta$,bc, growth and flux (\cref{tab:loss}) & \\
+$\overline{\mathcal{L}}_i$ & mean of the weighted field-equation terms over time slice $i$ & \\
+$\ell$ & length of the bubble, from root tip to nose tip & \si{\micro\metre} \\
+$\ell_g$ & length of the temperature gate at the interface, \SI{12}{\micro\metre} & \si{\micro\metre} \\
+$\ell_p$ & length of the root patch (\cref{app:details}) & \si{\micro\metre} \\
+$\vect{M}$, $\vect{b}$, $\vect{a}$, $\vect{h}$ & weights, biases, trainable slopes and input of a hidden layer (\cref{sec:networks}) & \\
+$\dot M_{\mathrm{up}}(x,t)$ & rate at which liquid evaporates upstream of $x$ (\cref{eq:sectionflux}) & \si{\kilogram\per\second} \\
+$\dot m''$ & mass flux of evaporation per unit area of interface & \si{\kilogram\per\metre\squared\per\second} \\
+$\mathcal{N}(0,s_B^2)$ & normal distribution with zero mean and variance $s_B^2$ & \\
+$N_\psi$, $N_p$, $N_T$ & neural networks of the stream function, the liquid pressure and the superheat ($N_k$: any one of the networks) & \\
+$N_u$, $N_v$ & neural networks of the velocity inside the vapour & \\
+$\nn$ & unit normal of the outline, pointing from the vapour into the liquid & \\
+$n$ & coordinate along $\nn$. In \cref{sec:forecast}, the number of frames ahead & \\
+$P$ & pressure in the three-dimensional formulation of \cref{sec:general}, $P_l$ in the liquid and $P_v$ in the vapour & \si{\pascal} \\
+$\vect{P}(q,t)$ & position of the outline as a function of the curve parameter $q$ and of time & \si{\micro\metre} \\
+$\vect{P}_j(k)$ & position of station $j$ of the outline in frame $k$; $\dot{\vect{P}}_j(k)$ is its velocity (\cref{sec:forecast}) & \si{\micro\metre} \\
+$p_d$ & price of the drained part in the loss, \SI{20}{\pascal} & \si{\pascal} \\
+$p_h$ & capillary pressure of the in-plane curvature of the head, $\tfrac{\pi}{4}\sigma/(w_h/2)\approx\SI{56}{\pascal}$ & \si{\pascal} \\
+$p_l$ & pressure of the liquid & \si{\pascal} \\
+$p_v$ & pressure of the vapour, uniform in space & \si{\pascal} \\
+$Q_0$ & nominal inlet flow rate, \SI{15}{\milli\litre\per\hour} & \si{\milli\litre\per\hour} \\
+$Q_c(t)$ & critical inflow: the largest vapour transfer rate along the bubble, $\max_xD$, found at the widest section of the head & \si{\milli\litre\per\hour} \\
+$\Qin$ & inlet flow rate (inflow) & \si{\milli\litre\per\hour} \\
+$Q_l(x,t)$, $Q_v(x,t)$ & flow rates of liquid and of vapour through the section at $x$ & \si{\milli\litre\per\hour} \\
+$q$ & curve parameter of the outline & \\
+$q''(x)$ & heat flux of the floor, $q_h$ in the hot zone and $q_w$ downstream of it & \si{\watt\per\centi\metre\squared} \\
+$R$ & harmonic potential: response of the liquid to the inflow alone (\cref{sec:hard}). In \cref{sec:scales}, the in-plane radius of curvature of the nose & \\
+$\mathcal{R}(\xi)$ & root law: the fixed part of the mismatch near the root & \si{\pascal} \\
+$r$ & mismatch of the pressure jump, $p_v-p_l-\sigma(\tfrac{\pi}{4}\kpar+\kappa_\perp)$ & \si{\pascal} \\
+$r_d$ & drained part of the mismatch: the smallest part that must be removed for the forces to be compatible with the measured shape. $\|r_d\|$ is its root mean square over one half of the outline & \si{\pascal} \\
+$r_k$ & kept part of the mismatch, $r-\mathcal{R}-r_d$ & \si{\pascal} \\
+$r_r$ & root-cap radius of the auxiliary shape of the warm-up (\cref{app:details}) & \si{\micro\metre} \\
+$r_\theta$ & residual of the dimensionless energy equation & \\
+$S$ & volume source of vapour in the depth-averaged continuity equation, $\nabla\cdot\uu=S$ & \si[per-mode=power]{\per\second} \\
+$s$ & arc length along the outline, measured from the nose tip in \cref{sec:depthshare,sec:forces}; $s_{\mathrm{root}}$ is its value at the root tip & \si{\micro\metre} \\
+$s_B$ & scale (standard deviation) of the frequencies of the feature map & \\
+$\operatorname{sig}$, $\operatorname{logit}$ & logistic function and its inverse (\cref{app:details}) & \\
+$T$ & temperature; from \cref{sec:momentum} on, its average over the depth & \si{\celsius} \\
+$\Tsat$ & saturation temperature, \SI{56.6}{\celsius} & \si{\celsius} \\
+$t$ & time, zero at the first image & \si{\milli\second} \\
+$\vect{t}$ & unit tangent of the outline & \\
+$t_0$ & reference time, $W/U_0=\SI{1.5}{\milli\second}$ & \si{\milli\second} \\
+$t_c(x,y)$ & instant at which the bubble first covers the point $(x,y)$ of the floor & \si{\milli\second} \\
+$t_f(x)$ & lifetime of the liquid film under the bubble (\cref{eq:filmlife}) & \si{\milli\second} \\
+$\vect{U}$ & velocity in the three-dimensional formulation of \cref{sec:general}, $(U_x,U_y,U_z)$; $\vect{U}_l$ and $\vect{U}_v$ on the two sides of the interface & \si{\metre\per\second} \\
+$U_0$ & reference velocity, \SI{0.2}{\metre\per\second} & \si{\metre\per\second} \\
+$\Ua$ & mean velocity of the liquid ahead of the bubble, $(\Qin+\dot V)/(WH)$ & \si{\milli\metre\per\second} \\
+$\Uin$ & mean inlet velocity, $\Qin/(WH)$, which is \SI{92.6}{\milli\metre\per\second} at \SI{15}{\milli\litre\per\hour}. $U_{\mathrm{in}}(y)$ is the developed profile across the width at the nominal flow rate (\cref{sec:hard}) & \si{\milli\metre\per\second} \\
+$\Un$ & speed of the nose & \si{\milli\metre\per\second} \\
+$\uu$ & depth-averaged velocity of the liquid, with the components $u$ along and $v$ across the channel & \si{\milli\metre\per\second} \\
+$\bar u_l$ & mean axial velocity of the liquid over the liquid part of a channel section (\cref{fig:backflowmap}) & \si{\milli\metre\per\second} \\
+$u_g$ & mean axial velocity of the liquid in the gap beside the head & \si{\milli\metre\per\second} \\
+$u_t$ & tangential velocity of the liquid on the outline (\cref{sec:scales}) & \si{\milli\metre\per\second} \\
+$V$ & volume of the bubble, $AH$ & \si{\nano\litre} \\
+$\dot V$ & growth rate of the vapour volume & \si{\milli\litre\per\hour} \\
+$V_n$ & normal speed of the outline, positive where the outline advances into the liquid & \si{\milli\metre\per\second} \\
+$V_{\mathrm{up}}(x,t)$ & vapour volume upstream of the section at $x$ & \si{\nano\litre} \\
+$W$ & width of the channel, \SI{300}{\micro\metre} & \si{\micro\metre} \\
+$w(x,t)$ & width of the traced outline at the axial position $x$. $w_h$ is the width of the head (the widest section) and $\bar w=A/\ell$ the length-averaged width & \si{\micro\metre} \\
+$w_i$ & causal weight of time slice $i$ (\cref{sec:loss}) & \\
+$x$, $y$, $z$ & coordinates along the channel (from the upstream edge of the field of view), across its width (from a side wall) and across its depth (from the floor) & \si{\micro\metre} \\
+$\vect{x}(s)$ & position of the point of the edge at the arc length $s$; $\Delta\vect{x}(s)$ is its displacement in the rebuilt outline (\cref{eq:rebuildlin}) & \si{\micro\metre} \\
+$\vect{x}^*$ & input point $(x^*,y^*,t^*)$ of a network (\cref{sec:networks}) & \\
+$x_r$ & axial position from which the root patch is measured, \SI{235}{\micro\metre} (\cref{app:details}) & \si{\micro\metre} \\
+$y_c$ & position of the centreline, $W/2$ & \si{\micro\metre} \\
+$Z$, $Z_0$ & complex coordinate $x+\mathrm{i}y$ of a point, and that of a source, $x_0+\mathrm{i}y_0$ (\cref{app:details}) & \\
+\addlinespace
+\multicolumn{3}{@{}l}{\emph{Greek symbols}} \\*
+$\alpha$ & smoothed phase indicator, one in the vapour and zero in the liquid (\cref{app:details}) & \\
+$\beta$ & blockage of the head, $w_h/W$ & \\
+$\bar\beta$ & length-averaged blockage, $V/(H\ell W)$. The ratio $\beta/\bar\beta$ is the shape contrast between head and body & \\
+$\beta_a$, $\beta_r$ & coefficients of the speed correction of $\kappa_\perp$ for an advancing and for a receding meniscus (\cref{eq:kperp}) & \\
+$\Gamma(t)$ & outline of the bubble: the interface seen from above. $\Gamma_h$ is one half of it (above or below the centreline) and $\Gamma'$ its part inside the field of view without the root cap; $|\Gamma_h|$ and $|\Gamma'|$ are their lengths & \\
+$\gamma$ & Fourier feature map (\cref{sec:networks}) & \\
+$\Delta$ & half step of the central difference in time, \SI{1.5}{\micro\second} (\cref{sec:hard}). Before a symbol: a difference & \\
+$\Delta p_{\mathrm{turn}}$ & inviscid estimate of the pressure difference needed to turn the liquid around the head (\cref{eq:turn}) & \si{\pascal} \\
+$\Delta p_{\mathrm{view}}$ & fall of the liquid pressure from the inlet to the downstream end of the field of view & \si{\pascal} \\
+$\Delta T_0$ & reference temperature difference, \SI{1}{\kelvin} & \si{\kelvin} \\
+$\Delta t$ & frame interval, \SI{0.5}{\milli\second} & \si{\milli\second} \\
+$\delta_\Gamma$ & Dirac distribution carried by the outline (\cref{eq:source}) & \si{\per\metre} \\
+$\delta_\mu$ & initial thickness of the liquid film left under the bubble & \si{\micro\metre} \\
+$\epsilon_\alpha$ & width of the smoothed phase indicator, \SI{15}{\micro\metre} & \si{\micro\metre} \\
+$\epsilon_c$ & parameter of the causal weights (\cref{sec:loss}) & \\
+$\epsilon_s$ & shape tolerance of the rebuilt outline, \SI{5}{\micro\metre} & \si{\micro\metre} \\
+$\zeta(y)$ & wall factor, $4y(W-y)/W^2$ & \\
+$\eta$ & displacement of the rebuilt outline normal to the edge & \si{\micro\metre} \\
+$\theta$ & superheat in units of $\Delta T_0$, $(T-\Tsat)/\Delta T_0$ & \\
+$\theta_a$ & apparent contact angle on the root patch & degree \\
+$\kappa$ & sum of the two principal curvatures of the interface & \si{\per\metre} \\
+$\kpar$ & curvature of the outline in the plane of the image, positive where the bubble is convex. $\kpar^{\mathrm{f}}$ is the value implied by the pressure jump of the fields (\cref{sec:forces}) & \si{\per\metre} \\
+$\kappa_\perp$ & curvature of the meniscus across the depth & \si{\per\metre} \\
+$\lambda$ & uniform stretch of the arc length that closes the rebuilt outline (\cref{eq:rebuildlin}) & \\
+$\mu_l$, $\mu_v$ & dynamic viscosity of the liquid and of the vapour & \si{\pascal\second} \\
+$\nu_l$ & kinematic viscosity of the liquid, $\mu_l/\rho_l$ & \si{\metre\squared\per\second} \\
+$\xi$ & axial distance from the root tip & \si{\micro\metre} \\
+$\rho_l$, $\rho_v$ & density of the liquid and of the vapour & \si{\kilogram\per\cubic\metre} \\
+$\varrho_1$, $\varrho_2$ & trainable constants that set the length of the root patch and its growth (\cref{app:details}) & \\
+$\Sigma_\theta$ & sum of the magnitudes of the terms of the energy equation at a point (\cref{sec:loss}) & \\
+$\sigma$ & surface tension & \si{\newton\per\metre} \\
+$\varsigma$ & easing factor of the price of the drained part, $1/(1+\Delta p_{\mathrm{turn}}/p_h)$ & \\
+$\vect{\tau}$ & viscous stress, $\vect{\tau}_l$ in the liquid and $\vect{\tau}_v$ in the vapour (\cref{sec:general}) & \si{\pascal} \\
+$\Phi$ & harmonic potential that moves the liquid with the outline (\cref{sec:hard}) & \\
+$\varphi(z)$ & assumed profile of the velocity across the depth (\cref{eq:profile}) & \\
+$\chi(x)$ & heater distribution, $q''(x)/q_w$ & \\
+$\psi$ & stream function of the rotational part of the liquid velocity & \\
+$\omega$ & wet indicator: one where the floor under the bubble is wet, zero elsewhere & \\
+\addlinespace
+\multicolumn{3}{@{}l}{\emph{Subscripts, superscripts and operators}} \\*
+$l$, $v$ & liquid, vapour & \\
+in, sat, up & inlet; saturation; upstream of a section & \\
+$n$, n & normal to the outline ($V_n$, $\Capn_n$); nose ($\Un$) & \\
+a, $a$ & ahead of the bubble ($\Ua$); advancing ($\beta_a$) or apparent ($\theta_a$) & \\
+$r$ & receding ($\beta_r$); root ($x_r$, $r_r$) & \\
+$h$ & head ($w_h$, $p_h$); hot zone ($q_h$); hydraulic ($D_h$); half of the outline ($\Gamma_h$) & \\
+$w$ & weakly heated floor downstream of the hot zone ($q_w$) & \\
+$c$ & critical ($Q_c$); cover ($t_c$); centreline ($y_c$); causal ($\epsilon_c$) & \\
+$d$, $k$ & drained ($r_d$, $p_d$); kept ($r_k$) & \\
+$f$, $g$, $p$ & film ($t_f$); gap ($u_g$) or gate ($\ell_g$); patch ($\ell_p$) & \\
+$s$ & shape ($\epsilon_s$); surface ($\nabla_s$); signed ($d_s$) & \\
+0 & reference scale or nominal value ($U_0$, $t_0$, $\Delta T_0$, $Q_0$) & \\
+$\parallel$, $\perp$ & in the plane of the image; across the depth & \\
+$(\cdot)^*$ & dimensionless variable: lengths are scaled with $W$, velocities with $U_0$, time with $t_0$, pressures with $\rho_lU_0^2=\SI{64.1}{\pascal}$ and temperature differences with $\Delta T_0$ & \\
+$(\cdot)''$ & per unit area & \\
+$\dot{(\cdot)}$ & rate of change in time & \\
+$\overline{(\cdot)}$ & mean: along the bubble ($\bar w$, $\bar\beta$), over a section ($\bar u_l$) or over a time slice ($\overline{\mathcal{L}}_i$) & \\
+f, fc & superscripts: implied by the reconstructed fields; forecast & \\
+$\mathsf{T}$ & superscript: transpose & \\
+$\langle\cdot\rangle$ & average over the depth & \\
+$\nabla_3$, $\nabla$, $\nabla_s$ & gradient in three dimensions, gradient in the plane $(x,y)$, and surface gradient & \\
+$\nabla^{\!\perp}$ & rotated gradient in the plane, $(\partial_y,-\partial_x)$ & \\
+\addlinespace
+\multicolumn{3}{@{}l}{\emph{Dimensionless groups}} \\*
+$\Bon$ & Bond number, $(\rho_l-\rho_v)|\vect{g}|D_h^2/\sigma=0.075$ & \\
+$\Capn$ & capillary number, $\mu_lU_0/\sigma=0.0107$ & \\
+$\Capn_n$ & local capillary number of the interface, $\mu_lV_n/\sigma$ & \\
+$G$ & growth number, $\dot V/\Qin$ (\cref{eq:dimless}) & \\
+$\Jak$ & Jakob number, $c_{p,l}\Delta T_0/\hlv=0.0130$ & \\
+$N_t$ & thinning number, $(H\ell W/\Qin)(-\dd\bar\beta/\dd t)$ (\cref{eq:dimless}) & \\
+$\Pen$ & P\'eclet number, $\Rey\,\Pran=2028$ & \\
+$\Pran$ & Prandtl number, $c_{p,l}\mu_l/k_l=9.41$ & \\
+$q^*$ & dimensionless heat flux of the floor downstream of the hot zone, $q_wW/(\rho_lc_{p,l}U_0\Delta T_0H)=0.0425$ & \\
+$\Rey$ & Reynolds number, $\rho_lU_0W/\mu_l=215$ & \\
+$\Web$ & Weber number, $\rho_lU_0^2W/\sigma=2.30$ & \\
+$\varepsilon$ & aspect ratio of the channel, $H/W=0.5$ & \\
+$\Lambda$ & backflow number, $(Q_c+\dot V)/(\Qin+\dot V)\simeq\beta\Un/\Ua$; the liquid beside the head flows backward for $\Lambda>1$ & \\
+\addlinespace
+\multicolumn{3}{@{}l}{\emph{Abbreviations}} \\*
+PINN & physics-informed neural network & \\
+r.m.s. & root mean square & \\
+n.a. & not applicable & \\
+2D & two-dimensional & \\
+\addlinespace
+\multicolumn{3}{@{}l}{\emph{Terms}} \\*
+frame & one camera image. Frames are \SI{0.5}{\milli\second} apart, and frame 1 is at $t=0$ & \\
+start-up frames & ten outlines made by a rule for the time before the first image, $t=-5.0$ to \SI{-0.5}{\milli\second}. They are a modelling device, not data (\cref{sec:domain}) & \\
+outline & curve traced along the centre of the dark band of the images and used as the edge of the bubble (\cref{sec:outline}) & \\
+root, nose & upstream end of the bubble, which stays at the cavity, and its downstream end & \\
+head, neck & wide front part of the bubble, and narrowest part of the body behind it & \\
+body, tail & part of the bubble between root and head, and part upstream of the widest section of the head & \\
+root cap & last \SI{60}{\micro\metre} of arc of the outline before the root tip & \\
+gap & liquid passage between the head and a side wall & \\
+field of view & part of the channel seen by the camera, $0\le x\le\SI{1726}{\micro\metre}$ & \\
+two-curvature rule & pressure-jump condition on the outline (\cref{eq:laplace,eq:kperp}) & \\
+root law, drained part, kept part & the three parts of the mismatch $r$ (\cref{eq:split}). The first two together are called the third-dimension share & \\
+critical inflow & inlet flow rate below which liquid flows backward somewhere beside the bubble, $Q_c$ (\cref{sec:backflow}) & \\
+overlap & intersection over union of two shapes, one for identical shapes & \\
+edge distance & root-mean-square distance from the stations of a forecast outline to the measured outline (\cref{sec:forecast}) & \\
+reference, second reconstruction & the reconstruction reported here, with the inflow free between 14 and \SI{16}{\milli\litre\per\hour}, and a second one with the inflow fixed at \SI{15}{\milli\litre\per\hour} (\cref{sec:overview}) & \\
+\end{longtable}
+\normalsize

@@ -20,7 +20,10 @@ write("speeds", [["Shoulder, measured"] + [f"{F[k]['shoulder_speed']:.0f}" for k
                  ["Nose, measured"] + [f"{F[k]['nose_speed']:.0f}" for k in KS],
                  [r"Steady shape, $\dot V/(A_1+I\,\Delta A)$"] + [f"{F[k]['steady_shape_speed']:.0f}" for k in KS],
                  [r"Growth rate $\dot V$ (\si{\milli\litre\per\hour})"] + [f"{F[k]['growth']:.1f}" for k in KS],
-                 [r"Steady shape, $\Pi\dot V$ (\si{\milli\litre\per\hour})"] + [f"{F[k]['shape_number'] * F[k]['growth']:.1f}" for k in KS]])
+                 [r"Steady shape, $\Pi\dot V$ (\si{\milli\litre\per\hour})"] + [f"{F[k]['shape_number'] * F[k]['growth']:.1f}" for k in KS],
+                 [r"Change of shape (\si{\milli\litre\per\hour})"]
+                 + [num((1 + F[k]["shape_number"]) * (F[k]["necking"] + F[k]["head_widening"] + F[k]["root"])) for k in KS],
+                 [r"Head volume (\si{\milli\litre\per\hour})"] + [num(-F[k]["shape_number"] * F[k]["head_growth"]) for k in KS]])
 write("widths", [[x] + [f"{w:.0f}" if p else "n.a." for w, p in zip(C["widths"][x], C["passed"][x])] for x in C["widths"]])
 names = {"full": "Full depth, $A_v=wH$", "round": "Round body, wall films", "elliptical": "Elliptical body, wall films"}
 onset = lambda v: "none" if v is None else f"{v:.1f}"
@@ -37,6 +40,7 @@ write("heat", [[r"Latent power of the growth (\si{\milli\watt})"] + [f"{H[k]['la
 print("film thickness (um):", min(at("round", k)["delta_um"] for k in KS), max(at("round", k)["delta_um"] for k in KS))
 print("head volume (nL):", min(F[k]["head_volume_nL"] for k in KS), max(F[k]["head_volume_nL"] for k in KS))
 print("PiV:", min(F[k]["shape_number"] * F[k]["growth"] for k in KS), max(F[k]["shape_number"] * F[k]["growth"] for k in KS))
+print("split identity max |PiV+(1+Pi)(Dn+Dh+Dr)-PiVhead-D|:", max(abs(r["shape_number"] * r["growth"] + (1 + r["shape_number"]) * (r["necking"] + r["head_widening"] + r["root"]) - r["shape_number"] * r["head_growth"] - r["demand_direct"]) for r in C["series"]["full"]))
 print("sum-direct max:", max(abs(r["demand_sum"] - r["demand_direct"]) for r in C["series"]["full"]))
 print("field-model max (mm/s):", max(abs(P[k]["u_field"] - P[k]["u_model"]) for k in KS))
 for key in ("head_widening", "root", "necking", "taper"):

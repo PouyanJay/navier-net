@@ -1,0 +1,129 @@
+\subsection{From the flow past the head to pressure}
+\label{sec:nosepressure}
+
+Mass conservation fixes how much liquid passes the head and in which direction. What pressure this requires is a question of momentum, and here the model and the measured shape come into conflict.
+
+\paragraph{An estimate from the kinematics.} Seen from the nose, the liquid ahead approaches at the speed $\Un-\Ua$ and must pass through the gaps at the much larger relative speed $\Un-u_g$, where $u_g$ is the mean velocity in the gaps. For a head that advances without changing shape, $\Un-u_g=(\Un-\Ua)/(1-\beta)$. An inviscid estimate of the pressure difference that this acceleration requires between the liquid ahead of the nose and the gaps is
+\begin{equation}
+\Delta p_{\mathrm{turn}}=\tfrac12\rho_l\left[(\Un-u_g)^2-(\Un-\Ua)^2\right]\simeq\tfrac12\rho_l(\Un-\Ua)^2\left[(1-\beta)^{-2}-1\right]. \label{eq:turn}
+\end{equation}
+The factor $(1-\beta)^{-2}-1$ is about 19. The estimate is at most \SI{13}{\pascal} in frames 1 to 6 and then rises steeply: 15, 34, 75 and \SI{146}{\pascal} in frames 7, 8, 9 and 10 (\cref{tab:nose}). The estimate depends on how much faster the nose is than the liquid ahead of it, $\Un-\Ua$, amplified by the narrowness of the gaps. It is not tied to the reversal of the gap flow at $\Lambda=1$, through which it passes smoothly. Even an inflow that follows the critical inflow, so that there is no backflow at all, would leave about \SI{40}{\pascal} at frame 10. The backflow and the pressure are two consequences of the same kinematic fact, a nose that outruns the liquid ahead of it.
+
+\paragraph{What the fields show.} In the reconstructed fields the net inertia of the liquid between the widest section and the nose corresponds to a pressure rise of 14, 29, 63 and \SI{146}{\pascal} in frames 7 to 10, in agreement with the estimate. The measured outline, however, shows no sign of such a pressure rise. The shape of the nose hardly changes: through the two-curvature rule, its curvature requires the liquid at the nose tip to be 47 to \SI{50}{\pascal} \emph{below} the liquid at the widest section of the head in every one of the ten frames (\cref{tab:nose}). The reconstructed pressure field satisfies this up to frame 6, to within \SI{3}{\pascal}. In frames 7 to 10 the pressure at the nose tip rises relative to the widest section, by 5, 17, 37 and \SI{101}{\pascal} above what the rule allows.
+
+\begin{table}[!htbp]
+\centering
+\caption{Pressure at the nose. $\Lambda$: backflow number for the inflow of the reconstruction. $\Delta p_{\mathrm{turn}}$: inviscid estimate of \cref{eq:turn}. The last three columns give the liquid pressure at the nose tip minus that at the widest section of the head: the value required by the two-curvature rule on the measured outline, the value in the reconstructed field, and their difference. The values of frame 1 rest on the end slope of the time spline at $t=0$ (\cref{fig:kinematics}c): with the nose speed of the first frame interval, $\Lambda$ would be about 0.7 and $\Delta p_{\mathrm{turn}}$ below \SI{3}{\pascal}.}
+\label{tab:nose}
+\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+Frame & $\Lambda$ & $\Delta p_{\mathrm{turn}}$ (\si{\pascal}) & required by the rule (\si{\pascal}) & reconstructed (\si{\pascal}) & difference (\si{\pascal}) \\
+\midrule
+1 & 0.64 & 13 & $-48$ & $-49$ & 0 \\
+2 & 0.80 & 0 & $-48$ & $-48$ & 0 \\
+3 & 0.82 & 2 & $-49$ & $-50$ & $-1$ \\
+4 & 0.84 & 2 & $-50$ & $-53$ & $-3$ \\
+5 & 0.87 & 6 & $-47$ & $-48$ & $-1$ \\
+6 & 0.89 & 8 & $-47$ & $-47$ & 0 \\
+7 & 0.94 & 15 & $-47$ & $-42$ & 5 \\
+8 & 1.03 & 34 & $-50$ & $-33$ & 17 \\
+9 & 1.15 & 75 & $-48$ & $-11$ & 37 \\
+10 & 1.34 & 146 & $-47$ & $+53$ & 101 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{The early agreement must be read with care.} Between the widest section and the nose the liquid pressure falls by about 40 to \SI{50}{\pascal} in frames 2 to 6, depending on how the average over the section is taken (47 to \SI{53}{\pascal} on the edge itself, \cref{tab:nose}), close to what the rule requires. In the reconstruction this fall is balanced almost entirely by the in-plane viscous term in the gaps (30 to \SI{42}{\pascal}), while the unsteady and the convective inertia nearly cancel. A viscous force of this size needs the shear stress that the reconstructed velocity profile exerts on the bubble edge (4 to \SI{8}{\pascal}, as large as on the wall). A developed flow with the same flux past a shear-free edge would give a fall of only 12 to \SI{19}{\pascal}. The agreement of the early frames therefore depends on the weak enforcement of the zero-shear condition (\cref{sec:verification}). The optimisation had two conditions on the edge of the head that it could not meet together, the pressure jump and zero shear, and it met the first at the expense of the second. A reconstruction that enforced zero shear strictly would probably show a mismatch of the pressure jump at the head in the early frames as well. This was not computed.
+
+\paragraph{The difficulty.} Near the head, the measured outline, an inflow within the allowed band, the two-dimensional momentum law with a shear-free edge, and the two-curvature rule cannot all be satisfied at once. In the early frames the conflict is hidden in the shear on the edge of the head. In the late frames it shows openly as a mismatch of the pressure jump, because the inertial pressure of the liquid that passes the head grows beyond what any adjustment of the shear can absorb. More training or different weights are not expected to remove a conflict of this kind, because the estimate of \cref{eq:turn}, which uses the kinematics alone, already gives a pressure of this size. They would only move the error between the momentum residual, the shear condition and the pressure jump. This was not tested.
+
+Several physical explanations are possible, and the present data cannot separate them.
+\begin{enumerate}[leftmargin=1.6em,itemsep=0.1em,topsep=0.2em]
+\item \emph{The real flow around the head is not the depth-averaged one.} The liquid passes the head within about \SI{130}{\micro\metre} and \SI{0.6}{\milli\second}. On these scales the depth of \SI{150}{\micro\metre} is not small, and the parabolic profile assumed across the depth has no time to form (\cref{sec:momentum}). The real pressure at the nose is then set by a three-dimensional, unsteady flow that the model does not contain.
+\item \emph{The passage beside the head is wider than the traced gap.} The meniscus is rounded across the depth, which leaves corner regions for the liquid beside the head, and the position of the edge of the vapour within the dark band is uncertain (\cref{sec:outline}). A wider passage lowers the relative speed in the gaps and with it the estimate of \cref{eq:turn}.
+\item \emph{The real inflow varies more than the model allows.} If the inflow rose during the event, as it would for a supply with some compliance once the growth of the bubble slows down, the liquid ahead of the nose would move faster and the pressure would be lower. The inflow of the reconstruction presses against both limits of its band, which suggests that the optimisation would use a wider band if it were given one.
+\item \emph{The two-curvature rule is not exact at the nose.} The in-plane radius of the nose is only 1.6 times the half depth, and of the 47 to \SI{50}{\pascal} that the rule requires between nose tip and widest section, 15 to \SI{21}{\pascal} come from the modelled dependence of $\kappa_\perp$ on the local speed and not from the measured in-plane curvature.
+\end{enumerate}
+The model of this work keeps the inflow within $\pm\SI{1}{\milli\litre\per\hour}$ of its nominal value and reports the part of the edge force balance that it does not close, as defined in \cref{sec:depthshare}. The next section quantifies it.
+
+\subsection{Forces on the interface and the bubble rebuilt from them}
+\label{sec:forces}
+
+The pressure at the nose is one part of the force balance on the bubble edge. This subsection examines the balance along the whole edge, from the nose to the root.
+
+\paragraph{The pressure balance along the edge.} \Cref{fig:edgebalance} compares, along the edge of the bubble, the pressure jump that the two-curvature rule requires on the measured shape, $\sigma(\tfrac{\pi}{4}\kpar+\kappa_\perp)$, with the jump that the reconstructed fields provide, $p_v-p_l$. The required jump is 180 to \SI{190}{\pascal} at the nose tip, falls to 102 to \SI{108}{\pascal} along the body, where the outline is almost straight and only the curvature across the depth remains, and rises to 294 to \SI{354}{\pascal} at the tip of the pointed root. The fields follow the requirement closely from the nose to about \SI{150}{\micro\metre} from the root tip, except at the nose tip in the late frames. At the root they do not follow it: the reconstructed jump falls from about \SI{110}{\pascal} at \SI{100}{\micro\metre} from the tip to 57 to \SI{79}{\pascal} at the tip.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{fig_edge_balance}
+\caption{Pressure balance along the edge of the bubble in four frames, against the arc length $s$ measured from the nose tip to the root tip (upper half of the outline). Top: jump required by the two-curvature rule on the measured shape, jump given by the reconstructed fields, and the latter with the root law taken out. Bottom: mismatch outside the root law (dotted), split into the kept part and the drained part.}
+\label{fig:edgebalance}
+\end{figure}
+
+\paragraph{The root law.} The mismatch at the root tip is $-298$ to \SI{-232}{\pascal}, and beyond the root cap it is the same in frames 1 to 9 to within a few pascal (in frame 10 it is up to \SI{20}{\pascal} lower just outside the cap). The root law fitted to it (\cref{tab:rootlaw} at the end of this note) is \SI{-242}{\pascal} at the root tip, \SI{-92}{\pascal} at \SI{20}{\micro\metre}, \SI{-36}{\pascal} at \SI{40}{\micro\metre} and \SI{-9}{\pascal} at \SI{100}{\micro\metre} from the tip. It is comparable with the whole in-plane term of the rule at the tip (190 to \SI{250}{\pascal}). This is consistent with the expectation of \cref{sec:depthshare} that the rule fails where the outline is more sharply curved than the half depth, but it does not prove it, because the reconstructed pressure at the root has no independent check. Integrated over the edge and the depth, the root law carries 2.9 to \SI{3.1}{\micro\newton} in every frame (\cref{tab:forces}).
+
+\paragraph{The mismatch outside the root law.} With the root law taken out, the mismatch of the pressure jump is small in the first eight frames, 2.1 to \SI{3.3}{\pascal} (root mean square along the edge, root cap excluded), which is 2 to 3\% of the jump. It is \SI{5.3}{\pascal} in frame 9 and \SI{13.5}{\pascal} in frame 10. The lower panels of \cref{fig:edgebalance} show where it sits. In frames 2 to 8 it is an irregular oscillation of a few pascal along the whole edge. In frame 10 it is concentrated at the head, which holds more than four fifths of its mean square: the fields give a jump that is \SI{62}{\pascal} too small at the nose tip and about \SI{40}{\pascal} too large on the flank of the head, while along the body it stays between $-13$ and \SI{+6}{\pascal}. This is the nose pressure of \cref{sec:nosepressure}, seen as a force on the interface.
+
+\paragraph{Rebuilding the bubble from the forces.} A mismatch in pascal is not easy to judge. A more intuitive test is to ask what shape the reconstructed forces would give the bubble. The pressure jump of the fields, with the root law removed, is converted into the in-plane curvature it implies, $\kpar^{\mathrm{f}}=[(p_v-p_l-\mathcal{R})/\sigma-\kappa_\perp]/(\pi/4)$, and this curvature is integrated twice along the arc, starting at the nose tip, where the outline crosses the axis at a right angle. Two constants are adjusted so that the curve ends at the measured root tip on the axis: a uniform pressure offset and a uniform stretch of the arc length (the fitted offsets are $-2.1$ to \SI{+0.6}{\pascal} and the stretches 0.993 to 1.027). The result is the outline that the reconstructed forces would produce. It is compared with the measured outline through the overlap of the two shapes. The test is sensitive to smooth errors that vary along the edge: an error that changes linearly from $-1$ to \SI{+1}{\pascal} over \SI{1}{\milli\metre} of edge displaces the outline by about \SI{25}{\micro\metre}. A uniform error is not detected, because the offset absorbs it.
+
+\Cref{fig:rebuild} shows the result for all ten frames, in two versions: with the forces as they are, and with the drained part $r_d$ of \cref{eq:split} taken out. \Cref{tab:forces} gives the numbers. The root law is applied in both versions and in every frame.
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.87\textwidth]{fig_rebuild}
+\caption{The bubble rebuilt from the reconstructed edge forces, frames 1 to 10. Grey: measured bubble. Blue: rebuilt from the forces as they are (with the root law). Orange: rebuilt with the drained part taken out. The numbers on each panel are the overlaps with the measured bubble. Right: mismatch of the pressure jump outside the root law behind each rebuilt bubble (root mean square, \si{\pascal}): the whole mismatch, its kept part and its drained part.}
+\label{fig:rebuild}
+\end{figure}
+
+\begin{table}[!htbp]
+\centering
+\setlength{\tabcolsep}{3.4pt}
+\caption{Force balance on the interface and rebuilt shapes. Forces are integrals of the magnitude of the pressure over both halves of the edge, times the depth: the capillary force of the full jump, that of its in-plane part alone, the root law and the drained part. The edge mismatch is the root mean square outside the root law and the root cap (the kept and the drained part do not add up to the total, because root mean squares do not add; the drained part is taken over the whole edge, and with the root cap excluded it is 8.4, 1.0 and \SI{0.5}{\pascal} in frames 10, 9 and 8). The overlap is the intersection over union of the rebuilt and the measured bubble. The last two columns give two of these quantities for the second reconstruction with the inflow fixed at \SI{15}{\milli\litre\per\hour}.}
+\label{tab:forces}
+\small
+\begin{tabular}{@{}r rrrr rrr rr rr@{}}
+\toprule
+ & \multicolumn{4}{c}{force (\si{\micro\newton})} & \multicolumn{3}{c}{edge mismatch (\si{\pascal})} & \multicolumn{2}{c}{overlap} & \multicolumn{2}{c}{fixed inflow} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-8}\cmidrule(lr){9-10}\cmidrule(l){11-12}
+Frame & capillary & in-plane & root law & drained & total & kept & drained & as they are & drained out & drained (\si{\pascal}) & overlap \\
+\midrule
+1 & 28.9 & 6.2 & 2.9 & 0.00 & 3.0 & 3.0 & 0.0 & 0.95 & 0.95 & 0.0 & 0.97 \\
+2 & 31.5 & 6.4 & 2.9 & 0.00 & 2.6 & 2.6 & 0.0 & 0.96 & 0.96 & 0.0 & 0.97 \\
+3 & 34.3 & 6.6 & 2.9 & 0.03 & 3.3 & 3.3 & 0.2 & 0.94 & 0.95 & 0.1 & 0.95 \\
+4 & 37.2 & 6.7 & 2.9 & 0.00 & 2.7 & 2.7 & 0.0 & 0.95 & 0.95 & 0.0 & 0.96 \\
+5 & 40.0 & 6.8 & 2.9 & 0.00 & 2.4 & 2.4 & 0.0 & 0.97 & 0.97 & 0.0 & 0.97 \\
+6 & 42.8 & 6.9 & 2.9 & 0.03 & 2.1 & 2.1 & 0.1 & 0.94 & 0.95 & 0.0 & 0.98 \\
+7 & 45.7 & 7.1 & 3.0 & 0.03 & 2.9 & 2.9 & 0.1 & 0.95 & 0.96 & 0.4 & 0.89 \\
+8 & 48.9 & 7.2 & 3.0 & 0.13 & 3.3 & 3.1 & 0.5 & 0.89 & 0.94 & 0.0 & 0.94 \\
+9 & 52.3 & 7.2 & 3.0 & 0.25 & 5.3 & 4.9 & 0.9 & 0.83 & 0.94 & 0.9 & 0.87 \\
+10 & 56.1 & 7.3 & 3.1 & 2.82 & 13.5 & 6.4 & 8.3 & 0.78 & 0.92 & 11.7 & 0.58 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+With the drained part taken out, the rebuilt outlines overlap the measured bubble by 0.92 to 0.97 in all ten frames (orange in \cref{fig:rebuild}). Since the drained part is defined to achieve this, the informative quantities are how much has to be drained, and where. Three results stand out.
+
+\emph{Frames 1 to 7: the reconstructed forces are consistent with the shape.} With the forces as they are, and the one fixed root law, the rebuilt outline overlaps the measured bubble by 0.94 to 0.97, and its edge lies 3 to \SI{6}{\micro\metre} (root mean square) from the measured edge. At most \SI{0.2}{\pascal} is drained. For these frames the pressure on the edge satisfies the two-curvature rule on the measured shape, while the momentum equation is satisfied to within 10 to 26\% of its terms. This is a consistency result, not an independent validation. The pressure jump was a term of the loss, from step 5001 on the loss also priced the drained part, which is defined through the same rebuild, the root law was fitted to the tail, and each rebuilt outline is closed with two fitted constants. The balance between the widest section and the nose is moreover carried by the shear on the bubble edge discussed in \cref{sec:nosepressure}.
+
+\emph{Frames 8 and 9: a small drained part.} The forces as they are give overlaps of 0.89 and 0.83, with the rebuilt body somewhat too wide. Draining 0.5 and \SI{0.9}{\pascal}, about one sixth of the mismatch, restores overlaps of 0.94.
+
+\emph{Frame 10: a substantial drained part.} With the forces as they are the overlap is 0.78: the rebuilt bubble has a body that is too narrow near the root and a head that is too wide. To bring the rebuilt edge within the tolerance, \SI{8.3}{\pascal} of the \SI{13.5}{\pascal} mismatch must be drained, a force of \SI{2.8}{\micro\newton}. This is 5\% of the total capillary force on the edge. The total is dominated, however, by the uniform jump $2\sigma/H$ of the curvature across the depth, which does not shape the outline. Compared with the in-plane capillary force, which does, the drained part is 39\% and the root law 42\% in frame 10. Locally, \SI{30}{\pascal} are drained at the nose tip, where the in-plane curvature of the nose corresponds to \SI{56}{\pascal}. In the last frame a substantial part of the shape-forming force balance at the head is therefore not closed by the two-dimensional model.
+
+Two remarks qualify these numbers. First, by construction the shapes with the drained part taken out fit within the tolerance (of the linear rebuild; the plotted outline of frame 10 is \SI{5.9}{\micro\metre} away). The result is not that they fit, but how much has to be drained to make them fit. Second, this amount depends on the tolerance. With tolerances of 3, 5 and \SI{10}{\micro\metre} the drained part is 10.1, 8.3 and \SI{4.5}{\pascal} in frame 10, 2.0, 0.9 and \SI{0.5}{\pascal} in frame 9, and 0.9, 0.5 and \SI{0}{\pascal} in frame 8, and it is at most \SI{0.7}{\pascal} in frames 1 to 7 in all three cases. The ranking of the frames does not depend on the tolerance.
+
+\paragraph{Comparison with a fixed inflow.} The second reconstruction, with the inflow fixed at \SI{15}{\milli\litre\per\hour}, gives a comparison (last columns of \cref{tab:forces}), with the caveat that the two runs also differ in their training history. In frames 1 to 6 the fixed inflow gives equal or slightly better overlaps (0.95 to 0.98 against 0.94 to 0.97). At frame 10 it gives an overlap of only 0.58 with the forces as they are and needs \SI{11.7}{\pascal} drained, against 0.78 and \SI{8.3}{\pascal} with the band. In frames 8 and 9 the band gives lower overlaps than the fixed inflow (0.89 and 0.83 against 0.94 and 0.87), although its mismatch in pascal is smaller there. The freedom of $\pm\SI{1}{\milli\litre\per\hour}$ thus reduces the unexplained force in the last frame without removing it, and does not improve the frames before it consistently: frame 7 is better with the band (0.95 against 0.89), frames 8 and 9 are worse.
+
+
+\begin{table}[!htbp]
+\centering
+\caption{The root law $\mathcal{R}(\xi)$ fitted at step 5000 and held fixed (piecewise linear between the values, zero from \SI{150}{\micro\metre}).}
+\label{tab:rootlaw}
+\small
+\begin{tabular}{@{}lrrrrrrrrrrrrrrr@{}}
+\toprule
+$\xi$ (\si{\micro\metre}) & 0 & 10 & 20 & 30 & 40 & 50 & 60 & 70 & 80 & 90 & 100 & 110 & 120 & 130 & 140 \\
+$\mathcal{R}$ (\si{\pascal}) & $-242$ & $-154$ & $-92$ & $-59$ & $-36$ & $-25$ & $-19$ & $-15$ & $-13$ & $-11$ & $-9$ & $-7$ & $-6$ & $-4$ & $-4$ \\
+\bottomrule
+\end{tabular}
+\end{table}

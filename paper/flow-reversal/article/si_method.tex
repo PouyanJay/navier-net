@@ -1,0 +1,227 @@
+\subsection{The inverse problem and the idea of the method}
+\label{sec:inverse}
+
+The problem of \cref{sec:equations} is not a standard boundary-value problem. The shape and motion of the interface are known from the images, but the inlet flow rate is known only within a range, the heat input is inferred, and the liquid velocity, pressure and temperature are not measured anywhere. The task is to find the fields that satisfy the equations of motion and the interface conditions on the measured, moving outline, and to quantify how well they do so.
+
+A physics-informed neural network (PINN) is suited to this kind of problem~\citeS{si:raissi2019,si:karniadakis2021,si:raissi2020science,si:cai2021}. The unknown fields are represented by neural networks that take a point $(x,y,t)$ and return the field value there. The governing equations are imposed by minimising their residuals, which are evaluated by automatic differentiation of the networks at many points of the space-time domain, together with the misfit of boundary and interface conditions. No mesh has to follow the moving interface, unknown constants and functions (here $f(t)$, $\delta_\mu$, $\theta_a$) are additional trainable parameters, and conditions of very different kinds can be combined in one objective.
+
+A plain PINN, however, treats every condition as a soft penalty, and competing penalties are a frequent cause of inaccurate or unphysical solutions~\citeS{si:krishnapriyan2021,si:wang2021gradient}. The method used here therefore follows one principle: \emph{whatever is known exactly is built into the form of the solution wherever this is practical, and what is genuinely unknown is left to the optimisation.} Building conditions into the form of the solution is an established technique~\citeS{si:lagaris1998,si:sukumar2022}, and a stream function for the continuity equation was already used in~\citeS{si:raissi2019}. Here it is applied to mass conservation of the liquid, the motion of the liquid with the measured interface, impermeable walls, the inlet flow rate, symmetry and the saturation temperature at the interface. The loss function then contains the momentum and energy equations, the stress conditions on the interface, the boundary and start conditions that are not built in (no slip, the inlet profile and the thermal conditions) and two integral balances (\cref{tab:loss}). \Cref{fig:method} gives the overview, and the following subsections describe each element. Details that are needed to reproduce the computation but not to follow it are collected in \cref{app:repro,app:details}.
+
+\begin{figure}[!htbp]
+\centering
+\makebox[\textwidth][c]{\input{fig_method}}
+\caption{Structure of the method. Blue: trainable networks and parameters. Orange: quantities fixed by the measured outline. White: fixed operations and the fields assembled from them (the dashed box lists what holds by construction). Grey: the terms of the loss function. The diagram omits the vapour-side networks $N_u$, $N_v$ with their loss terms, the no-cooling and kinematic terms, and the connections from the outline to the superheat (through the distance $d$), to the source and to the interface terms.}
+\label{fig:method}
+\end{figure}
+
+\subsection{Network representation}
+\label{sec:networks}
+
+Each trainable field is a separate fully connected network with the same structure. The input $\vect{x}^*=(x^*,y^*,t^*)$, in the dimensionless variables of \cref{sec:scales}, is first passed through a fixed random Fourier feature map~\citeS{si:tancik2020},
+\begin{equation}
+\gamma(\vect{x}^*)=\left[\sin(\vect{x}^*\vect{B}),\ \cos(\vect{x}^*\vect{B})\right],\qquad \vect{B}\in\mathbb{R}^{3\times80},\quad B_{ij}\sim\mathcal{N}(0,s_B^2),
+\end{equation}
+which gives 160 features (the map is used without a factor $2\pi$). The matrix $\vect{B}$ is drawn once and not trained. A network fed with raw coordinates learns smooth functions first and sharp ones slowly, and the feature map reduces this bias. Its scale $s_B$ sets the finest structure the network represents easily. It is $s_B=3$ for all networks, which corresponds to wavelengths of about \SI{630}{\micro\metre} at one standard deviation of the frequencies and \SI{210}{\micro\metre} at three. Half of the features of the temperature network use $s_B=10$ instead (190 and \SI{63}{\micro\metre}), to resolve the thin thermal layer at the interface~\citeS{si:wang2021eigenvector}. The features are followed by hidden layers of the form $\vect{h}\mapsto\tanh\!\left(\vect{a}\odot(\vect{M}\vect{h}+\vect{b})\right)$, where $\vect{M}$ and $\vect{b}$ are the weights and biases of the layer and the slopes $\vect{a}$ (one per neuron, initially one) are trainable~\citeS{si:jagtap2020,si:jagtap2020local}, and by a linear output layer. \Cref{tab:networks} lists the networks. All network arithmetic is in single precision.
+
+\begin{table}[!htbp]
+\centering
+\caption{Trainable parts of the model in the physics stage. No result of this work is read from the vapour-side networks $N_u$, $N_v$, but they are trained together with the source $S$ (see \cref{sec:hard}).}
+\label{tab:networks}
+\small
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.36\textwidth}>{\raggedright\arraybackslash}p{0.27\textwidth}r@{}}
+\toprule
+Part & Represents & Size & Parameters \\
+\midrule
+$N_\psi$ & correction to the liquid velocity (stream function) & 6 layers $\times$ 112 & 82{,}097 \\
+$N_p$ & liquid pressure $p_l$ & 8 layers $\times$ 149 & 181{,}781 \\
+$N_T$ & liquid superheat (before the gate) & 8 layers $\times$ 149 & 181{,}781 \\
+$N_u$, $N_v$ & velocity inside the vapour & 6 layers $\times$ 112 each & 164{,}194 \\
+$p_v(t)$ & vapour pressure & 2 layers $\times$ 32, plain $\tanh$, input $t$ only & 1{,}153 \\
+$f(t)$ & inflow factor & cubic B-spline, 13 coefficients & 13 \\
+$\delta_\mu$, $\theta_a$, $\varrho_1$, $\varrho_2$ & film thickness, contact angle, length and growth of the root patch & constants & 4 \\
+\midrule
+Total trained & & & 611{,}023 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Structure built into the solution}
+\label{sec:hard}
+
+\paragraph{The interface.} The interface is the measured outline of \cref{sec:outline}: a surface $\vect{P}(q,t)$ that is a periodic cubic spline in the curve parameter $q$ and a cubic spline in time through the frames. From this single surface follow the distance $d(x,y,t)$ from a point into the liquid, the normal $\nn$, the in-plane curvature $\kpar$ and the normal speed $V_n=\partial_t\vect{P}\cdot\nn$. They are inputs and are never changed by the training. Frame 6 is left out of the spline, so that at this instant the outline is an interpolation between frames 5 and 7 and can be compared with the image (\cref{sec:verification}).
+
+\paragraph{Symmetry.} Every field is made exactly symmetric about the centreline $y_c=W/2$ by averaging its network with its mirror image, $N_k(x,y,t)\to\tfrac12[N_k(x,y,t)\pm N_k(x,2y_c-y,t)]$, with the minus sign for the stream network, which is an odd function of $y-y_c$.
+
+\paragraph{The liquid velocity.} The liquid velocity is written as
+\begin{equation}
+\uu=f(t)\,U_{\mathrm{in}}(y)\,\vect{e}_x+\nabla\!\left[\Phi+(f(t)-1)\,R\right]+\nabla^{\!\perp}\psi,\qquad \psi=\zeta(y)\,C(x,y,t)\,N_\psi(x,y,t), \label{eq:velocity}
+\end{equation}
+with $\vect{e}_x$ the unit vector along the channel and $\nabla^{\!\perp}=(\partial_y,-\partial_x)$. The first term is the developed inlet profile of \cref{eq:momentum} for a channel without a bubble, at the nominal flow rate,
+\begin{equation}
+U_{\mathrm{in}}(y)=\frac{Q_0}{WH}\,\frac{1-\cosh\!\left(\sqrt{12}\,(y-y_c)/H\right)/\cosh k}{1-\tanh k/k},\qquad k=\frac{\sqrt{12}\,W}{2H}=3.46,
+\end{equation}
+which is flattened in the core, vanishes on the side walls, and has a peak 1.32 times its mean. It is divergence-free. The second term is the gradient of harmonic potentials: $\Phi$ has zero normal derivative on the side walls and on the inlet plane and the normal derivative $V_n-\nn\cdot\vect{e}_xU_{\mathrm{in}}$ on the outline, so that the first two terms together move the liquid with the interface. $R$ is the response of the same problem to the inflow alone (normal derivative $-\nn\cdot\vect{e}_xU_{\mathrm{in}}$ on the outline), which makes the construction linear in the factor $f(t)$. The third term is the curl of a stream function. Its factor $\zeta(y)=4y(W-y)/W^2$ vanishes on the side walls, and $C$ is a harmonic function equal to zero on the outline and to one on the walls, so $\psi$ adds no flux through either. The network $N_\psi$ starts at zero, so the training starts from the inlet profile plus the potential flow and adds the rotational part that viscosity and inertia require.
+
+By construction, the velocity of \cref{eq:velocity} satisfies $\nabla\cdot\uu=0$ at every point of the liquid (\cref{eq:continuity}), no penetration on the side walls and the flow rate $f(t)\,Q_0$ at the inlet identically, whatever the network $N_\psi$ does. The kinematic condition (\cref{eq:kinematic}) holds to the accuracy with which the potentials are computed: on the trained model the normal velocity of the liquid deviates from $V_n$ by $0.5\times10^{-3}$ to $1.4\times10^{-3}\,U_0$ (root mean square over the outline, frames 1 to 10, and at most $5\times10^{-3}\,U_0$ locally), about 0.1\% of the interface speed. The section flux identity (the right-hand form of \cref{eq:sectionflux}) is satisfied to the same accuracy, and with it the backward flow beside the head whenever the outlines demand it. This choice mattered most in the development of the method. In earlier versions, which imposed continuity as a penalty, the trained fields carried almost no flow through the gaps in the late frames, where the outlines require a clear backward flow, and the continuity residual absorbed the difference (not shown here).
+
+The potentials $\Phi$, $R$ and $C$ are computed at each instant with the method of fundamental solutions~\citeS{si:fairweather1998}. They are sums of the Green function of the channel strip (which satisfies the wall conditions exactly through its images) over 200 sources placed just inside the vapour along the upper half of the outline, mirrored for the lower half. The source strengths follow from a least-squares fit of the boundary condition at 400 points of the half outline, solved by singular value decomposition in double precision. All derivatives of the potentials are analytic. With $N_\psi=0$ the potentials leave a root-mean-square error of $4\times10^{-4}$ to $7\times10^{-4}\,U_0$ in the kinematic condition. The trained stream function raises it to the values given above, because $C$ vanishes on the outline only to the accuracy of its own fit. Because the potentials depend only on the outline, they are computed once per instant on a fixed grid of 2049 instants (\SI{4.9}{\micro\second} apart) and reused, and all sample times are moved to this grid. The time derivative $\partial\uu/\partial t$ needed in \cref{eq:momentum} is a central difference of the whole construction, $[\uu(t+\Delta)-\uu(t-\Delta)]/(2\Delta)$ with $\Delta=\SI{1.5}{\micro\second}$.
+
+\paragraph{Pressure.} The liquid pressure is the network $N_p$. The vapour pressure is a function of time only, $p_v(t)$, represented by a small network.
+
+\paragraph{Temperature.} The superheat is written as
+\begin{equation}
+\theta=\tanh\!\left(\frac{d}{\ell_g}\right)N_T(x,y,t),\qquad \ell_g=\SI{12}{\micro\metre},
+\end{equation}
+where $d$ is the distance from the point into the liquid (zero on the outline and in the vapour). The interface condition $T=\Tsat$ of \cref{eq:tsat} then holds by construction (to within \SI{0.004}{\kelvin}, because the distance is smoothed over \SI{0.3}{\micro\metre}), and the temperature gradient at the interface, which sets the evaporation of \cref{eq:mflux}, is read analytically as $N_T/\ell_g$ on the outline.
+
+\paragraph{Evaporation.} The source $S$ of \cref{eq:source} is computed from the temperature field (outline term) and from the film model with the trainable thickness $\delta_\mu$ (film term). It is not a free field.
+
+\paragraph{The vapour.} Inside the outline the velocity is represented by two further networks, $N_u$ (even in $y-y_c$) and $N_v$ (odd, and multiplied by $\zeta$), which are trained to satisfy $\nabla\cdot\uu=S$ and zero vorticity there. They remain from the warm-up formulation described below. No result is read from them, but they share the source $S$ with the growth law through two terms of the loss, so they are not strictly without influence on $\delta_\mu$ and on the temperature.
+
+\subsection{Loss function}
+\label{sec:loss}
+
+The trainable parameters are found by minimising a weighted sum of mean squared residuals, all written in the dimensionless variables of \cref{sec:scales}:
+\begin{equation}
+\mathcal{L}=\underbrace{\frac{1}{32}\sum_{i=1}^{32}w_i\,\overline{\mathcal{L}}_i}_{\text{field equations}}
++\underbrace{\vphantom{\sum_{i=1}^{32}}10\,\mathcal{L}_{\mathrm{jump}}+10\,\mathcal{L}_{\mathrm{shear}}+\mathcal{L}_{\mathrm{kin}}}_{\text{interface}}
++\underbrace{\vphantom{\sum_{i=1}^{32}}50\,\mathcal{L}_{\mathrm{bc}}+10\,\mathcal{L}_{\theta,\mathrm{bc}}}_{\text{boundaries and start}}
++\underbrace{\vphantom{\sum_{i=1}^{32}}\mathcal{L}_{\mathrm{growth}}+\mathcal{L}_{\mathrm{flux}}}_{\text{integral balances}}. \label{eq:loss}
+\end{equation}
+\Cref{tab:loss} defines the terms. The weights of \cref{tab:loss}, the network sizes and the numerical lengths were set by trial in earlier runs, and their effect on the result was not studied systematically. Three of the terms need explanation.
+
+\begin{table}[!htbp]
+\centering
+\caption{Terms of the loss function in the physics stage. Residuals are dimensionless. $\mathbb{E}[\cdot]$ denotes a mean over the sample points of the term. The first four rows enter the slice means $\overline{\mathcal{L}}_i$ of \cref{eq:loss} with the weights given.}
+\label{tab:loss}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\raggedright\arraybackslash}p{0.53\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}r@{}}
+\toprule
+Term & Residual & Sampled on & Weight \\
+\midrule
+Momentum & \cref{eq:momentumstar}, all terms on one side, liquid points only & interior points & 5 \\
+Energy & \cref{eq:energystar}, absolute and relative form (see text) & interior points & 10 \\
+No cooling & $\max(0,-\theta)$: the liquid is not colder than the inlet & interior points & 10 \\
+Vapour side & $\nabla\cdot\uu-S$ and the vorticity of $(N_u,N_v)$, vapour points only & interior points & 1 \\
+\midrule
+Pressure jump & \cref{eq:jumploss}: $(r-\mathcal{R})^2$ averaged by length of edge, plus the price of the drained part & outline & 10 \\
+Zero shear & \cref{eq:shear} scaled by $1/\Rey$ & outline & 10 \\
+Kinematic & \cref{eq:kinematic} with the evaporation term. Met by construction to $10^{-3}\,U_0$, so the term is inactive and serves as a monitor & outline & 1 \\
+\midrule
+Inlet, walls & $\mathbb{E}[|\uu-f\,U_{\mathrm{in}}\vect{e}_x|^2]$ at the inlet and $\mathbb{E}[|\uu|^2]$ on the side walls & boundaries & 50 \\
+Temperature & $\theta=0$ at the inlet, $\partial_y\theta=0$ on the side walls, start profile at $t=\SI{-5}{\milli\second}$ & boundaries, start & 10 \\
+\midrule
+Growth law & the two sides of \cref{eq:growth}, relative to the mean growth rate, frames 1 to 10 & bubble area & 1 \\
+Section flux & flux of the two-phase mixture through 32 sections against the inflow plus the source upstream, relative to $Q_0$ & 8 instants & 1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Causal weighting in time.} The interior points of a step are sorted in time and cut into 32 slices of 608 points. The slice mean $\overline{\mathcal{L}}_i$ of the weighted squared residuals is multiplied by $w_i=\exp(-\epsilon_c\sum_{k<i}\overline{\mathcal{L}}_k)$ (evaluated without gradient), so that a late slice counts fully only when the earlier slices are already well resolved~\citeS{si:wang2022causal}. This respects the direction in which information travels in an evolution problem. The scheme of~\citeS{si:wang2022causal} raises the parameter $\epsilon_c$ in stages (here 0.01, 0.1, 1 and 10) each time the smallest slice weight exceeds 0.99. In this run the smallest weight rose from 0.09 at the first physics step to 0.77 at the end and never passed this threshold, so the parameter stayed at 0.01. By the criterion of the scheme, the late slices were therefore not fully resolved when the training stopped.
+
+\paragraph{Relative form of the energy residual.} The terms of the energy equation are about forty times larger in the thin thermal layer at the interface than in the open liquid, so an absolute residual sees only the interface. Each point therefore contributes $r_\theta^2+[r_\theta/(\min(\Sigma_\theta,5)+0.02)]^2$, where $r_\theta$ is the residual of \cref{eq:energystar} and $\Sigma_\theta$ the sum of the magnitudes of its four terms at that point (taken without gradient). The velocity in the advection term is treated as given, so that the energy equation determines the temperature but does not act back on the flow. The flow problem is thus independent of the thermal one, apart from the shared causal weights.
+
+\paragraph{Pressure jump with the third-dimension share.} With the mismatch $r$ of \cref{eq:mismatch} and the split of \cref{eq:split},
+\begin{equation}
+\mathcal{L}_{\mathrm{jump}}=\mathbb{E}_t\!\left[\frac{1}{|\Gamma'|}\int_{\Gamma'}(r-\mathcal{R})^2\,\dd s\right]+2\,p_d\,\mathbb{E}_t\!\left[\varsigma\,\|r_d\|\right],\qquad \|r_d\|=\left[\frac{1}{|\Gamma_h|}\int_{\Gamma_h}r_d^{\,2}\,\dd s\right]^{1/2}. \label{eq:jumploss}
+\end{equation}
+Here $\mathbb{E}_t$ is the mean over the 16 outline instants of a step, $\Gamma'$ is the outline inside the field of view without the root cap, and $\Gamma_h$ is one half of the outline as in \cref{eq:drain}. At instants of the start-up period $\mathcal{R}=0$ and $r_d=0$. The first term penalises the \emph{whole} mismatch outside the root law, drained part included. The second term charges the drained part a second time, in proportion to its size and not to its square: every pascal that has to be drained to keep the shape costs as much as the next pascal of an error of size $p_d=\SI{20}{\pascal}$ (0.312 in units of $\rho_lU_0^2$). The drained part is thus never cheaper than an ordinary error. The second term only tells the optimisation which part of the mismatch matters for the shape. Because $r_d$ vanishes exactly when the outline rebuilt from $r-\mathcal{R}$ lies within $\epsilon_s$ of the measured one, this term is a penalty on the rebuilt shape: from step 5001 on, the shape implied by the pressure is a training target down to this tolerance.
+
+The factor $\varsigma\le1$ lowers the price at instants at which mass conservation alone forces the liquid to turn around the head: $\varsigma=1/(1+\Delta p_{\mathrm{turn}}/p_h)$, where $\Delta p_{\mathrm{turn}}$ is the inviscid estimate of the dynamic pressure of that turn (\cref{eq:turn} in \cref{sec:nosepressure}, evaluated with the outline and the inflow of that instant) and $p_h=\tfrac{\pi}{4}\sigma/(w_h/2)\approx\SI{56}{\pascal}$ is the capillary pressure of the head's in-plane curvature. With the estimate of \cref{tab:nose}, $\varsigma$ is 0.81 to 0.99 in frames 1 to 6 and 0.79, 0.62, 0.43 and 0.28 in frames 7 to 10, so the price is lowest where the drained part turns out to be largest. These values hold for a finely sampled outline. The estimate contains the growth rate of the bubble as a sum over the outline points, and on the 160 points per outline of the training this sum is too small by 2 to \SI{3}{\milli\litre\per\hour}. From frame 2 on the training therefore worked with a larger $\Delta p_{\mathrm{turn}}$ (\SI{209}{\pascal} instead of \SI{146}{\pascal} at frame 10) and a smaller factor: 0.73 to 0.91 in frames 1 to 6 and 0.64, 0.48, 0.32 and 0.21 in frames 7 to 10, evaluated with the final inflow. The root law $\mathcal{R}$ was fitted once, at step 5000 of the training, by weighted least squares to the mismatch on the tail of the bubble at 64 instants, and was held fixed afterwards. It depends on the state of the training at that step. A law fitted in the same way in the second reconstruction differs from it by \SI{2}{\pascal} at the root tip and by at most \SI{6}{\pascal} elsewhere.
+
+\subsection{Sampling}
+\label{sec:sampling}
+
+All sample points are redrawn at every step. A step uses 19{,}456 interior points. Half are uniform in the space-time domain, outlet extension and start-up period included, with 30\% of them placed in the last 15\% of the time window (3.5 to \SI{5.0}{\milli\second}), where the residuals are largest. The other half are drawn within about \SI{60}{\micro\metre} of the bubble edge in the frames used, on both sides of it, and displaced at random by \SI{3}{\micro\metre} and \SI{15}{\micro\second}. All times are then moved to 24 instants per step. About 30\% of the interior points fall inside the vapour, where only the vapour-side term acts, and about one third are liquid points in the field of view at imaged times. The interface conditions use 16 instants with 160 points on the outline each. Each boundary (inlet, side walls, start) uses 3{,}264 points. The section flux uses 8 instants, 32 sections and 64 points across each. The growth law uses a fixed quadrature of 3{,}187 floor cells at the ten frame instants.
+
+\subsection{Training procedure}
+\label{sec:training}
+
+The training has 12{,}000 steps of the Adam optimiser~\citeS{si:kingma2015} in two stages.
+
+\emph{Warm-up (steps 1 to 3000).} An auxiliary parametric shape is fitted to the segmented images, and velocity networks are trained to transport it (advection of the phase indicator, continuity with a free source, wall and inlet conditions). The physics stage takes two things from it: the initial weights of the vapour-side networks $N_u$, $N_v$, and the root-cap radius of the auxiliary shape, which stays in the model as the fixed length scale of the root patch. Its interface is replaced by the measured outline at step 3001. The warm-up was not recomputed. It was taken from an earlier run whose settings for this stage were identical, and it had been fitted to an earlier version of the processed image file (\cref{app:repro}).
+
+\emph{Physics stage (steps 3001 to 12{,}000).} The outline is fixed, the velocity construction of \cref{eq:velocity} is switched on, the pressure and temperature networks are released, the optimiser is restarted, and the loss of \cref{eq:loss} is minimised with the fixed weights of \cref{tab:loss}. From step 3001 to 5000 the pressure jump is penalised without the split, $\mathcal{L}_{\mathrm{jump}}=\mathbb{E}[r^2]$. At step 5000 the root law is fitted and the split of \cref{eq:jumploss} is used from then on. The learning rate is $10^{-3}$ at the start of the physics stage and is halved after 1200, 2700 and 4200 physics steps, down to $1.25\times10^{-4}$, which is held to the end. Gradients are clipped at a norm of 50.
+
+The training was stopped after a fixed number of steps, not by a convergence criterion, and no second-order optimiser was used. Between the last 2000 steps and the 2000 before them, the logged momentum term fell by 6\% and the pressure-jump term by 16\%, while the zero-shear and growth-law terms rose by 8\% and 27\% (\cref{fig:training}a). At the end the terms trade against each other under the fixed weights.
+
+The physics stage took about 2.1 hours on one NVIDIA H100 graphics processor with four processor cores (on which the potentials are solved), at 0.7 to 1.0 seconds per step. \Cref{fig:training} shows its history. Only one realisation was computed (random seed 0, which fixes the feature matrices, the initial weights and the sample points). Continuity, the kinematic condition, symmetry and the mean flow through every section are fixed by the construction and do not depend on the seed. The pressure, the rotational part of the velocity, the temperature and the identified constants do, and their scatter between seeds is not known.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{fig_training}
+\caption{History of the physics stage, logged every 125 steps (single-step values). (a) Main terms of the loss before weighting (dimensionless). The curves are mean squared residuals, except the pressure-jump curve, which is $\mathcal{L}_{\mathrm{jump}}$ as trained: $\mathbb{E}[r^2]$ up to step 5000, and \cref{eq:jumploss} with the price of the drained part afterwards. The energy curve is the absolute part $\mathbb{E}[r_\theta^2]$ only. The dashed line marks step 5000, where the root law is fitted and the split is switched on. (b) Learning rate. (c) Size of the drained part, $\mathbb{E}_t[\|r_d\|]$, over the 16 outline instants of each step. The start-up instants (half of them) count as zero. (d) Smallest and largest inflow over the time window, and fitted film thickness.}
+\label{fig:training}
+\end{figure}
+
+\subsection{How the solution is checked}
+\label{sec:verifymethod}
+
+No practical a priori error bound exists for a solution of this kind, so its quality has to be measured. No independent measurement of the velocity, pressure or temperature exists for this event, so every check is a check of consistency. Three kinds are used in \crefrange{si:fields}{sec:forecast}, all evaluated after training at points that are not training samples.
+\begin{enumerate}[leftmargin=1.6em,itemsep=0.1em,topsep=0.2em]
+\item \emph{Relative residuals of the field equations.} The root-mean-square residual over the liquid in the field of view is divided by the root mean square of the sum of the magnitudes of the terms (for the momentum equation: pressure gradient, wall friction, in-plane viscous term and total inertia). A value of 0.1 means that the terms balance to within a tenth of their size. The median of the pointwise ratio is given as well, because the first measure is dominated by the places where the terms are large.
+\item \emph{Conditions that were trained.} The boundary conditions, the zero-shear condition, the pressure jump (in pascal, split as in \cref{eq:split}) and the latent power against the measured growth are reported as they are met at the end of the training. They measure the quality of the fit.
+\item \emph{The shape implied by the pressure.} The outline is rebuilt from the reconstructed pressure through the two-curvature rule and compared with the measured one by the overlap of the two shapes (intersection over union). From step 5001 on the price of the drained part penalises what moves the rebuilt outline by more than $\epsilon_s$, so this shape is a training target down to that tolerance. The test shows whether the fields can meet the momentum equation and this shape condition together.
+\end{enumerate}
+Two further tests concern the input and the implementation. The mean flow through the gaps is compared with the value that \cref{eq:sectionflux} gives from the outlines and the identified inflow. The construction satisfies this identity, so the comparison tests the implementation. The outline of frame 6 was withheld from the time spline, which tests the interpolation of the outline over one frame interval (the segmented area of frame 6 still enters the growth law of frames 5 to 7 and the cover times of the film). The forecast of \cref{sec:forecast} uses the outlines only and is not a test of the reconstruction.
+
+
+\subsection{Computational settings and reproducibility}
+\label{app:repro}
+
+The reconstruction of this work is the run \texttt{ghost15-15-s0}, made with the code \texttt{naviernet} (branch \texttt{feat/depth-drain}, commit \texttt{5286279}) and evaluated at training step 12{,}000. The second reconstruction, with the inflow fixed at \SI{15}{\milli\litre\per\hour}, is the run \texttt{ghost14-15-s0}. \Cref{tab:settings} lists the settings that define the reference reconstruction.
+
+\begin{table}[!htbp]
+\centering
+\caption{Settings of the reference reconstruction.}
+\label{tab:settings}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.30\textwidth}>{\raggedright\arraybackslash}p{0.64\textwidth}@{}}
+\toprule
+Item & Value \\
+\midrule
+Data & twelve frames of the series \texttt{Series-1-w300}; frames 1 to 11 traced, frame 12 not used; frame 6 withheld from the time spline of the outline \\
+Scales & $W=\SI{300}{\micro\metre}$, $U_0=\SI{0.2}{\metre\per\second}$, $\Delta T_0=\SI{1}{\kelvin}$ \\
+Start-up frames & 10, from $t=\SI{-5.0}{\milli\second}$ to \SI{-0.5}{\milli\second}; seed with the area of a disc \SI{150}{\micro\metre} across, reaching the frame-1 area after \SI{5.34}{\milli\second} \\
+Time window & $-5.0$ to \SI{+5.0}{\milli\second} (frame 11); results reported for frames 1 to 10 \\
+Domain & $0\le x\le\SI{2726}{\micro\metre}$, $0\le y\le\SI{300}{\micro\metre}$ \\
+Inflow & nominal \SI{15}{\milli\litre\per\hour}; factor $f(t)$ bounded to $[0.9333,1.0667]$ \\
+Heater zones & 0 for $x<\SI{233}{\micro\metre}$; \SI{6.5}{\watt\per\centi\metre\squared} to \SI{600}{\micro\metre}; \SI{0.75}{\watt\per\centi\metre\squared} beyond \\
+Film & initial thickness \SI{3.5}{\micro\metre}, trainable (result \SI{3.96}{\micro\metre}) \\
+Pressure jump & $\beta_a=3.72$, $\beta_r=1.13$; $\theta_a$ confined to 0 to \ang{39} (result \ang{35}); root cap excluded, edge weighted by length \\
+Networks & six hidden layers of 112 neurons (stream function, vapour velocity) and eight of 149 (pressure, superheat), see \cref{tab:networks} \\
+Fourier features & 80 frequencies per network, scale 3 (temperature network: 40 at scale 3 and 40 at scale 10) \\
+Numerical lengths & phase indicator and kernel of the outline source \SI{15}{\micro\metre}; temperature gate \SI{12}{\micro\metre} \\
+Potentials & 200 sources and 400 boundary points per half outline; Tikhonov parameter $10^{-10}$ of the largest singular value; double precision; solved on a grid of 2049 instants \\
+Loss weights & momentum 5; energy 10; no cooling 10; pressure jump 10; zero shear 10; inlet and walls 50; temperature conditions 10; vapour side, kinematic, growth law and section flux 1 \\
+Causal weighting & 32 time slices; $\epsilon_c=0.01$ throughout (schedule 0.01, 0.1, 1 and 10, threshold 0.99 never passed) \\
+Drained part & tolerance \SI{5}{\micro\metre}; price \SI{20}{\pascal}; easing on; root law with 15 values over \SI{150}{\micro\metre}, fitted at step 5000 \\
+Sampling per step & 19{,}456 interior points on 24 instants; $16\times160$ outline points; 3{,}264 points per boundary \\
+Optimiser & Adam with decay rates 0.9 and 0.999 of its two moment estimates; learning rate $10^{-3}$ to $1.25\times10^{-4}$ (\cref{sec:training}); gradients clipped at a norm of 50 \\
+Steps & 3000 warm-up (inherited), 9000 physics \\
+Random seed & 0 (one realisation) \\
+Hardware, cost & one NVIDIA H100 graphics processor with four processor cores; about 2.1 hours for the physics stage \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Two details of the run history are recorded for completeness. First, the warm-up stage was not recomputed. It was taken from an earlier run (\texttt{ghost8-15-s0}) whose settings for that stage are identical. That run used an earlier state of the code, and its warm-up had been fitted to an earlier version of the processed image file. Second, the physics stage was executed in three consecutive launches (steps 3001 to 5000, 5001 to 7000 and 7001 to 12{,}000), each resumed from the saved state of the previous one. The second launch was stopped at step 7125, and the third resumed from the state saved at step 7000. The generator of the sample points is seeded anew at each launch, with the seed plus the number of steps done, so the sequence of sample points depends on this division into launches.
+
+
+
+\subsection{Implementation details}
+\label{app:details}
+
+This subsection collects the details of the implementation that are needed to reproduce the computation. In the formulas, $\operatorname{sig}$ denotes the logistic function, $\operatorname{sig}(\cdot)=1/[1+\exp(-\,\cdot\,)]$, and $\operatorname{logit}$ its inverse.
+
+\paragraph{Phase indicator.} Where an equation needs the phase, the implementation uses a smoothed indicator $\alpha=\operatorname{sig}(d_s/\epsilon_\alpha)$, with $d_s$ the signed distance to the outline (positive in the vapour) and $\epsilon_\alpha=\SI{15}{\micro\metre}$. The energy residual is $r_\theta=(1-\alpha)\,[\partial_{t^*}\theta+\uu^*\!\cdot\!\nabla^*\theta-\nabla^{*2}\theta/\Pen-q^*\chi\,(1-\alpha)]$, the no-cooling term carries the same factor, and the film term of \cref{eq:source} is multiplied by $\alpha$. In the gaps beside the head $1-\alpha$ is 0.5 at the outline, 0.75 in the middle of the gap and 0.9 at the wall, so the floor heating and the weight of the energy equation are reduced there. The momentum equation uses the sharp indicator.
+
+\paragraph{Film.} The wet indicator is smoothed at the end of the film's life, $\omega=\operatorname{sig}[(t_c+t_f-t)/(0.1\,t_f)]$, which gives the film thickness $\delta_\mu$ a gradient in the training. The cover time $t_c$ is read from the masks of the start-up frames and of the segmented images, not from the time spline of the outline. The masks are binary, so a point first covered between two frames is given the middle of that interval, and the points under the first start-up outline are given $t_c=\SI{-5.0}{\milli\second}$. The edges of the heater zones are smoothed over \SI{1.5}{\micro\metre}.
+
+\paragraph{Inflow factor.} The inflow factor is $f(t)=f_{\min}+(f_{\max}-f_{\min})\,\operatorname{sig}\big[8\sum_{m=-6}^{6}c_m\,B_3(t/\SI{1}{\milli\second}-m)\big]$, with $B_3$ the cubic B-spline on unit knots, so that the thirteen knots lie at $t=-6,-5,\dots,6$~ms. The bounds are $f_{\min}=0.9333$ and $f_{\max}=1.0667$, and the coefficients $c_m$ are zero at the start, so that $f=1$ initially. The mean of $f$ over the event is not constrained.
+
+\paragraph{Root patch.} The weight of the root patch in \cref{sec:interface} is $a=\operatorname{sig}[(\ell_p-\max(x-x_r,0))/(0.25\,\ell_p)]$, where $x_r=\SI{235}{\micro\metre}$ is the position at which the root of the auxiliary shape of the warm-up is pinned. The patch length is $\ell_p(t)=\operatorname{sig}[\operatorname{logit}(0.25)+\varrho_1+\varrho_2\,(t+\SI{5}{\milli\second})/t_0]\,r_r(t)$, where $\varrho_1$ and $\varrho_2\ge0$ are the two trainable patch constants and $r_r$ is the root-cap radius of that auxiliary shape (50 to \SI{53}{\micro\metre} in frames 1 to 10), which is kept fixed. At the end of the training the patch length equals $r_r$, its upper bound, in all imaged frames.
+
+\paragraph{Potentials.} With $Z=x+\mathrm{i}y$, the Green function of the strip for a source at $Z_0=x_0+\mathrm{i}y_0$ is $\mathcal{G}(Z;Z_0)=\frac{1}{2\pi}\operatorname{Re}\ln\sinh[\pi(Z-Z_0)/(2W)]$. For $\Phi$ and $R$ it is summed with equal signs over the source and its images at $x_0-\mathrm{i}y_0$ and at $-x_0\pm\mathrm{i}y_0$ (side walls and inlet plane). For $C$, which is one plus the field of its sources, it is summed over the source and its image at $x_0-\mathrm{i}y_0$ with opposite signs. Each source lies one local point spacing inside the vapour.
+
+\paragraph{Other points.} The network of $p_v(t)$ is a plain $\tanh$ network without feature map. Network weights have the default initialisation of the PyTorch library. The causal weights and the size $\Sigma_\theta$ of the terms in the relative energy residual carry no gradient. The section-flux term is formed with the velocity of whichever phase occupies each point and with the source $S$ upstream of the section.

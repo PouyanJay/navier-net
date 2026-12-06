@@ -60,6 +60,12 @@ t = t[t.index("This section starts"):]
 t = swap(t, "This section starts", "This note starts")
 t = swap(t, "The temperature field of this report must be read", "The temperature field of this work must be read")
 t = swap(t, "\\emph{third-dimension share} in this report because", "\\emph{third-dimension share} in this work because")
+t = swap(t, "It holds for any flow field and contains no model of the momentum,",
+         "It holds for any flow field and for any inflow $\\Qin(t)$, constant or not, and it contains no model of the momentum,")
+t = swap(t, "Whatever the bubble does, the inlet carries $\\Qin(t)$, so all liquid displaced by the growth of the bubble leaves through the outlet.",
+         "Whatever the bubble does, the inlet carries $\\Qin(t)$, so all liquid displaced by the growth of the bubble leaves through the outlet. "
+         "The backflow analysis of \\cref{sec:backflow} and the control-volume model of \\cref{si:cvmodel} compare the transfer rate with this inflow at the same instant, "
+         "so they hold for the inflow as it changes in time.")
 write("si_equations.tex", t)
 
 # ---- S4 method, with the settings and the implementation details of the former appendices
@@ -92,6 +98,17 @@ t = read("sec5b_backflow.tex")
 cut = t.index("\\subsection{From the flow past the head to pressure}")
 back = drop_first_line(t[:cut], "\\subsection{Backflow of liquid beside the head}")
 back = drop_first_line(back, "\\label{sec:backflow}")
+back = swap(back, "the liquid is incompressible, the inflow at $x=0$ is $\\Qin$,",
+            "the liquid is incompressible, the inflow at $x=0$ is $\\Qin(t)$, taken at the same instant and free to change in time,")
+back = swap(back, "In frame 10 it accounts for more than three quarters of $Q_c$.",
+            "In frame 10 it accounts for more than three quarters of $Q_c$. "
+            "The control-volume model of \\cref{si:cvmodel} splits the same quantity into taper, necking and head widening, "
+            "and there the necking term alone is under half of $Q_c$ in frame 10 (\\SI{11.1}{\\milli\\litre\\per\\hour}). "
+            "The two splits do not contradict each other. Necking also moves the shoulder forward faster and so raises the taper term, "
+            "and \\cref{eq:cv:split} makes this exact: the necking, head-widening and root terms enter the transfer rate with the factor $1+\\Pi$, "
+            "the counterpart of $\\beta/\\bar\\beta$ here. In frame 10 the change of shape supplies \\SI{18.0}{\\milli\\litre\\per\\hour} "
+            "in the control-volume split too. This match is partly fortuitous, because the estimate of \\cref{eq:rigidhead} "
+            "falls about \\SI{0.5}{\\milli\\litre\\per\\hour} short of $Q_c$ in that frame (\\cref{si:cv:evaluation}).")
 write("si_backflow.tex", back)
 forces = t[cut:]
 forces = swap(forces, "The model of this report keeps the inflow", "The model of this work keeps the inflow")
