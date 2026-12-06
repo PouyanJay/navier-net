@@ -74,8 +74,8 @@ Note & Content & Supports (in the article) \\
 \ref{sec:verification} & How far the solution can be trusted: every check, with its failures & \asec{m:fields} \\
 \ref{app:audit}, \ref{app:tables} & Internal acceptance tests; momentum budget and heat balance & \asec{m:fields} \\
 \ref{sec:backflow} & Backflow of liquid beside the head: map, range, kinematics, dimensionless form & \asec{m:backflow}, \aeq{m:eq:lambda}, \afig{m:fig:threshold} \\
-\ref{si:cv:picture}, \ref{si:cv:balance} & Control-volume model: geometry, notation, mass balance with a moving face & \asec{m:cvshape} \\
-\ref{si:cv:shape}, \ref{si:cv:length} & Shape factor; taper, necking and head widening; equation for the length of the bubble & \asec{m:cvshape}, \aeqs{m:eq:cvterms}{m:eq:cvlength}, \afig{m:fig:cvmodel}a \\
+\ref{si:cv:picture}, \ref{si:cv:balance} & Control-volume model: geometry, notation, assumptions (inflow free to change in time), mass balance with a moving face & \asec{m:cvshape} \\
+\ref{si:cv:shape}, \ref{si:cv:length} & Shape factor; taper, necking and head widening; equation for the length of the bubble; the transfer rate through the vapour production and its relation to the split of \cref{sec:backflow} & \asec{m:cvshape}, \aeqs{m:eq:cvterms}{m:eq:cvlength}, \aeq{m:eq:cvsplit}, \afig{m:fig:cvmodel}a \\
 \ref{si:cv:vapour}, \ref{si:cv:onset} & Vapour production; steady-shape criterion, onset length and boiling-number threshold & \asec{m:cvshape}, \aeqs{m:eq:cvpi}{m:eq:cvonset} \\
 \ref{si:cv:evaluation}, \ref{si:cv:limits} & Evaluation of the model on the traced outlines: tables, necking at fixed sections, sensitivity to the cross-section, comparison with the reconstruction, limits & \asec{m:cvevent}, \afig{m:fig:cvmodel}b to d \\
 \ref{sec:nosepressure} & From the flow past the head to pressure & \asec{m:forces} \\
@@ -130,12 +130,12 @@ Note & Content & Supports (in the article) \\
 
 \SInote{Backflow of liquid beside the head}
 \label{sec:backflow}
-\supports{\asec{m:backflow}, \aeq{m:eq:lambda} and \afig{m:fig:threshold} of the article. This note adds the reconstructed velocity around the head, the map of the backflow in position and time, the robustness of the critical inflow, a split of the critical inflow in terms of the blockage averaged over the bubble, and the dimensionless form of the criterion with the backflow number $\Lambda$.}
+\supports{\asec{m:backflow}, \aeq{m:eq:lambda} and \afig{m:fig:threshold} of the article. This note adds the reconstructed velocity around the head, the map of the backflow in position and time, the robustness of the critical inflow, a split of the critical inflow in terms of the blockage averaged over the bubble and its relation to the split of the control-volume model, and the dimensionless form of the criterion with the backflow number $\Lambda$.}
 \input{si_backflow}
 
 \SInote{Control-volume model of the backflow: derivation and evaluation on the traced outlines}
 \label{si:cvmodel}
-\supports{\asec{m:cvmodel} of the article, Eqs.~(\ref{m:eq:cvterms}) to (\ref{m:eq:cvonset}) and \afig{m:fig:cvmodel}. This note gives the full derivation of the model, its closures for the vapour production, the steady-shape limit with the boiling-number threshold, and the evaluation on the traced outlines with tables, the test of the necking at fixed sections, the sensitivity to the assumed vapour cross-section and the comparison with the reconstruction.}
+\supports{\asec{m:cvmodel} of the article, Eqs.~(\ref{m:eq:cvterms}) to (\ref{m:eq:cvonset}) and \afig{m:fig:cvmodel}. This note gives the full derivation of the model for an inflow that may change in time, the identity of \aeq{m:eq:cvsplit} that links its split to that of \cref{sec:backflow}, its closures for the vapour production, the steady-shape limit with the boiling-number threshold, and the evaluation on the traced outlines with tables, the test of the necking at fixed sections, the sensitivity to the assumed vapour cross-section and the comparison with the reconstruction.}
 \input{cv_model_note}
 
 \SInote{Pressure at the nose and the force balance on the interface}
