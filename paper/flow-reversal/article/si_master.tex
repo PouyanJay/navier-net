@@ -47,14 +47,14 @@ Note & Content & Supports (in the article) \\
 \ref{sec:problem} & Extended problem statement: background, the five questions, the approach & \asec{m:intro} (Introduction), \asec{m:problem} \\
 \ref{sec:experiment} & The experiment: channel, calibration, the twelve frames, conditions as recorded and as used, fluid properties & \asec{m:problem}, \afig{m:fig:frames}; \asec{m:equations} (inferred heat flux in \aeq{m:eq:energy}) \\
 \ref{sec:outline} & From images to the bubble outline, and what the outline assumes & \asec{m:problem}, \afig{m:fig:frames} \\
-\ref{sec:kinematics} & Observed motion: geometry of the outline in every frame, nose speed, growth rate, thinning of the body & \asec{m:problem}; inputs of \asec{m:cvevent} \\
+\ref{sec:kinematics} & Observed motion: geometry of the outline in every frame, nose speed, growth rate, thinning of the body & \asec{m:problem}; inputs of \asec{m:backflow} and \asec{m:cvevent} \\
 \ref{sec:domain} & Computational domain, boundary conditions, start-up frames before the first image & \asec{m:method} (start-up outlines, boundary conditions) \\
 \addlinespace
 \multicolumn{3}{@{}l}{\textbf{Part B. Model and method}} \\*
 \ref{sec:general} & General two-phase formulation and jump conditions & \asec{m:equations} \\
 \ref{sec:scales} & Scales, dimensionless groups and the simplifications they justify & \asec{m:equations} \\
 \ref{sec:momentum} & Depth-averaged flow of the liquid and the limits of the depth average & \asec{m:equations}, \aeqs{m:eq:cont}{m:eq:mom} \\
-\ref{sec:continuity} & Mass conservation as a kinematic identity; the inflow factor & \asec{m:backflow}, \aeq{m:eq:flux}; \asec{m:equations} (inflow factor) \\
+\ref{sec:continuity} & Mass conservation as a kinematic identity; the inflow factor & \asec{m:equations}, \aeq{m:eq:flux} \\
 \ref{sec:energy} & Energy equation of the liquid and its limits & \asec{m:equations}, \aeq{m:eq:energy} \\
 \ref{sec:evaporation} & Evaporation, the film under the bubble and the growth law & \asec{m:equations} \\
 \ref{sec:interface} & Conditions on the outline; the two-curvature rule & \asec{m:equations}, \aeqs{m:eq:kin}{m:eq:jump} \\
@@ -73,17 +73,17 @@ Note & Content & Supports (in the article) \\
 \ref{sec:fields} & The reconstructed fields in all ten frames: pressure, velocity, temperature, vapour source & \asec{m:fields}, \afig{m:fig:fields} \\
 \ref{sec:verification} & How far the solution can be trusted: every check, with its failures & \asec{m:fields} \\
 \ref{app:audit}, \ref{app:tables} & Internal acceptance tests; momentum budget and heat balance & \asec{m:fields} \\
-\ref{sec:backflow} & Backflow of liquid beside the head: map, range, kinematics, dimensionless form & \asec{m:backflow} and \asec{m:cvevent}, \aeq{m:eq:flux}, \afig{m:fig:cvmodel}b \\
-\ref{si:cv:picture}, \ref{si:cv:balance} & Control-volume model: geometry, notation, mass balance with a moving face & \asec{m:backflow}, \aeq{m:eq:flux} \\
+\ref{sec:backflow} & Backflow of liquid beside the head: map, range, kinematics, dimensionless form & \asec{m:backflow}, \aeq{m:eq:lambda}, \afig{m:fig:threshold} \\
+\ref{si:cv:picture}, \ref{si:cv:balance} & Control-volume model: geometry, notation, mass balance with a moving face & \asec{m:cvshape} \\
 \ref{si:cv:shape}, \ref{si:cv:length} & Shape factor; taper, necking and head widening; equation for the length of the bubble & \asec{m:cvshape}, \aeqs{m:eq:cvterms}{m:eq:cvlength}, \afig{m:fig:cvmodel}a \\
 \ref{si:cv:vapour}, \ref{si:cv:onset} & Vapour production; steady-shape criterion, onset length and boiling-number threshold & \asec{m:cvshape}, \aeqs{m:eq:cvpi}{m:eq:cvonset} \\
-\ref{si:cv:evaluation}, \ref{si:cv:limits} & Evaluation of the model on the traced outlines: tables, necking at fixed sections, sensitivity to the cross-section, limits & \asec{m:cvevent}, \afig{m:fig:cvmodel}b to d \\
+\ref{si:cv:evaluation}, \ref{si:cv:limits} & Evaluation of the model on the traced outlines: tables, necking at fixed sections, sensitivity to the cross-section, comparison with the reconstruction, limits & \asec{m:cvevent}, \afig{m:fig:cvmodel}b to d \\
 \ref{sec:nosepressure} & From the flow past the head to pressure & \asec{m:forces} \\
 \ref{sec:forces} & Forces on the interface, the rebuilt bubble in all ten frames, the root law & \asec{m:forces}, \afig{m:fig:forces} \\
 \ref{sec:forecast} & Forecasting the outline from its history & \asec{m:forecast} \\
 \addlinespace
 \multicolumn{3}{@{}l}{\textbf{Part D. Discussion}} \\*
-\ref{si:findings} & Full statement of the findings & Sections~\ref{m:cvmodel}, \ref{m:results} and \ref{m:conclusions} \\
+\ref{si:findings} & Full statement of the findings & Sections~\ref{m:results}, \ref{m:cvmodel} and \ref{m:conclusions} \\
 \ref{si:discussion} & Extended discussion, limitations and outlook & \asec{m:discussion}, \asec{m:conclusions} \\
 \addlinespace
 \multicolumn{3}{@{}l}{\textbf{Part E. Reference material}} \\*
@@ -104,7 +104,7 @@ Note & Content & Supports (in the article) \\
 
 \SInote{Physical setting: experiment, geometry, conditions and observed motion}
 \label{sec:setup}
-\supports{\asec{m:problem} (Problem definition) and \afig{m:fig:frames} of the article, the inferred floor heat flux of \aeq{m:eq:energy} in \asec{m:equations}, and the start-up outlines named in \asec{m:method}. The observed motion of \cref{sec:kinematics} is also the input of the analysis of the flow reversal in \asec{m:cvevent}.}
+\supports{\asec{m:problem} (Problem definition) and \afig{m:fig:frames} of the article, the inferred floor heat flux of \aeq{m:eq:energy} in \asec{m:equations}, and the start-up outlines named in \asec{m:method}. The observed motion of \cref{sec:kinematics} is also the input of the backflow analysis of \asec{m:backflow}.}
 \input{si_setup}
 
 % =====================================================================================================
@@ -112,7 +112,7 @@ Note & Content & Supports (in the article) \\
 
 \SInote{Governing equations}
 \label{sec:equations}
-\supports{\asec{m:equations} (Depth-averaged model) of the article, and \aeq{m:eq:flux} of \asec{m:backflow}. Eqs.~(\ref{m:eq:cont}) to (\ref{m:eq:energy}) of the article are derived in \cref{sec:momentum,sec:energy}, \aeqs{m:eq:kin}{m:eq:jump} in \cref{sec:interface}, \aeq{m:eq:flux} in \cref{sec:continuity}, and the split of \aeq{m:eq:split} is defined in \cref{sec:depthshare}.}
+\supports{\asec{m:equations} (Depth-averaged model) of the article. Eqs.~(\ref{m:eq:cont}) to (\ref{m:eq:energy}) of the article are derived in \cref{sec:momentum,sec:energy}, \aeqs{m:eq:kin}{m:eq:jump} in \cref{sec:interface}, \aeq{m:eq:flux} in \cref{sec:continuity}, and the split of \aeq{m:eq:split} is defined in \cref{sec:depthshare}.}
 \input{si_equations}
 
 \SInote{Method: a physics-informed neural network with the kinematics built in}
@@ -130,12 +130,12 @@ Note & Content & Supports (in the article) \\
 
 \SInote{Backflow of liquid beside the head}
 \label{sec:backflow}
-\supports{\asec{m:backflow} and \asec{m:cvevent}, \aeq{m:eq:flux} and \afig{m:fig:cvmodel}b of the article. This note adds the reconstructed velocity around the head, the map of the backflow in position and time, the robustness of the critical inflow, a split of the critical inflow in terms of the blockage averaged over the bubble, and the dimensionless form of the criterion with the backflow number $\Lambda$.}
+\supports{\asec{m:backflow}, \aeq{m:eq:lambda} and \afig{m:fig:threshold} of the article. This note adds the reconstructed velocity around the head, the map of the backflow in position and time, the robustness of the critical inflow, a split of the critical inflow in terms of the blockage averaged over the bubble, and the dimensionless form of the criterion with the backflow number $\Lambda$.}
 \input{si_backflow}
 
 \SInote{Control-volume model of the backflow: derivation and evaluation on the traced outlines}
 \label{si:cvmodel}
-\supports{\asec{m:cvmodel} of the article, Eqs.~(\ref{m:eq:flux}) to (\ref{m:eq:cvonset}) and \afig{m:fig:cvmodel}. This note gives the full derivation of the model, its closures for the vapour production, the steady-shape limit with the boiling-number threshold, and the evaluation on the traced outlines with tables, the test of the necking at fixed sections and the sensitivity to the assumed vapour cross-section.}
+\supports{\asec{m:cvmodel} of the article, Eqs.~(\ref{m:eq:cvterms}) to (\ref{m:eq:cvonset}) and \afig{m:fig:cvmodel}. This note gives the full derivation of the model, its closures for the vapour production, the steady-shape limit with the boiling-number threshold, and the evaluation on the traced outlines with tables, the test of the necking at fixed sections, the sensitivity to the assumed vapour cross-section and the comparison with the reconstruction.}
 \input{cv_model_note}
 
 \SInote{Pressure at the nose and the force balance on the interface}
