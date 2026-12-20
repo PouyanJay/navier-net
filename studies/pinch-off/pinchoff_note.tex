@@ -1,0 +1,178 @@
+\documentclass[10pt]{article}
+\usepackage[a4paper,hmargin=2.4cm,top=2.0cm,bottom=2.1cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage{graphicx,booktabs,siunitx,caption,enumitem,titlesec,microtype,float}
+\usepackage[hidelinks]{hyperref}
+\sisetup{range-phrase={ to },range-units=single,per-mode=symbol}
+\captionsetup{font=small,labelfont=bf}
+\titleformat{\section}{\normalfont\large\bfseries}{\thesection}{0.6em}{}
+\titlespacing*{\section}{0pt}{1.1em}{0.35em}
+\setlength{\parskip}{0.45em}\setlength{\parindent}{0pt}
+\setlist{itemsep=0.15em,topsep=0.2em,leftmargin=1.4em}
+\newcommand{\mlh}{\si{\milli\litre\per\hour}}
+\newcommand{\um}{\si{\micro\metre}}
+
+\renewcommand{\topfraction}{0.92}\renewcommand{\bottomfraction}{0.92}\renewcommand{\textfraction}{0.04}\renewcommand{\floatpagefraction}{0.85}
+\setlength{\textfloatsep}{0.9em}\setlength{\intextsep}{0.8em}\raggedbottom
+\begin{document}
+
+{\LARGE\bfseries The film backflow seen from pinch-off\par}
+\vspace{0.3em}
+{\large A first look at how it depends on the inlet flow\par}
+\vspace{0.4em}
+{\small Short report, 19 December 2026. Data: one recorded bubble (FC-72, channel \SI{300}{\micro\metre} wide and \SI{150}{\micro\metre} deep, frames \SI{0.5}{\milli\second} apart).\par}
+\vspace{0.2em}\hrule\vspace{0.6em}
+
+\section*{Summary}
+
+Following your suggestion, we looked at the backflow beside the bubble as part of the pinch-off, and asked how the inlet flow changes it. Everything here comes from the traced outlines of the bubble and from mass conservation. No simulation is needed.
+
+\begin{itemize}
+\item \textbf{The neck thins in two stages.} It thins steadily at \SI{22.5}{\micro\metre\per\milli\second}, then at least twice as fast, and breaks within about \SI{1}{\milli\second}.
+\item \textbf{The speed-up comes at a known width.} It starts when the neck is 91 to \SI{100}{\micro\metre} wide. This is the width at which a confined gas thread is known to collapse (van Steijn et al., 2009).
+\item \textbf{The backflow is the liquid supply of the thinning body.} The body takes up more liquid than the inlet brings. The missing part arrives backward, through the gaps beside the head.
+\item \textbf{The inlet flow sets how much arrives backward.} At \SI{14}{\mlh} about half of the supply is backward at the end. At \SI{20}{\mlh} it is about a third. Above about 22 to \SI{25}{\mlh} the backflow would start only after the collapse has begun, and above \SI{30}{\mlh} it would not appear in the recorded frames.
+\end{itemize}
+
+The last point is a prediction from one event. It needs recordings at other inlet flows to be tested.
+
+\section{What we measured}
+
+In each frame we take the width of the bubble along the channel from its traced outline. The \emph{neck} is the narrowest point of the body between the root and the head. The vapor cross-section is taken as the width times the channel depth, as in our manuscript.
+
+The flow of liquid through any section of the channel then follows from mass conservation:
+\[
+Q_{\mathrm{liquid}} \;=\; Q_{\mathrm{in}} \;-\; D ,
+\]
+where $Q_{\mathrm{in}}$ is the inlet flow and $D$ is the rate at which the vapor volume upstream of that section shrinks. Where the bubble gets thinner, liquid must take its place, so $D$ is the liquid that the bubble \emph{needs} upstream of the section. If the need is larger than the inlet flow, the liquid at that section flows backward. We evaluate $D$ at the widest section of the head, where it is largest.
+
+\section{Results}
+
+\subsection*{2.1 The neck thins steadily, then faster}
+
+The body becomes narrower than the channel depth (\SI{150}{\micro\metre}) at \SI{2.0}{\milli\second}. A clear neck is present from frame 6. From frame 6 to frame 10 it thins along a straight line, \SI{22.5}{\micro\metre\per\milli\second}, with a scatter below \SI{1}{\micro\metre} (\autoref{tab:frames}, \autoref{fig:four}a). Between frames 10 and 11 it thins at \SI{50}{\micro\metre\per\milli\second}. The bubble has broken by frame 12, which needs at least \SI{137}{\micro\metre\per\milli\second} in the last half millisecond.
+
+\begin{table}[H]
+\centering\small
+\caption{The neck and the liquid budget, frame by frame. The last three columns are for an inlet flow of \SI{15}{\mlh}. ``Meeting point'' is where the forward and the backward stream meet, given as a distance downstream of the neck.}
+\label{tab:frames}
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+Frame & Time & Neck width & Liquid needed upstream & Liquid through the & Meeting point \\
+ & (ms) & (\um) & of the head, $D$ (\mlh) & neck section (\mlh) & (\um\ past the neck) \\
+\midrule
+6 & 2.5 & 139 & 11.5 & forward & none, all forward \\
+7 & 3.0 & 130 & 13.8 & 13.4 forward & none, all forward \\
+8 & 3.5 & 118 & 16.6 & 13.3 forward & 445 \\
+9 & 4.0 & 107 & 19.5 & 12.7 forward & 411 \\
+10 & 4.5 & 94 & 23.5 & 12.2 forward & 391 \\
+11 & 5.0 & 68 & 29.9 & 12.8 forward & 299 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection*{2.2 The speed-up matches the trigger width of confined gas threads}
+
+Van Steijn, Kleijn, and Kreutzer (2009) studied gas threads in rectangular microchannels. They found that the neck first thins slowly and then collapses, and that the collapse starts when the neck is narrower than
+\[
+w_{\mathrm{crit}} \;=\; \frac{h\,w}{h+w},
+\]
+with $h$ the channel depth and $w$ the width of the channel at the bubble tip. At this width the capillary pressure in the liquid at the neck falls below that at the tip, and liquid is pulled from the tip toward the neck.
+
+For our channel this gives \SI{100}{\micro\metre}. Our head does not fill the channel: it is \SI{234}{\micro\metre} wide, and with this width the formula gives \SI{91}{\micro\metre}. Our neck passes these widths at 4.3 to \SI{4.6}{\milli\second}, which is where the thinning speeds up (\autoref{fig:four}a, b). They also found that nothing changes when the neck becomes narrower than the depth. We see the same: the neck passed \SI{150}{\micro\metre} at \SI{2.0}{\milli\second} with no change of rate.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.76\linewidth]{fig_pinch.pdf}
+\caption{(a) Narrowest width of the body. The dashed line is the steady stage, fitted to frames 6 to 10. (b) Capillary part of the liquid pressure at the neck, compared with the head's flank and with the nose tip, for a body that is round where it is narrower than the depth. Below zero, capillarity pulls liquid toward the neck. The shaded band marks the trigger. (c) Liquid needed upstream of the head, against the inlet flow of the experiment. (d) Share of the liquid taken up by the thinning body that arrives backward, against the inlet flow.}
+\label{fig:four}
+\end{figure}
+
+\subsection*{2.3 The backflow starts before the trigger}
+
+Here our bubble differs from the gas thread. In their experiments the liquid flows backward only from the trigger on. Before it, the neck is squeezed by the incoming liquid and takes up less than the inlet brings.
+
+In our event the need $D$ grows from \SI{13.8}{\mlh} in frame 7 to \SI{29.9}{\mlh} in frame 11 (\autoref{tab:frames}, \autoref{fig:four}c). It passes the inlet flow of the experiment (14 to \SI{20}{\mlh}) at 3.0 to \SI{4.1}{\milli\second}. So the liquid beside the head turns backward 0.2 to \SI{1.6}{\milli\second} \emph{before} the trigger. The reason is that our bubble is fed by evaporation and its head runs ahead at about \SI{200}{\milli\metre\per\second}, so the body behind the head thins faster than the inlet can refill it.
+
+\subsection*{2.4 Where the backward liquid goes}
+
+The backward stream does not reach the neck in the recorded frames. It meets the forward stream 300 to \SI{445}{\micro\metre} downstream of the neck, in the tapering part behind the head (\autoref{fig:outlines}). The neck section itself still carries 12 to \SI{13}{\mlh} forward out of \SI{15}{\mlh}. The inlet feeds the neck, and the backflow fills the space that opens behind the head.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.63\linewidth]{fig_outlines.pdf}
+\caption{Traced outlines of frames 7 to 11 (top view, flow from left to right). In frame 7 all liquid moves forward. From frame 8 on, liquid beside the head moves backward and meets the forward stream behind the head. The neck moves downstream and thins from 130 to \SI{68}{\micro\metre}. In frame 11 the nose reaches the edge of the view.}
+\label{fig:outlines}
+\end{figure}
+
+\subsection*{2.5 Dependence on the inlet flow}
+
+To see what the inlet flow does, we keep the measured outlines and change only the inlet flow in the balance (\autoref{tab:inflow}, \autoref{fig:four}d).
+
+
+\begin{table}[H]
+\centering\small
+\caption{Effect of the inlet flow, with the measured outlines kept fixed. The trigger of Section 2.2 is at 4.3 to \SI{4.6}{\milli\second}. The share is the part of the liquid taken up by the thinning body that arrives backward.}
+\label{tab:inflow}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+Inlet flow & Backflow starts & Lead over the & Backward share, & Backward share, \\
+(\mlh) & (ms) & trigger (ms) & frame 10 & frame 11 \\
+\midrule
+10 & 1.5 & 2.8 to 3.1 & 0.58 & 0.64 \\
+14 & 3.0 & 1.3 to 1.6 & 0.41 & 0.51 \\
+15 & 3.2 & 1.1 to 1.4 & 0.37 & 0.48 \\
+16 & 3.4 & 0.9 to 1.2 & 0.32 & 0.44 \\
+20 & 4.1 & 0.2 to 0.5 & 0.15 & 0.32 \\
+25 & 4.6 & none & 0 & 0.16 \\
+30 & none & none & 0 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Three things follow.
+\begin{itemize}
+\item \textbf{More inlet flow, later and weaker backflow.} Each extra \SI{1}{\mlh} delays the start by about \SI{0.2}{\milli\second} in the range of the experiment.
+\item \textbf{There is a threshold.} Above about 22 to \SI{25}{\mlh} the backflow would start only at the trigger, as for a gas thread. Below it, the backflow comes first.
+\item \textbf{The experiment sits close to the crossover.} Between 2.5 and \SI{5.0}{\milli\second} the thinning body takes up \SI{12.9}{\nano\litre} of liquid. In the same time the inlet brings 9.7 to \SI{13.9}{\nano\litre}. Supply and need are of the same size, so a moderate change of the inlet flow should change the picture.
+\end{itemize}
+
+
+\section{How we read it}
+
+The pinch-off of this vapor bubble looks like the pinch-off of a confined gas thread in its last stage: the same trigger width, and a fast collapse after it. The stage before the trigger is different. A gas thread is squeezed by the incoming liquid. Our bubble thins by itself faster than the inlet can follow, and it draws the missing liquid backward past its own head. The backflow is therefore a sign of how the neck is supplied, and the ratio of inlet flow to need tells which regime the bubble is in.
+
+This gives three predictions that can be tested on recordings at other inlet flows:
+\begin{enumerate}
+\item The trigger width stays near 91 to \SI{100}{\micro\metre}, because it depends on the channel and the tip and not on the flow.
+\item The time between the start of the backflow and the trigger gets shorter as the inlet flow rises.
+\item Above about 22 to \SI{25}{\mlh} there is no backflow before the trigger.
+\end{enumerate}
+
+\section{Limits}
+
+\begin{itemize}
+\item \textbf{One event.} All numbers come from one bubble. In a real experiment at another inlet flow the shape of the bubble would change too. \autoref{tab:inflow} keeps the shape fixed, so it is a prediction and not a measurement.
+\item \textbf{Few points at the end.} The speed-up rests on frame 11, which lies \SI{15}{\micro\metre} below the steady line, and on the fact that the bubble has broken by frame 12. The moment of pinch-off itself was not recorded.
+\item \textbf{Top view only.} We see the width, not the depth. The capillary pressures in \autoref{fig:four}b assume that the body is round where it is narrower than the channel depth. If the body rests on the heated floor, these values change.
+\item \textbf{Faster flow than in the cited work.} The gas-thread experiments were slow and dominated by viscosity. In our event the capillary number is about 0.01 and the Reynolds number is above 100, so inertia matters. In slow viscous flow the thinning of a confined neck was found not to depend on the flow rate (Pahlavan et al., 2019). Whether this holds here is open.
+\item \textbf{Our reconstruction does not contain the trigger.} The reconstruction in the manuscript is averaged over the depth. In such a model the liquid pressure at a neck is higher than at the head, by 30 to \SI{39}{\pascal} in our case, so it cannot produce the capillary pull of \autoref{fig:four}b. The results in this report do not use the reconstruction.
+\end{itemize}
+
+\section{Questions for you}
+
+\begin{enumerate}
+\item Is this the view you had in mind: the backflow as the supply of the pinch-off, with the inlet flow as the control parameter?
+\item Is the comparison with confined gas threads the right reference, or is there closer work on vapor bubbles that we should use?
+\item Would recordings at two or three other inlet flows be enough to make the case, in your opinion?
+\end{enumerate}
+
+\section*{References}
+{\small
+V. van Steijn, C. R. Kleijn, M. T. Kreutzer, Flows around confined bubbles and their importance in triggering pinch-off. \emph{Phys. Rev. Lett.} \textbf{103}, 214501 (2009).
+
+A. A. Pahlavan, H. A. Stone, G. H. McKinley, R. Juanes, Restoring universality to the pinch-off of a bubble. \emph{Proc. Natl. Acad. Sci. U.S.A.} \textbf{116}, 13780--13784 (2019).
+}
+
+\end{document}
