@@ -1,0 +1,33 @@
+# The training of the paper's reconstruction (paper/flow-reversal: the run
+# ghost15-15-s0): the trusted recipe at the ghost runs' sizes, 12,000 steps
+# (3,000 warm-up, 9,000 physics), seed 0.
+
+defaults:
+  - trusted
+
+steps: 12000
+
+# 19,456 interior points on 16 time bins per step, 30% of them late in the
+# event, and 3,264 points per boundary.
+n_coll: 19456
+n_bc: 3264
+collocation_time_bins: 16
+collocation_late_share: 0.3
+collocation_late_frac: 0.15
+collocation_late_bins: 8
+
+# Frame 6 is held out of every target, the traced outline included; no
+# validation split.
+holdout_frame: 5
+val_fraction: 0.0
+
+causal_time_chunks: 32
+energy_relative_mode: mixed
+wall_weight_after_freeze: 50.0
+physics_lr_halflife: 1500
+physics_lr_floor: 0.000125
+# The liquid's potentials solved on a grid of 2,049 instants.
+instant_grid: 2048
+
+weights:
+  laplace: 10.0
