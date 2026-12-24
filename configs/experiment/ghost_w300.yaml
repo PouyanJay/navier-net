@@ -3,21 +3,22 @@
 # the cavity, so the state at frame 1 (the film's age over the floor, the
 # cooled layer around the bubble, the flow's memory) is computed, not imposed.
 #
-# The default run is ghost8-15-s0 (2026-11-14). It reproduces with:
+# The default run is the paper's, ghost15-15-s0 (paper/flow-reversal). It is this
+# experiment with model=paper, training=paper and scales=paper, in two launches:
+# the drained part starts at step 5,000, its root law fitted to the pressure the
+# physics stage has trained by then.
 #
-#   naviernet dataset=Series-1-w300 experiment=ghost_w300 model=trusted \
-#     training=trusted scales.dT_ref_K=1.0 model.measured_outline=true \
-#     model.momentum_inertia=true model.laplace_condition=pointwise \
-#     model.laplace_root=exclude model.laplace_weighting=length \
-#     model.outlet_pressure_Pa=null training.wall_weight_after_freeze=50.0 \
-#     training.collocation_time_bins=16 training.causal_time_chunks=32 \
-#     training.steps=8000 training.energy_relative_mode=mixed \
-#     training.n_coll=19456 training.n_bc=3264 training.holdout_frame=5 \
-#     training.val_fraction=0.0 training.collocation_late_share=0.3 \
-#     training.collocation_late_frac=0.15 training.collocation_late_bins=8
+#   naviernet dataset=Series-1-w300 experiment=ghost_w300 model=paper \
+#     training=paper scales=paper training.steps=5000
+#   naviernet dataset=Series-1-w300 experiment=ghost_w300 model=paper \
+#     training=paper scales=paper model.depth_drain=true training.steps=7000
 #
-# Frame 6 is held out of every target, the traced outline included: the blind
-# test (IoU 0.990). It needs about 40 GB of GPU memory (an L40S).
+# scripts/modal_bench.py makes both on an H100 by default, and
+# tests/test_paper_run.py holds them to the run's saved configs (results/).
+#
+# Frame 6 is held out of every target, the traced outline included. Before it,
+# ghost8-15-s0 (2026-11-14, blind frame 6: IoU 0.990) was the default; its full
+# command is results/ghost8-15-s0/.hydra/overrides.yaml.
 #
 # The liquid starts at saturation at the inlet, so the superheat scale cannot
 # come from it: scales.dT_ref_K has to be given (1 K: the liquid warms by about
