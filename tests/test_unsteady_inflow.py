@@ -170,7 +170,10 @@ def test_a_span_must_have_a_length():
 
 
 def _largest_slope_jump(curve: InflowCurve, n: int) -> float:
-    t = _times(curve, n).requires_grad_(True)
+    # Inside the window only: past its ends the curve holds still, so its slope
+    # stops there by design, and an instant on an end can fall either side of
+    # it by rounding.
+    t = _times(curve, n)[1:-1].requires_grad_(True)
     (slope,) = torch.autograd.grad(curve(t).sum(), t)
     return float(slope.diff(dim=0).abs().max())
 
