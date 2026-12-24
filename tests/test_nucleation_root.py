@@ -293,7 +293,9 @@ def test_receding_sections_read_below_static_advancing_unchanged():
     assert float(on[0]) < float(on[1]) < static
     # The predicted magnitude at our regime: 5.5% below static at v_n = -1
     # (1.13 * 0.0107^{2/3} = 0.055).
-    assert 1.0 - float(on[0]) / static == pytest.approx(1.13 * groups["Ca"] ** (2.0 / 3.0), rel=1e-5)
+    assert 1.0 - float(on[0]) / static == pytest.approx(
+        1.13 * groups["Ca"] ** (2.0 / 3.0), rel=1e-5
+    )
 
 
 def test_the_receding_coefficient_multiplies_the_capillary_number_itself():
