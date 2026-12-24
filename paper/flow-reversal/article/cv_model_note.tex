@@ -1,0 +1,372 @@
+% Note of the supplement on the control-volume model of the backflow. Written by hand (not made by make_si.py).
+% The numbers come from scripts/cv_model.py (evidence/cv_model.json); the rows of the tables from scripts/cv_model_tables.py.
+
+\noindent This note derives, from mass conservation alone, the condition under which the liquid beside the head of a growing confined bubble flows backward, expresses it through the visible shape of the bubble, and gives the form it takes for a bubble of steady shape. Every step is written out so that the derivation can be followed on its own. \Cref{si:cv:evaluation} evaluates the model on the traced outlines of the recorded event. The condition itself is the one of \cref{sec:continuity,sec:backflow}; what this note adds is the control volume with a moving face, the description of the body by one shape factor, the split of the vapour transfer rate into taper, necking and head widening, the equation for the length of the bubble, and the limit of a steady shape with its threshold in the boiling number.
+
+\subsection{Physical picture, geometry and notation}
+\label{si:cv:picture}
+
+Liquid enters the channel at the flow rate $\Qin(t)$, which may change in time. The bubble sits on a cavity of the heated floor, and its upstream end, the root, stays attached to that cavity. Evaporation adds vapour, and because the root cannot move, all of the growth pushes the downstream end, the nose, forward. Seen from above the bubble has a root, a long body that is narrower than the channel, and a head that is nearly as wide as the channel. The widest section of the head is called the \emph{shoulder} in this note. Beside the head only narrow gaps and thin films of liquid remain between the vapour and the walls, and all the liquid that moves along the channel past the head has to pass through them. The question is under which conditions this liquid flows backward, against the main flow.
+
+The key observation is that the bubble does not only lengthen. Its body also changes shape: in the recorded event it becomes thinner in time. Where a part of the bubble becomes thinner, liquid must flow in to fill the space it leaves. If more liquid is needed there than the inlet supplies, the rest has to come from downstream, through the gaps beside the head, and that is the backflow.
+
+\Cref{fig:cvnotation} shows the geometry and the symbols. The coordinate $\xi$ runs along the channel from the root tip, as in \cref{sec:depthshare}. The shoulder is at $\xi=x_s(t)$ and the nose at $\xi=\ell(t)$. The images give the width $w(\xi,t)$ of the bubble seen from above; $w_1$ and $w_2$ are its values at the root end of the body and at the shoulder ($w_2$ is the head width $w_h$ of \cref{sec:kinematics}). Volumes need the vapour cross-section $A_v(\xi,t)$, which a top view does not show. As everywhere in this work, the vapour is taken to fill the depth inside the outline, $A_v=wH$, so that all the liquid of a section is in the two gaps beside the bubble. This is what the depth-averaged model represents. Two other cross-sections are examined in \cref{si:cv:evaluation}. The symbols of the control-volume model are listed in \cref{tab:cvsymbols}; all others are those of \cref{sec:nomenclature}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig_cv_notation}
+\caption{Geometry and notation of the control-volume model. (a) Top view. The control volume is the slab of channel between a fixed face at $\xi=\xi_0$, upstream of the root, and a moving face at $\xi=\xi_c(t)$. $\Qin$ enters through the fixed face. Liquid ($Q_l$, through the gaps) and vapour ($Q_v$) cross the moving face. $Q_{\mathrm{out}}$ is the liquid flow rate ahead of the nose. $V_l$ and $V_v=V_{\mathrm{up}}$ are the volumes of liquid and vapour inside the control volume, and $V_{\mathrm{head}}$ is the vapour volume downstream of the shoulder. The moving face is drawn upstream of the shoulder so that $\xi_c$ and $x_s$ can be told apart; from \cref{si:cv:shape} on it is placed at the shoulder. (b) The two kinds of cross-section used to turn the width $w$ into the vapour cross-section $A_v$. (c) The vapour cross-section along the bubble, which defines $A_1$, $A_2$, $\Delta A$, the profile $F$ and the shape factor $I$.}
+\label{fig:cvnotation}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Symbols of the control-volume model, used in this note and in Section~\ref{m:cvmodel} of the article. A dot over a symbol is its rate of change in time.}
+\label{tab:cvsymbols}
+\small
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.8\textwidth}@{}}
+\toprule
+Symbol & Meaning \\
+\midrule
+$\xi_0$, $\xi_c(t)$ & fixed upstream face and moving downstream face of the control volume \\
+$V_l$, $V_v$ & volumes of liquid and of vapour inside the control volume \\
+$A_l$ & liquid cross-section at a section (gaps, corners and films), $WH-A_v$ \\
+$x_s(t)$ & length of the body: distance from the root tip to the shoulder \\
+$w_1$, $w_2$ & width of the bubble at the root end of the body and at the shoulder \\
+$A_1$, $A_2$, $\Delta A$ & vapour cross-section at the root end of the body and at the shoulder; $\Delta A=A_2-A_1$ \\
+$\hat\xi$, $F(\hat\xi,t)$, $I(t)$ & fractional position $\xi/x_s$ along the body, normalised area profile, and shape factor \\
+$\Pi$ & shape number of the steady-shape criterion (\cref{eq:cv:pi}) \\
+$V_{\mathrm{head}}$ & vapour volume downstream of the shoulder \\
+$Q_{\mathrm{out}}$ & flow rate of liquid ahead of the nose \\
+$D_{\mathrm{neck}}$, $D_{\mathrm{head}}$, $D_{\mathrm{root}}$ & necking, head-widening and root terms of \cref{eq:cv:terms}: $-x_s\Delta A\,\dot I$, $-x_sI\dot A_2$, $-x_s(1-I)\dot A_1$ \\
+$\dot M$ & rate of evaporation (mass per unit time) in the whole bubble; $\dot M_{\mathrm{up}}$ upstream of a section \\
+$\delta$, $h$ & thickness of the liquid films on the floor and the cover; height of the vapour between them, $H-2\delta$ \\
+$A_{\mathrm{foot}}$, $P_h$, $L_h$ & floor area under the bubble; heated width under the vapour; heated length of the channel \\
+$\eta_q$ & fraction of the heat under the bubble that produces vapour \\
+$\Delta T_{\mathrm{sup}}$ & superheat of the incoming liquid above the saturation temperature \\
+$t_{\mathrm{age}}$, $P_i$ & time since a part of the interface first met the liquid; perimeter of the interface in a section \\
+$b$, $\tau$ & growth of the vapour production per unit length of the bubble, and time constant of \cref{eq:cv:exp} \\
+$x_s^{\mathrm{on}}$, $t^{\mathrm{on}}$ & length of the body and time at the onset of backflow for a steady shape \\
+$\mathit{Bl}$ & boiling number, $q''/(\rho_l\Uin\hlv)$ (the symbol $\Bon$ is the Bond number in this document) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The model rests on four assumptions. (i) Each phase is incompressible, and the density of the vapour is uniform inside the bubble; a change of the vapour pressure by \SI{200}{\pascal} changes it by about 0.2\%. (ii) The inlet flow rate $\Qin(t)$ is an input of the model, known at every instant. It may change in time, also in response to the bubble, which pushes against its supply line. This is how the inflow is treated in the reconstruction: it is an unknown within 14 to \SI{16}{\milli\litre\per\hour} and rises from 14.0 to \SI{16.0}{\milli\litre\per\hour} during the event (\cref{sec:continuity,sec:overview}). Steps 1 to 3 hold for any such inflow, and the condition of Step 1 compares the transfer rate with the inflow at the same instant. Only the onset length and time and the boiling-number threshold of Step 5, in which $\Qin$ enters as a fixed parameter, take it as constant. (iii) The root stays attached to the cavity. (iv) Where a steady shape is assumed, the head keeps its shape and size once it fills the channel width, so $V_{\mathrm{head}}$ is constant and the shoulder moves at the speed of the nose.
+
+\subsection{Step 1: mass balance and the exact condition for the flow through a section}
+\label{si:cv:balance}
+
+\paragraph{Choice of the control volume.} To find the flow rate of liquid in the gaps beside the head, the control volume is made to end there (\cref{fig:cvnotation}a). Its upstream face is fixed at $\xi=\xi_0$, just upstream of the root, where the whole cross-section is liquid and $\Qin$ enters. Its downstream face is the section at $\xi=\xi_c$. For generality this face may move at any speed $\dot\xi_c$, for example to follow the shoulder as the bubble grows. The control volume is the whole slab of channel between the two faces, not the bubble alone. At the downstream face the vapour occupies the area $A_v(\xi_c)$ and the liquid the rest, $A_l=WH-A_v(\xi_c)$. $Q_l$ and $Q_v$ are the volume flow rates of liquid and vapour through this section, measured in the frame of the channel.
+
+\paragraph{Fluxes through a moving face.} What crosses a moving face is what moves faster than the face. A liquid that flows at the rate $Q_l$ through the area $A_l$, past a face that moves at the speed $\dot\xi_c$, crosses the face at the rate $Q_l-\dot\xi_cA_l$. This is the Reynolds transport theorem for a moving control surface~\citeS{si:white2011}, applied to one face.
+
+\paragraph{Balances.} The volume of liquid inside the control volume increases with the inflow, decreases with the relative outflow at the moving face, and decreases with evaporation, each kilogram of which removes the volume $1/\rho_l$ of liquid. The volume of vapour is the bubble volume upstream of the face, $V_v=V_{\mathrm{up}}(\xi_c,t)$. It increases with evaporation, each kilogram of which adds the volume $1/\rho_v$, and decreases with the relative outflow of vapour at the face:
+\begin{align}
+\frac{\dd V_l}{\dd t} &= \Qin-\left(Q_l-\dot\xi_cA_l\right)-\frac{\dot M_{\mathrm{up}}}{\rho_l}, \label{eq:cv:liquid}\\
+\frac{\dd V_v}{\dd t} &= \frac{\dot M_{\mathrm{up}}}{\rho_v}-\left(Q_v-\dot\xi_cA_v\right), \label{eq:cv:vapour}
+\end{align}
+where $\dot M_{\mathrm{up}}$ is the rate of evaporation inside the control volume. Liquid and vapour together fill the control volume, whose cross-section $WH$ is the same at every $\xi$:
+\begin{equation}
+V_l+V_v=WH\,(\xi_c-\xi_0),\qquad\text{so that}\qquad \frac{\dd V_l}{\dd t}+\frac{\dd V_v}{\dd t}=WH\,\dot\xi_c. \label{eq:cv:geometry}
+\end{equation}
+The bubble only decides how the slab is shared between $V_l$ and $V_v$; it does not change the sum. Adding \cref{eq:cv:liquid,eq:cv:vapour} and using \cref{eq:cv:geometry}, the terms with $\dot\xi_c$ cancel, because $\dot\xi_cA_l+\dot\xi_cA_v=\dot\xi_cWH$, and what remains is
+\begin{equation}
+Q_l=\Qin-Q_v+\dot M_{\mathrm{up}}\left(\frac{1}{\rho_v}-\frac{1}{\rho_l}\right). \label{eq:cv:sum}
+\end{equation}
+The speed of the control surface has dropped out: the result holds for a fixed face, for a face that follows the shoulder, and for any other choice.
+
+\paragraph{Eliminating the vapour flux.} $Q_v$ is not measured, but the vapour balance gives it. The volume $V_{\mathrm{up}}(\xi_c(t),t)$ changes for two reasons: the bubble changes shape at a fixed position, and the face moves. By the rule of Leibniz for an integral with a moving limit,
+\begin{equation}
+\frac{\dd V_{\mathrm{up}}}{\dd t}=\pd{V_{\mathrm{up}}}{t}\bigg|_{\xi_c}+A_v(\xi_c)\,\dot\xi_c, \label{eq:cv:leibniz}
+\end{equation}
+where the partial derivative is the rate of change at a fixed section. Substituted for the left side of \cref{eq:cv:vapour}, this makes the term $A_v\dot\xi_c$ appear on both sides, where it cancels, and
+\begin{equation}
+Q_v=\frac{\dot M_{\mathrm{up}}}{\rho_v}-\pd{V_{\mathrm{up}}}{t}\bigg|_{\xi_c}. \label{eq:cv:qv}
+\end{equation}
+
+\paragraph{The exact condition.} With \cref{eq:cv:qv} in \cref{eq:cv:sum}, the two terms $\dot M_{\mathrm{up}}/\rho_v$ cancel:
+\begin{equation}
+Q_l(\xi_c,t)=\Qin+\pd{V_{\mathrm{up}}}{t}\bigg|_{\xi_c}-\frac{\dot M_{\mathrm{up}}}{\rho_l}. \label{eq:cv:exact}
+\end{equation}
+This is \cref{eq:sectionflux}, obtained here for a control volume whose face may move. The last term is the volume of liquid evaporated upstream of the section. It is $\rho_v/\rho_l=0.0084$ times the vapour volume produced there, at most \SI{0.11}{\milli\litre\per\hour} in this event, and it is dropped from here on. With the vapour transfer rate $D=-\partial V_{\mathrm{up}}/\partial t$ of \cref{eq:draindef}, the liquid at the section flows backward exactly when
+\begin{equation}
+D=-\pd{V_{\mathrm{up}}}{t}\bigg|_{\xi_c}>\Qin. \label{eq:cv:condition}
+\end{equation}
+In words: the liquid in the gaps at a section flows backward when the bubble volume upstream of that section shrinks faster than the inlet can refill it. No assumption about the flow field, the viscosity or the pressure was needed, and none about the inflow either: $\Qin$ is its value at the same instant, so the condition holds for an inflow that changes in time, including one that responds to the bubble, such as the inflow learned by the reconstruction. This is a statement of mass conservation.
+
+Two points on how to read it. First, $Q_l$ is the \emph{net} flow of liquid through everything that is liquid at that section: the side gaps, the corners and the films on the walls together. A negative $Q_l$ proves a net transport backward. A positive $Q_l$ does not rule out backward flow in a part of the section while the rest still moves forward. Second, the neglected term makes the exact threshold slightly lower than $\Qin$, which matters only very close to the zero crossing.
+
+\subsection{Step 2: the shape of the bubble and the three terms of the transfer rate}
+\label{si:cv:shape}
+
+The condition of Step 1 needs the rate at which the bubble volume upstream of a section changes. To connect it with what can be seen, namely the length of the bubble and the thickness of its body, the body is described by a normalised shape (\cref{fig:cvnotation}c).
+
+\paragraph{Normalised shape and shape factor.} Between the root and the shoulder the vapour cross-section is written as
+\begin{equation}
+A_v(\xi,t)=A_1+\Delta A\,F(\hat\xi,t),\qquad \hat\xi=\frac{\xi}{x_s(t)}\in[0,1],\qquad F(1,t)=1, \label{eq:cv:profile}
+\end{equation}
+where $\hat\xi$ is the position as a fraction of the length of the body and $F$ describes how the cross-section grows from the root value $A_1$ to the shoulder value $A_2$. The \emph{shape factor} is the average of $F$,
+\begin{equation}
+I(t)=\int_0^1F(\hat\xi,t)\,\dd\hat\xi. \label{eq:cv:I}
+\end{equation}
+$I=1/2$ when the cross-section grows linearly from the root to the shoulder. $I$ is smaller when the body is slimmer, and it approaches zero for a thin neck that widens only next to the head. Upstream of the section at which $A_1$ is taken the rounded end makes $F$ negative ($F=-A_1/\Delta A$ at the root tip), which $I$ includes automatically.
+
+\paragraph{Upstream volume at the shoulder.} From here on the downstream face is at the shoulder, $\xi_c=x_s$. Integrating \cref{eq:cv:profile} from the root to the shoulder gives exactly
+\begin{equation}
+V_{\mathrm{up}}(x_s,t)=\int_0^{x_s}A_v\,\dd\xi=x_s\left(A_1+I\,\Delta A\right). \label{eq:cv:vup}
+\end{equation}
+
+\paragraph{Rate at a fixed section.} Step 1 needs the rate at a fixed section, here the one where the shoulder is at the moment. The total rate of change of $V_{\mathrm{up}}(x_s(t),t)$ includes the motion of the end point, which \cref{eq:cv:leibniz}, with $\xi_c=x_s$ and $A_v(x_s)=A_2$, removes:
+\begin{equation}
+\pd{V_{\mathrm{up}}}{t}\bigg|_{x_s}=\frac{\dd}{\dd t}\Big[x_s\left(A_1+I\,\Delta A\right)\Big]-A_2\,\dot x_s. \label{eq:cv:rate}
+\end{equation}
+The product rule gives $\dot x_s(A_1+I\Delta A)+x_s[(1-I)\dot A_1+I\dot A_2+\Delta A\,\dot I]$ for the first term, and since $A_1+I\Delta A-A_2=-(1-I)\Delta A$,
+\begin{equation}
+D=-\pd{V_{\mathrm{up}}}{t}\bigg|_{x_s}=\underbrace{(1-I)\,\Delta A\,\dot x_s}_{\text{taper}}\;\underbrace{-\;x_s\,\Delta A\,\dot I}_{\text{necking}}\;\underbrace{-\;x_s\,I\,\dot A_2}_{\text{head widening}}\;\underbrace{-\;x_s\,(1-I)\,\dot A_1}_{\text{root term}}. \label{eq:cv:terms}
+\end{equation}
+The liquid at the shoulder flows backward when this sum exceeds $\Qin$. The root term vanishes when the cross-section at the root end is constant. A root fixed at the cavity does not guarantee this, because $A_1$ is taken a short distance downstream of the root tip. \Cref{m:eq:cvterms} of the article is \cref{eq:cv:terms} without the root term.
+
+\paragraph{What each term means.} \Cref{m:fig:cvmodel}a of the article shows each of the first three terms on its own. In every sketch the section is fixed in space, the dashed outline is the bubble a moment earlier, and the solid outline is the bubble now.
+\begin{itemize}[leftmargin=1.4em,itemsep=0.1em,topsep=0.2em]
+\item \emph{Taper} (positive while the shoulder advances). A fixed section that was at the wide shoulder is soon passed by it and ends up in the narrower body. The vapour there is replaced by liquid, which has to come from somewhere.
+\item \emph{Necking} (positive when $\dot I<0$). When the body becomes slimmer relative to its ends, the bubble volume upstream falls and liquid must fill the space.
+\item \emph{Head widening} (negative while $\dot A_2>0$). A head that still grows adds vapour volume at the shoulder, which pushes liquid forward and protects against backflow. Once the head fills the channel width, $\dot A_2=0$ and the term vanishes.
+\end{itemize}
+
+\paragraph{Reading the condition as a budget of liquid.} \Cref{eq:cv:exact} is a budget for the liquid upstream of the section. Whenever the bubble loses volume there, liquid has to take its place, at the rate $D$. The liquid can come from two places only: the inlet, which supplies $\Qin$, or the gaps beside the head. If $D<\Qin$, the inlet supplies more than is needed and the surplus $\Qin-D$ continues forward through the gaps. If $D>\Qin$, the inlet cannot keep up and the shortfall $D-\Qin$ is drawn backward through the gaps.
+
+\paragraph{Why liquid can flow backward beside a bubble that grows forward.} The growing bubble always pushes liquid downstream overall: by \cref{eq:cv:qout} below, the flow ahead of the nose is larger than $\Qin$. The backflow is local. It happens only in the gaps beside the head, and only because the head leaves behind a body that is thinner than itself. The liquid ahead of the nose is pushed forward by the head, and the liquid beside the head is pulled back to fill the space that opens behind it.
+
+\paragraph{Why a slimmer body is so effective.} A falling $I$ raises the transfer rate in two ways: directly, through the necking term, and indirectly, because by \cref{eq:cv:length} below the same vapour production then lengthens the bubble faster, which raises the taper term as well. \Cref{eq:cv:split} in Step 3 puts a number on this. This is why the bubble of the recorded event accelerates and reverses the flow in its gaps at the same time, although its vapour production falls. This is a bookkeeping of volume. It shows what the change of shape does to the liquid, not what force causes the change of shape.
+
+\paragraph{What a falling shape factor does and does not show.} $I$ is normalised by the current length and by the end cross-sections, so it measures the slimming of the body \emph{relative} to them. It falls when sections of the body thin, but it also falls when the head simply moves on and leaves a longer neck of constant width behind. Whether the body thins is therefore tested directly in \cref{si:cv:evaluation}, with the width at fixed sections. In the limit in which the head and its transition zone travel at the speed $\dot x_s$ and leave a uniform neck of cross-section $A_{\mathrm{neck}}$, \cref{eq:cv:terms} tends to $D=\dot x_s(A_2-A_{\mathrm{neck}})$.
+
+\paragraph{Why a confined head alone is not enough.} If the head fills the channel but the body keeps a steady shape, only the taper term is left, and it is proportional to the speed of the shoulder. Backflow then needs a fast shoulder, that is a vapour production larger than $\Qin/\Pi$ (Step 5).
+
+\subsection{Step 3: an equation for the length of the bubble}
+\label{si:cv:length}
+
+\paragraph{Growth of the whole bubble.} To follow the growth of the whole bubble, the downstream face is moved just ahead of the nose, $\xi_c>\ell$. The whole bubble is then inside the control volume and no vapour crosses the face. The vapour balance, \cref{eq:cv:vapour}, with $Q_v=0$, $A_v(\xi_c)=0$ and $V_v=V$, becomes
+\begin{equation}
+\frac{\dd V}{\dd t}=\frac{\dot M}{\rho_v}\equiv\dot V. \label{eq:cv:growth}
+\end{equation}
+The bubble volume grows at exactly the rate at which vapour is produced. This simple form holds only when no vapour crosses the face.
+
+\paragraph{Equation for the position of the shoulder.} The bubble is the body of Step 2 plus the head beyond the shoulder, $V=x_s(A_1+I\,\Delta A)+V_{\mathrm{head}}$. Differentiating with the product rule and using \cref{eq:cv:growth},
+\begin{equation}
+\left(A_1+I\,\Delta A\right)\dot x_s=\dot V-x_s\,\Delta A\,\dot I-x_s\,I\,\dot A_2-x_s\,(1-I)\,\dot A_1-\dot V_{\mathrm{head}}. \label{eq:cv:length}
+\end{equation}
+This is a first-order equation for $x_s(t)$. Its meaning is direct: the vapour produced either lengthens the bubble (left side) or is used to change its shape (the other terms on the right). If the body necks ($\dot I<0$), the vapour that leaves it goes into the head and pushes the shoulder forward faster. \Cref{m:eq:cvlength} of the article is this equation for a constant $A_1$.
+
+\paragraph{The transfer rate through the vapour production.} Write $D_{\mathrm{neck}}=-x_s\,\Delta A\,\dot I$, $D_{\mathrm{head}}=-x_s\,I\,\dot A_2$ and $D_{\mathrm{root}}=-x_s\,(1-I)\,\dot A_1$ for the necking, head-widening and root terms of \cref{eq:cv:terms}. The right side of \cref{eq:cv:length} is then $\dot V+D_{\mathrm{neck}}+D_{\mathrm{head}}+D_{\mathrm{root}}-\dot V_{\mathrm{head}}$, and the taper term is $(1-I)\,\Delta A\,\dot x_s=\Pi\,(A_1+I\,\Delta A)\,\dot x_s$, with the shape number $\Pi=(1-I)\,\Delta A/(A_1+I\,\Delta A)$ of \cref{eq:cv:pi}. Eliminating $\dot x_s$ between \cref{eq:cv:terms,eq:cv:length} gives, exactly,
+\begin{equation}
+D=\Pi\,\dot V+(1+\Pi)\left(D_{\mathrm{neck}}+D_{\mathrm{head}}+D_{\mathrm{root}}\right)-\Pi\,\dot V_{\mathrm{head}}. \label{eq:cv:split}
+\end{equation}
+The first term is the transfer rate of a bubble of steady shape (Step 5). Each of the three shape terms enters with the factor $1+\Pi$: once directly, and with the weight $\Pi$ once more through the taper term, because vapour that leaves the body (or is not taken up by the head and the root end) moves the shoulder forward. This is what ``necking acts twice'' means as a number. A growing head volume lowers the transfer rate by $\Pi\,\dot V_{\mathrm{head}}$, because it takes up vapour that would otherwise lengthen the bubble.
+
+\paragraph{Relation to the split of \cref{sec:backflow}.} \Cref{eq:decomposition} splits the critical inflow in the same way, with the ratio $\beta/\bar\beta$ of the head blockage to the blockage averaged over the bubble in place of $1+\Pi$: its first term, $\dot V(\beta/\bar\beta-1)$, corresponds to $\Pi\dot V$, and its thinning term, $(\beta/\bar\beta)\,H\ell W(-\dd\bar\beta/\dd t)$, to $(1+\Pi)(D_{\mathrm{neck}}+D_{\mathrm{head}}+D_{\mathrm{root}})$. The two splits differ in the reference volume, \cref{eq:decomposition} averaging over the whole bubble, head included, whereas $\Pi$ compares the shoulder with the body upstream of it. They differ also in that \cref{eq:decomposition} rests on the rigid-head estimate of \cref{eq:rigidhead} and has no separate term for the head volume, whereas \cref{eq:cv:split} is exact. The thinning term of \cref{sec:backflow} therefore contains the necking term amplified by about $1+\Pi$, and it is larger than the necking term alone (\cref{si:cv:evaluation}).
+
+\paragraph{The same equation in volume form.} When the shape is known, \cref{eq:cv:length} does not have to be solved as a differential equation. It is the statement $\dd[x_s(A_1+I\,\Delta A)+V_{\mathrm{head}}]/\dd t=\dot V$ written out term by term, and the terms with $\dot I$ and $\dot A_2$ are pieces of this one derivative, not separate forcing terms. Integrating \cref{eq:cv:growth} first and solving for $x_s$ by algebra,
+\begin{equation}
+x_s(t)=\frac{V(0)+\int_0^t\dot V\,\dd t'-V_{\mathrm{head}}(t)}{A_1(t)+I(t)\,\Delta A(t)}. \label{eq:cv:volumeform}
+\end{equation}
+This is exact, but it predicts $x_s$ only if $I$, $A_1$, $A_2$, $V_{\mathrm{head}}$ and $\dot V$ are known.
+
+\paragraph{Liquid pushed ahead of the nose.} \Cref{eq:cv:exact} holds at any section. At a fixed section just ahead of the nose there is no vapour, so $Q_l$ is the whole flow rate of liquid that leaves downstream, $Q_{\mathrm{out}}$; the whole bubble lies upstream, so the rate of change of $V_{\mathrm{up}}$ is $\dot V$; and all of the evaporation happens upstream, $\dot M_{\mathrm{up}}=\rho_v\dot V$. Hence
+\begin{equation}
+Q_{\mathrm{out}}=\Qin+\dot V\left(1-\frac{\rho_v}{\rho_l}\right). \label{eq:cv:qout}
+\end{equation}
+The speed of the nose does not appear: it changes only how the liquid is shared between the gaps and the region ahead of the nose, not the total.
+
+\subsection{Step 4: how much vapour is produced}
+\label{si:cv:vapour}
+
+The equation for $x_s$ needs the vapour production $\dot V$, which follows from an energy balance on the bubble. The recorded event does not provide what this balance needs (\cref{sec:experiment}), so this step is part of the model and is not evaluated beyond the check at the end of \cref{si:cv:evaluation}.
+
+\paragraph{Heat from the floor.} The floor supplies a heat flux $q''$. Under the bubble this heat passes through the thin liquid film on the floor and evaporates it. If a fraction $\eta_q$ of the heat under the floor area $A_{\mathrm{foot}}$ of the bubble goes into evaporation,
+\begin{equation}
+\dot V_{\mathrm{w}}=\frac{\eta_q\,q''A_{\mathrm{foot}}}{\rho_v\hlv}. \label{eq:cv:wall}
+\end{equation}
+$\eta_q=1$ is the upper bound, at which all of that heat produces vapour. In reality some of the heat also warms the liquid or the solid wall.
+
+\paragraph{Heat from superheated liquid.} If the incoming liquid is superheated by $\Delta T_{\mathrm{sup}}$, it also gives heat to the bubble wherever it touches the interface, which is at the saturation temperature. With the classical solution for transient conduction into a semi-infinite body whose surface is suddenly held at a different temperature~\citeS{si:carslaw1959}, the heat flux is $k_l\Delta T_{\mathrm{sup}}/\sqrt{\pi a_lt_{\mathrm{age}}}$, where $t_{\mathrm{age}}$ is the time since that part of the interface first met the liquid, taken as the time since the nose passed that position. Summed over the interface in contact with the liquid, whose perimeter in a section is $P_i(\xi)$ without the film on the heated floor,
+\begin{equation}
+\dot V_{\mathrm{sup}}=\frac{k_l\,\Delta T_{\mathrm{sup}}}{\rho_v\hlv}\int_0^{\ell}\frac{P_i(\xi)}{\sqrt{\pi a_l\,t_{\mathrm{age}}(\xi)}}\,\dd\xi, \label{eq:cv:superheat}
+\end{equation}
+and the total vapour production is $\dot V=\dot V_{\mathrm{w}}+\dot V_{\mathrm{sup}}$. This term neglects advection and the finite thickness of the films.
+
+\paragraph{Two simple closures.} For a confined head ($\dot A_2=0$, $\dot V_{\mathrm{head}}=0$) and a steady shape of the body ($\dot I=0$, $\dot A_1=0$), \cref{eq:cv:length} reduces to $(A_1+I\,\Delta A)\,\dot x_s=\dot V$. (a) If $\dot V$ is constant, the shoulder moves at the constant speed $\dot V/(A_1+I\,\Delta A)$. (b) If the evaporation comes mainly from the film under the body, $\dot V$ grows with the length of the bubble, $\dot V=\dot V_0+b\,x_s$, with $b=\eta_qq''P_h/(\rho_v\hlv)$ and $P_h$ the heated width under the body; $\dot V_0$ is the part of the vapour production that does not depend on the length. The equation is then linear with constant coefficients, and its solution grows exponentially from the initial length $x_{s0}$:
+\begin{equation}
+x_s(t)=\left(x_{s0}+\frac{\dot V_0}{b}\right)\mathrm{e}^{t/\tau}-\frac{\dot V_0}{b},\qquad \tau=\frac{A_1+I\,\Delta A}{b}. \label{eq:cv:exp}
+\end{equation}
+One-dimensional models of the growth of a confined bubble, such as that of Gedupudi et al.~\citeS{si:gedupudi2011}, likewise drive the growth with the wall heat flux.
+
+\subsection{Step 5: when does the backflow start?}
+\label{si:cv:onset}
+
+\paragraph{A criterion with one number.} For a confined head and a steady shape of the body only the taper term remains in \cref{eq:cv:terms}, and $\dot x_s=\dot V/(A_1+I\,\Delta A)$ from Step 4. The condition for backflow becomes
+\begin{equation}
+\frac{\Qin}{\dot V}<\Pi\equiv\frac{(1-I)\,(A_2-A_1)}{A_1+I\,(A_2-A_1)}. \label{eq:cv:pi}
+\end{equation}
+The backflow starts when the inlet flow falls below $\Pi$ times the vapour production. For a linear area profile ($I=1/2$) the \emph{shape number} is $\Pi=(A_2-A_1)/(A_2+A_1)$. As the body necks ($I\to0$), $\Pi$ grows towards $(A_2-A_1)/A_1$, so a bubble with a thin body causes backflow at a higher inlet flow (\cref{fig:cvlimit}a). The criterion compares two quantities at the same instant, so it holds also for an inflow that changes in time. In terms of the growth number $G=\dot V/\Qin$ of \cref{eq:dimless}, the criterion is $G\,\Pi>1$. Since $A_1+I\,\Delta A=V_{\mathrm{up}}/x_s$, the shape number can also be written $\Pi=A_2x_s/V_{\mathrm{up}}-1$: it does not depend on where the cross-section $A_1$ is taken, whereas the shape factor $I$ does.
+
+\paragraph{Critical length and onset time.} For a constant inflow and with closure (b), $\dot V$ grows with the length of the bubble, so the backflow starts once $\dot V$ reaches $\Qin/\Pi$. The length of the body and the time at that moment are
+\begin{equation}
+x_s^{\mathrm{on}}=\frac{\Qin/\Pi-\dot V_0}{b},\qquad t^{\mathrm{on}}=\tau\,\ln\frac{\Qin/\Pi}{\dot V_0+b\,x_{s0}}. \label{eq:cv:onset}
+\end{equation}
+
+\paragraph{Boiling-number form.} With $\dot V_0\approx0$, with the inlet flow written through the mean inlet velocity, $\Qin=\Uin WH$, and with the boiling number $\mathit{Bl}=q''/(\rho_l\Uin\hlv)$, in which $\rho_l\Uin$ is the mass flux at the inlet, the critical length becomes
+\begin{equation}
+x_s^{\mathrm{on}}=\frac{\rho_v}{\rho_l}\,\frac{WH}{P_h}\,\frac{1}{\eta_q\,\Pi\,\mathit{Bl}}. \label{eq:cv:onsetbl}
+\end{equation}
+The length of the bubble at which the backflow begins is inversely proportional to the boiling number (\cref{fig:cvlimit}b). For a heated length $L_h$ the backflow occurs inside the channel when
+\begin{equation}
+\mathit{Bl}>\frac{\rho_v}{\rho_l}\,\frac{WH}{P_hL_h}\,\frac{1}{\eta_q\,\Pi}. \label{eq:cv:threshold}
+\end{equation}
+The threshold combines the fluid ($\rho_v/\rho_l$), the channel ($WH/(P_hL_h)$), the shape of the bubble ($\Pi$) and the share of the heat that becomes vapour ($\eta_q$). Experiments have reported the boundary between stable and unstable flow boiling in terms of the ratio of heat flux to mass flux as values found for a given test section~\citeS{si:wang2007}, and reverse flow driven by rapid bubble growth is a recognised cause of instability in microchannels~\citeS{si:kandlikar2006}. \Cref{eq:cv:threshold} gives a threshold of the same form for the local reversal beside the head, in terms of the geometry, the fluid properties, the shape of the bubble and $\eta_q$.
+
+\paragraph{With necking.} If the body thins during the growth, the necking term of \cref{eq:cv:terms} adds to the taper term, and the backflow begins earlier than the steady-shape number $\Pi$ predicts: for a constant head and root, $(1-I)\,\Delta A\,\dot x_s-x_s\,\Delta A\,\dot I>\Qin$, or, by \cref{eq:cv:split}, $\Pi\dot V+(1+\Pi)\,D_{\mathrm{neck}}>\Qin$.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{fig_cv_limit}
+\caption{The limit of a steady shape. (a) The shape number $\Pi$ of \cref{eq:cv:pi} against the shape factor $I$ for three ratios of the cross-sections at the root end and at the shoulder, with the values of frames 1 to 10 ($A_1/A_2=0.40$ to 0.45). (b) The onset length of \cref{eq:cv:onsetbl}, in units of $WH/P_h$, against the boiling number for FC-72, for three values of $\eta_q\Pi$. Shaded: the boiling number of this event at \SI{15}{\milli\litre\per\hour} for a floor heat flux between the nominal \SI{2.0}{\watt\per\centi\metre\squared} and the \SI{6.5}{\watt\per\centi\metre\squared} inferred for the hot zone (\cref{sec:experiment}). The event itself is not in this limit, because its shape changes.}
+\label{fig:cvlimit}
+\end{figure}
+
+\subsection{Evaluation on the traced outlines}
+\label{si:cv:evaluation}
+
+\paragraph{How the numbers were obtained.} The model was evaluated on the traced outlines of frames 1 to 10 with the cubic time spline through the eleven traced frames that is also used in \cref{sec:backflow}. At each instant the width $w(x)$ was taken from the outline, the shoulder was located at the top of a parabola fitted to the width within \SI{40}{\micro\metre} of its largest value, and $A_1$ was taken as the cross-section \SI{60}{\micro\metre} downstream of the root tip, whose position was held at $x=\SI{225}{\micro\metre}$ (the traced tip moves between 222 and \SI{229}{\micro\metre}). The shape factor follows from \cref{eq:cv:vup}, $I=(V_{\mathrm{up}}/x_s-A_1)/\Delta A$, with $V_{\mathrm{up}}$ the whole vapour volume upstream of the shoulder. Rates are central differences of the spline over $\pm\SI{0.02}{\milli\second}$ (one-sided at frame 1). The values at the first and the last frame carry the end effects of the spline (\cref{sec:kinematics}). The fluid properties are those of \cref{tab:fluid}.
+
+\begin{table}[htbp]
+\centering
+\caption{The control-volume model on the traced outlines, with the vapour filling the depth ($A_v=wH$). Length of the body $x_s$, widths $w_1$ and $w_2$ at its two ends, shape factor $I$, shape number $\Pi$, the four terms of \cref{eq:cv:terms} and the transfer rate $D$ taken directly from its definition, the flow rate of liquid through the shoulder section for a constant inflow of \SI{15}{\milli\litre\per\hour}, $Q_l=\Qin-D$, and the mean liquid velocity there, $\bar u_l=Q_l/A_l$. Flow rates in \si{\milli\litre\per\hour}.}
+\label{tab:cvframes}
+\small
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{@{}cccccccrrrrrrr@{}}
+\toprule
+Frame & $t$ & $x_s$ & $w_1$ & $w_2$ & $I$ & $\Pi$ & taper & necking & head & root & $D$ & $Q_l$ & $\bar u_l$ \\
+ & (ms) & (\si{\micro\metre}) & (\si{\micro\metre}) & (\si{\micro\metre}) & & & & & widening & term & & & (\si{\milli\metre\per\second}) \\
+\midrule
+\tabinput{cv_tab_frames}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{The identity and the three terms.} \Cref{tab:cvframes} and \cref{m:fig:cvmodel}b of the article give the result. The sum of the four terms equals the transfer rate taken directly from its definition within \SI{0.02}{\milli\litre\per\hour} at every instant, as it must, since \cref{eq:cv:terms} is an identity. This transfer rate at the shoulder is the critical inflow $Q_c$ of \cref{sec:backflow}, so the onset times are the same: 3.0, 3.2, 3.4 and \SI{4.1}{\milli\second} for constant inflows of 14, 15, 16 and \SI{20}{\milli\litre\per\hour}, which bracket the experiment, and \SI{3.4}{\milli\second}, at \SI{15.9}{\milli\litre\per\hour}, for the inflow learned by the reconstruction. The width of the head stays at 233 to \SI{235}{\micro\metre}, so the head-widening term stays between $-0.9$ and \SI{0.3}{\milli\litre\per\hour}: growth of the head plays no part in the onset. The root end of the body narrows from 104 to \SI{94}{\micro\metre} up to frame 6, and the root term stays between $-1.0$ and \SI{1.7}{\milli\litre\per\hour}. The two terms that matter are the taper term, which rises from 5.7 to \SI{13.8}{\milli\litre\per\hour}, and the necking term, which rises from about zero to \SI{11.1}{\milli\litre\per\hour}. The shape factor falls from 0.47 to 0.21, and the shape number rises from 0.41 to 0.86.
+
+\paragraph{The same numbers through the vapour production.} \Cref{tab:cvspeeds} gives the three terms of \cref{eq:cv:split}. The steady-shape term $\Pi\dot V$ stays between 5.1 and \SI{6.2}{\milli\litre\per\hour} at the ten frames. The change of shape, $(1+\Pi)(D_{\mathrm{neck}}+D_{\mathrm{head}}+D_{\mathrm{root}})$, rises from 2.7 in frame 2 ($-1.6$ in frame 1, an end effect of the spline) to 5.7, 8.5, 11.1, 13.3 and \SI{18.0}{\milli\litre\per\hour} in frames 6 to 10, and the head term $-\Pi\dot V_{\mathrm{head}}$ stays within $\pm\SI{0.4}{\milli\litre\per\hour}$ at frames 2 to 10 (\SI{1.1}{\milli\litre\per\hour} in frame 1, an end effect of the spline). In frame 10, $\Pi\dot V=5.6$, $1+\Pi=1.86$ and $D_{\mathrm{neck}}+D_{\mathrm{head}}+D_{\mathrm{root}}=\SI{9.7}{\milli\litre\per\hour}$ (9.6 from the rounded entries of \cref{tab:cvframes}), so that $D=5.6+18.0-0.1=\SI{23.5}{\milli\litre\per\hour}$. The change of shape thus supplies 77\% of the critical inflow in frame 10. The necking term alone, \SI{11.1}{\milli\litre\per\hour}, is under half of it. The difference is the second action of necking: through the faster shoulder it adds $\Pi D_{\mathrm{neck}}=\SI{9.6}{\milli\litre\per\hour}$ to the taper term, so that necking accounts for 20.7 of the \SI{23.5}{\milli\litre\per\hour}. The head-widening and root terms, with the same factor, take away 2.7, and the steady-shape and head-volume terms supply the remaining \SI{5.5}{\milli\litre\per\hour}. The thinning term of \cref{sec:backflow} is \SI{18.0}{\milli\litre\per\hour} in frame 10 as well, but the two agree there only because the rigid-head estimate behind \cref{eq:decomposition} falls about \SI{0.5}{\milli\litre\per\hour} short of $Q_c$ in that frame. In frames 6 to 8 the thinning term (6.2, 9.1 and \SI{11.9}{\milli\litre\per\hour}) lies 0.5 to \SI{0.8}{\milli\litre\per\hour} above $(1+\Pi)(D_{\mathrm{neck}}+D_{\mathrm{head}}+D_{\mathrm{root}})$, because it averages the blockage over the whole bubble, head included. The two splits therefore tell the same story, with the change of shape supplying about three quarters of $Q_c$ in frame 10, but their terms are not equal.
+
+\paragraph{A confined head alone would not reverse the flow.} For a steady shape the transfer rate would be $\Pi\dot V$, which stays between 4.9 and \SI{6.4}{\milli\litre\per\hour} during the whole event (5.1 to \SI{6.2}{\milli\litre\per\hour} at the ten frames, \cref{tab:cvspeeds}), less than half the lowest inflow of the experiment. The head is confined from the first frame, yet the flow reverses only once the body has necked. The taper term exceeds its steady-shape value because the shoulder moves faster than a steady shape allows: with the shape frozen, \cref{eq:cv:length} gives a shoulder speed $\dot V/(A_1+I\,\Delta A)$ that falls from about 150 to about \SI{100}{\milli\metre\per\second} with the falling vapour production (138 and \SI{95}{\milli\metre\per\second} at frames 1 and 10, which carry the end effects of the time spline), whereas the measured speed rises from 156 to \SI{236}{\milli\metre\per\second} (\cref{fig:cvresults}d). With all terms, \cref{eq:cv:length} is a volume identity and reproduces the measured speed by construction; the informative quantity is the speed without the shape terms.
+
+\begin{table}[htbp]
+\centering
+\caption{Speeds in \si{\milli\metre\per\second}, the growth rate of the vapour volume, and the three terms of \cref{eq:cv:split}: steady shape, $\Pi\dot V$; change of shape, $(1+\Pi)(D_{\mathrm{neck}}+D_{\mathrm{head}}+D_{\mathrm{root}})$; head volume, $-\Pi\dot V_{\mathrm{head}}$. Their sum is the transfer rate $D$ of \cref{tab:cvframes}. Frames 1 and 10 carry the end effects of the time spline.}
+\label{tab:cvspeeds}
+\small
+\setlength{\tabcolsep}{3.9pt}
+\begin{tabular}{@{}lcccccccccc@{}}
+\toprule
+Frame & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 \\
+\midrule
+\tabinput{cv_tab_speeds}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Is the body really necking?} A falling $I$ could also come from the head simply moving away (Step 2). The direct test is the width of the bubble at fixed sections after the shoulder has passed (\cref{tab:cvwidths}, \cref{fig:cvresults}a). At $x=\SI{650}{\micro\metre}$ the shoulder passes just before frame 1, and the width is still falling \SI{4.5}{\milli\second} later, from 232 to \SI{114}{\micro\metre}. Sections nearer the root thin for about \SI{2}{\milli\second} and then change little (132 to \SI{137}{\micro\metre} at $x=\SI{450}{\micro\metre}$ from frame 6 on), and sections further downstream are still thinning at the last frame. The necking is therefore real and not an effect of the normalisation of the shape factor.
+
+\begin{table}[htbp]
+\centering
+\caption{Width of the bubble (\si{\micro\metre}) at fixed sections $x$, measured from the upstream edge of the field of view, in the traced frames. n.a.: the shoulder has not yet passed the section.}
+\label{tab:cvwidths}
+\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}ccccccccccc@{}}
+\toprule
+$x$ (\si{\micro\metre}) & \multicolumn{10}{c}{Frame} \\
+ & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 \\
+\midrule
+\tabinput{cv_tab_widths}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig_cv_results}
+\caption{Evaluation of the control-volume model on the traced outlines. (a) Width of the bubble at fixed sections after the shoulder has passed. (b) Flow rate of liquid through the shoulder section for a constant inflow of \SI{15}{\milli\litre\per\hour} with three vapour cross-sections. (c) Mean liquid velocity through the shoulder section at the inflow learned by the reconstruction: the model, from the outlines, and the reconstructed velocity field. (d) Speed of the shoulder and of the nose, and the speed that \cref{eq:cv:length} gives for a frozen shape.}
+\label{fig:cvresults}
+\end{figure}
+
+\paragraph{Sensitivity to the vapour cross-section.} A top view gives only widths. If the vapour is separated from the floor and the cover by liquid films of thickness $\delta$, it can be at most $h=H-2\delta$ tall, and two cases follow (\cref{fig:cvnotation}b). Where the bubble is wider than $h$, it is flattened between the two films, with rounded sides; where it is narrower, it is free to be round:
+\begin{equation}
+A_v=h\,(w-h)+\frac{\pi h^2}{4}\quad(w\ge h),\qquad A_v=\frac{\pi w^2}{4}\quad(w<h). \label{eq:cv:sections}
+\end{equation}
+The two forms agree at $w=h$. A third possibility is a body of elliptical section that keeps the full height, $A_v=\pi wh/4$ for $w<h$. For the film thickness the correlation of Aussillous and Qu\'er\'e~\citeS{si:aussillous2000}, which extends the low-speed law of Bretherton~\citeS{si:bretherton1961} to faster bubbles, was used with the half depth in place of the tube radius, $\delta/(H/2)=1.34\,\Capn_{\mathrm{n}}^{2/3}/(1+3.35\,\Capn_{\mathrm{n}}^{2/3})$ with $\Capn_{\mathrm{n}}=\mu_l\Un/\sigma$. It gives $\delta=3.2$ to \SI{4.6}{\micro\metre} and $h\approx\SI{142}{\micro\metre}$. The correlation was developed for a bubble in an unheated circular tube, so it is an estimate here. \Cref{tab:cvsections} and \cref{fig:cvresults}b show the effect. With the round body the onset comes 0.2 to \SI{0.3}{\milli\second} earlier, and with the elliptical body about \SI{0.3}{\milli\second} later, than with the full depth; with the elliptical body an inflow of \SI{20}{\milli\litre\per\hour} is not reached within the event. The three-dimensional shape of the bubble is not known. The full depth is the cross-section that the depth-averaged reconstruction assumes, and it is used in the article.
+
+\begin{table}[htbp]
+\centering
+\caption{Flow rate of liquid through the shoulder section (\si{\milli\litre\per\hour}) for a constant inflow of \SI{15}{\milli\litre\per\hour} with three vapour cross-sections, and the onset time of the backflow for four constant inflows.}
+\label{tab:cvsections}
+\small
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}lrrrrrrrrrrcccc@{}}
+\toprule
+ & \multicolumn{10}{c}{$Q_l$ in frame} & \multicolumn{4}{c}{Onset (ms) at $\Qin$ (\si{\milli\litre\per\hour})} \\
+Cross-section & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 14 & 15 & 16 & 20 \\
+\midrule
+\tabinput{cv_tab_sections}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Comparison with the reconstruction.} \Cref{tab:cvfield} and \cref{fig:cvresults}c compare the model with the reconstructed velocity field. The model value is the mean liquid velocity through the shoulder section, $\bar u_l=(\Qin-D)/A_l$, from the outlines with the time spline of this note and the inflow learned by the reconstruction, which rises from 14.0 to \SI{16.0}{\milli\litre\per\hour} (first row of \cref{tab:cvfield}). The value of the reconstruction is its velocity field integrated across the two gaps on a fine line (\cref{sec:verification}; the values are those of \cref{tab:fieldnumbers}). The two agree within \SI{12}{\milli\metre\per\second} in every frame (\SI{5}{\milli\metre\per\second} root mean square, at most \SI{0.4}{\milli\litre\per\hour} as a flow rate), and both change sign between frames 7 and 8. The comparison must use the inflow of the reconstruction, which its velocity field carries by construction. With a constant \SI{15}{\milli\litre\per\hour} in its place the model would lie above the field by up to \SI{36}{\milli\metre\per\second} in frames 1 to 6, where the learned inflow is \SI{14.0}{\milli\litre\per\hour}, and below it by up to \SI{31}{\milli\metre\per\second} in frames 7 to 10, where it is 15.3 to \SI{16.0}{\milli\litre\per\hour} (\SI{26}{\milli\metre\per\second} root mean square over the ten frames). The largest differences are in frames 1 and 2. They come from the interpolation of the outlines in time: the reconstruction uses its own spline, and against the motion of its own outline it agrees within \SI{0.5}{\milli\metre\per\second} (\cref{sec:verification}). This is a check of consistency and not an independent test, because the reconstruction takes the same outlines as its interface and conserves mass by construction (\cref{sec:hard}). The model gives the net flow only. The last row of \cref{tab:cvfield} shows that in the reconstruction a part of the gap flow is already backward in frame 7, at up to \SI{81}{\milli\metre\per\second}, while the mean is still forward: a local reversal would precede the net one. These backward velocities lie next to the bubble edge, in the layer in which the reconstructed velocity is not reliable (\cref{sec:verification}), so this is an indication only. The values of $-3$ to \SI{-4}{\milli\metre\per\second} in frames 1 to 6 are at the wall and are the wall slip of the reconstruction, not backflow.
+
+\begin{table}[htbp]
+\centering
+\caption{Mean liquid velocity $\bar u_l$ through the shoulder section: the control-volume model at the inflow learned by the reconstruction (first row), and the reconstructed velocity field. Last row: the lowest local velocity of the reconstructed field in that section.}
+\label{tab:cvfield}
+\small
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+Frame & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 \\
+\midrule
+\tabinput{cv_tab_field}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{The vapour production and the steady-shape threshold.} The steady-shape results of Step 5 are a limiting case, and this event is not in it. Its shape changes, and closure (b) of Step 4 does not describe it either: between frames 2 and 9, which are free of the end effects of the time spline, the latent power of the measured growth falls from 4.2 to \SI{2.6}{\milli\watt} while the floor area under the bubble grows from 0.111 to \SI{0.179}{\milli\metre\squared}, so the latent power per unit floor area falls from 3.8 to \SI{1.5}{\watt\per\centi\metre\squared} (\cref{tab:cvheat}). The vapour production does not grow with the length of the bubble. For a uniform floor heat flux of \SI{5}{\watt\per\centi\metre\squared}, for example, the fraction $\eta_q$ of \cref{eq:cv:wall} would have to fall from 0.75 to 0.29, and for the nominal \SI{2.0}{\watt\per\centi\metre\squared} it would exceed one in the first six frames. This is the observation that led to a heat input concentrated near the cavity in the reconstruction (\cref{sec:experiment}). It is an effective ratio and not a closed energy budget: it does not establish where the remaining heat goes. The boiling number of the event, at \SI{15}{\milli\litre\per\hour}, is $1.6\times10^{-3}$ for the nominal heat flux , $4.0\times10^{-3}$ for \SI{5}{\watt\per\centi\metre\squared} and $5.2\times10^{-3}$ for the \SI{6.5}{\watt\per\centi\metre\squared} of the hot zone.
+
+\begin{table}[htbp]
+\centering
+\caption{The measured growth as a heat requirement.}
+\label{tab:cvheat}
+\small
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}lcccccccccc@{}}
+\toprule
+Frame & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 \\
+\midrule
+\tabinput{cv_tab_heat}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Assumptions, limits and what is still needed}
+\label{si:cv:limits}
+
+\begin{itemize}[leftmargin=1.4em,itemsep=0.15em,topsep=0.2em]
+\item \emph{A check of consistency, not yet a prediction.} The shape ($I$, $A_1$, $A_2$, $V_{\mathrm{head}}$) and the vapour production are taken from the same outlines on which the model is evaluated. A predictive model needs independent closures: for the heat that becomes vapour, and for how the shape of the body evolves, that is what sets the width of the neck and the length of the transition zone behind the head.
+\item \emph{The model gives the net flow rate only.} Splitting it between the side gaps, the corners and the films on the walls needs information on momentum that a mass balance does not contain.
+\item \emph{The boiling-number threshold is a limiting case.} \Cref{eq:cv:pi,eq:cv:onset,eq:cv:onsetbl,eq:cv:threshold} hold for constant end cross-sections, a constant shape factor and a constant head volume, and \cref{eq:cv:onset,eq:cv:onsetbl,eq:cv:threshold} also for a constant inflow. For a bubble whose shape changes, the full transfer rate of \cref{eq:cv:terms} must be evaluated.
+\item \emph{Thermal closure.} The superheat term of \cref{eq:cv:superheat} assumes conduction into a semi-infinite liquid from an interface at saturation, and neglects advection and the finite thickness of the films. Neither the heat flux nor the inlet temperature of the recorded event was measured.
+\item \emph{The cross-section is inferred, not measured.} A top view gives only widths. The choice of the cross-section moves the onset by up to \SI{0.3}{\milli\second} for constant inflows of 14 to \SI{16}{\milli\litre\per\hour}.
+\item \emph{The inflow is an input, not a prediction.} The model takes the inflow at each instant as given. It may change in time and respond to the bubble, as it does in the reconstruction, where it is learned within 14 to \SI{16}{\milli\litre\per\hour} and presses against both limits of that band (\cref{sec:overview,sec:nosepressure}). Predicting how the supply responds would need a model of the supply line and its compliance. The phases are taken as incompressible: reversal of the inlet flow driven by compressibility upstream of the channel, as modelled by Gedupudi and co-workers~\citeS{si:gedupudi2011,si:gedupudi2016}, is a different mechanism and is not included.
+\item \emph{Head shape.} The steady-shape limit assumes that the volume of the head is constant once it is confined. On the traced outlines it varies between 3.7 and \SI{4.1}{\nano\litre}, and its rate of change is part of the measured transfer rate.
+\end{itemize}

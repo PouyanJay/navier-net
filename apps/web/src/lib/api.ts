@@ -243,6 +243,7 @@ export interface OperatingConditions {
   ghost_seed_um: number;
   ghost_shape: "similar" | "stretch" | "blob";
   ghost_growth: "parabola" | "energy";
+  outlet_extension_um: number;
   dT_ref_K: number | null;
 }
 
@@ -316,6 +317,7 @@ export interface ConditionsUpdate {
   ghost_seed_um?: number;
   ghost_shape?: "similar" | "stretch" | "blob";
   ghost_growth?: "parabola" | "energy";
+  outlet_extension_um?: number;
   dT_ref_K?: number | null;
 }
 

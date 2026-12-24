@@ -1,0 +1,19 @@
+fields=['phi', 'u', 'v', 's', 'T', 'p'] steps=3000 rebalance_every=1500 val_fraction=0.1
+wrote config snapshot: ../naviernet/outputs/capfree-baselap10-s2/.hydra/config.yaml
+Traceback (most recent call last):
+  File "../naviernet/scripts/bench_extrapolation.py", line 164, in <module>
+    main()
+  File "../naviernet/scripts/bench_extrapolation.py", line 71, in main
+    metrics = pipe.evaluate()
+              ^^^^^^^^^^^^^^^
+  File "../naviernet/src/naviernet/pipeline.py", line 67, in evaluate
+    return evaluate(self.cfg, model, data, self.paths)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "../naviernet/src/naviernet/evaluation.py", line 224, in evaluate
+    "physics": _physics_block(cfg, model, data, paths),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "../naviernet/src/naviernet/evaluation.py", line 176, in _physics_block
+    from naviernet.physics import diagnostics, registry
+  File "../naviernet/src/naviernet/physics/diagnostics.py", line 24, in <module>
+    from naviernet.physics.residuals import gap_curvature, pressure_implied_curvature
+ImportError: cannot import name 'pressure_implied_curvature' from 'naviernet.physics.residuals' (../naviernet/src/naviernet/physics/residuals.py)

@@ -1,0 +1,29 @@
+[2026-11-07 00:04:31,615][naviernet.cli][INFO] - run_name=ghost-smoke2 dataset=Series-1-w300 stage=train
+[2026-11-07 00:04:31,615][naviernet.cli][INFO] - output dir: ./outputs/ghost-smoke2
+[2026-11-07 00:04:31,619][naviernet.pipeline][INFO] - === stage: train ===
+[2026-11-07 00:04:34,347][naviernet.data.dataset][INFO] - ghost start: 10 ghost frames before frame 1, from t* = -3.333
+[2026-11-07 00:04:34,348][naviernet.data.dataset][INFO] - ghost start: the energy growth takes the seed to the first image in 3.560 t*, arriving at 0.95 times the rate the first two images show
+[2026-11-07 00:04:34,391][naviernet.training][INFO] - mirror symmetry on: root height set to the channel centreline y*=0.4860
+[2026-11-07 00:04:34,391][naviernet.training][INFO] - front geometry on: root (x*=0.7837, y*=0.4860), nose from x*=1.6545 at rate 0.565, w0=0.1629
+[2026-11-07 00:04:37,527][naviernet.training][INFO] - front velocity on: 18 frame pairs [(-9, -8), (-8, -7), (-7, -6), (-6, -5), (-5, -4), (-4, -3), (-3, -2), (-2, -1), (-1, 0), (0, 1), (1, 2), (2, 3), (3, 4), (4, 5), (5, 6), (6, 7), (7, 8), (8, 9)], v_ref=0.5646, 16 body / 4 cap bins at 4 samples each, blur 1.5 px
+[2026-11-07 00:04:37,527][naviernet.training][INFO] - front velocity: no target from frames [9] (held out of supervision, or across an excluded frame)
+[2026-11-07 00:04:37,533][naviernet.training][INFO] - root supervision on: 19 frames [-9, -8, -7, -6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9], bluntness targets 0.556 -> 0.875, 48 cap samples
+[2026-11-07 00:04:37,544][naviernet.training][INFO] - energy budget of the measured growth: latent_power_mW_mean=2.91 latent_power_mW_max=4.03 footprint_power_mW_mean=3.46 wet_fraction_estimate=0.858
+[2026-11-07 00:04:37,544][naviernet.training][INFO] - pressure and temperature nets held at their initialisation through the warm-up
+[2026-11-07 00:04:37,544][naviernet.training][INFO] - training steps 1-40 on cpu
+[2026-11-07 00:04:43,902][naviernet.training][INFO] - step     1 | lr=2.00e-03 | data=8.71e-02 vof=4.08e-02 div=2.18e-03 bc=4.42e-01 brinkman=1.01e-03 vapour_potential=4.80e-05 kinematic=1.49e-02 laplace=4.84e+00 interface_shear=1.34e-08 energy_liquid=2.14e-02 theta_bc=6.62e-01 fv_normal=1.73e-01 fv_apex=1.49e-01 root_sdf=2.04e-02 root_blunt=7.49e-02 mass_bal=1.14e+00 mass_bal_max=1.21e+00 film_um=3.00e+00 grad_norm=2.26e+01 causal_eps=1.00e-02 causal_min_weight=9.94e-01
+[2026-11-07 00:06:07,686][naviernet.training][INFO] - checkpoint written to ./outputs/ghost-smoke2/checkpoints/ckpt.pt (40 steps total)
+[2026-11-07 00:06:09,450][naviernet.cli][INFO] - run_name=ghost-smoke2 dataset=Series-1-w300 stage=evaluate
+[2026-11-07 00:06:09,450][naviernet.cli][INFO] - output dir: ./outputs/ghost-smoke2
+[2026-11-07 00:06:09,454][naviernet.pipeline][INFO] - === stage: evaluate ===
+[2026-11-07 00:06:12,017][naviernet.data.dataset][INFO] - ghost start: 10 ghost frames before frame 1, from t* = -3.333
+[2026-11-07 00:06:12,018][naviernet.data.dataset][INFO] - ghost start: the energy growth takes the seed to the first image in 3.560 t*, arriving at 0.95 times the rate the first two images show
+[2026-11-07 00:06:12,045][naviernet.training][INFO] - mirror symmetry on: root height set to the channel centreline y*=0.4860
+[2026-11-07 00:06:12,046][naviernet.training][INFO] - front geometry on: root (x*=0.7837, y*=0.4860), nose from x*=1.6545 at rate 0.565, w0=0.1629
+[2026-11-07 00:06:14,467][naviernet.training][INFO] - interface: the measured outline traced from the images
+[2026-11-07 00:06:15,402][naviernet.evaluation][INFO] - trajectory written to ./outputs/ghost-smoke2/trajectory.json
+[2026-11-07 00:06:16,221][naviernet.front_kinematics][INFO] - front-velocity report written to ./outputs/ghost-smoke2/front_velocity.json
+[2026-11-07 00:06:16,340][naviernet.evaluation][INFO] - IoU per frame: {-9: 1.0, -8: 1.0, -7: 1.0, -6: 1.0, -5: 1.0, -4: 1.0, -3: 1.0, -2: 1.0, -1: 1.0, 0: 1.0, 1: 0.981, 2: 0.982, 3: 0.986, 4: 0.987, 5: 0.987, 6: 0.992, 7: 0.992, 8: 0.99, 9: 0.989, 10: 0.991}
+[2026-11-07 00:06:16,340][naviernet.evaluation][INFO] - inferred nose speed: 113 mm/s
+[2026-11-07 00:06:16,341][naviernet.evaluation][INFO] - metrics written to ./outputs/ghost-smoke2/metrics.json
+[2026-11-07 00:06:30,106][naviernet.audit][INFO] - audit: outline=pass(0.981) nose=pass(0) mirror=FAIL(0.053) residuals=FAIL(1.15) flux=FAIL(1.06) heat=FAIL(0.325) residuals_in_time=FAIL(1.92) flux_in_time=FAIL(1.48) jump_shape=FAIL(286) jump_pressure=FAIL(167)

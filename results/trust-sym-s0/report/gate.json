@@ -1,0 +1,187 @@
+{
+  "run": "trust-sym-s0",
+  "seeds": [],
+  "checks": [
+    {
+      "id": "equations",
+      "name": "The equations hold everywhere",
+      "question": "Do momentum, continuity, energy and the vapour flow hold at the frames and between them?",
+      "verdicts": [
+        {
+          "worst": 0.41103971768221403,
+          "max": 0.05,
+          "pass": false,
+          "label": "at the camera frames"
+        },
+        {
+          "worst": 0.42525583429491354,
+          "max": 0.05,
+          "pass": false,
+          "label": "between the frames"
+        }
+      ],
+      "table": {
+        "head": [
+          "equation",
+          "worst RMS at frames",
+          "worst RMS between"
+        ],
+        "rows": [
+          [
+            "vof",
+            0.32894773029387137,
+            0.32481886652206315
+          ],
+          [
+            "div",
+            0.1616275262824305,
+            0.16395949218785902
+          ],
+          [
+            "brinkman",
+            0.11150237475131435,
+            0.12490771599098686
+          ],
+          [
+            "vapour_potential",
+            0.12864493275946806,
+            0.14704007975024952
+          ],
+          [
+            "energy_liquid",
+            0.41103971768221403,
+            0.42525583429491354
+          ]
+        ]
+      },
+      "pass": false
+    },
+    {
+      "id": "seeds",
+      "name": "The seeds agree",
+      "question": "Do independently trained seeds give the same velocity, pressure and temperature?",
+      "verdicts": [],
+      "pending": "Needs a second seed of this configuration; one seed cannot be compared.",
+      "pass": false
+    },
+    {
+      "id": "symmetry",
+      "name": "The fields are mirror-symmetric",
+      "question": "Is u, p, T even and v odd about the centreline, as the channel is?",
+      "verdicts": [
+        {
+          "label": "u",
+          "worst": 0.10938677293848485,
+          "max": 0.05,
+          "pass": false
+        },
+        {
+          "label": "v",
+          "worst": 0.314263003104121,
+          "max": 0.05,
+          "pass": false
+        },
+        {
+          "label": "p",
+          "worst": 0.002269992529081023,
+          "max": 0.05,
+          "pass": true
+        },
+        {
+          "label": "T",
+          "worst": 0.08215306826187356,
+          "max": 0.05,
+          "pass": false
+        },
+        {
+          "label": "s",
+          "worst": 0.11084031252400983,
+          "max": 0.05,
+          "pass": false
+        }
+      ],
+      "pass": false
+    },
+    {
+      "id": "balances",
+      "name": "Mass and heat close",
+      "question": "Does the flux through every cross-section equal the inlet flow plus the vapour made upstream, and does the heat budget close?",
+      "verdicts": [
+        {
+          "worst": 0.3806030750274658,
+          "max": 0.05,
+          "pass": false,
+          "label": "flux at the frames"
+        },
+        {
+          "worst": 0.40512320399284363,
+          "max": 0.05,
+          "pass": false,
+          "label": "flux between the frames"
+        },
+        {
+          "worst": 0.5611177259319026,
+          "max": 0.3,
+          "pass": false,
+          "label": "heat budget spread"
+        }
+      ],
+      "pass": false
+    },
+    {
+      "id": "jump",
+      "name": "Where the shape blocks the physics",
+      "question": "How far would the outline have to move for the Young-Laplace condition to hold, in camera pixels?",
+      "verdicts": [
+        {
+          "worst": 50.95396041870117,
+          "max": 2.0,
+          "pass": false,
+          "label": "90th percentile, worst frame"
+        }
+      ],
+      "table": {
+        "head": [
+          "segment",
+          "median pixels, worst frame"
+        ],
+        "rows": [
+          [
+            "upper",
+            35.57530975341797
+          ],
+          [
+            "lower",
+            35.55297088623047
+          ],
+          [
+            "root",
+            25.772533416748047
+          ],
+          [
+            "nose",
+            47.27195358276367
+          ]
+        ]
+      },
+      "pending": null,
+      "pass": false
+    }
+  ],
+  "outline": {
+    "iou": [
+      0.9782584206376028,
+      0.9814871325399247,
+      0.9834142765509026,
+      0.9843383584589614,
+      0.9878162346732888,
+      0.987746170678337,
+      0.9858545629334615,
+      0.9801203243526027,
+      0.9882738620602698,
+      0.9805719142735717
+    ],
+    "nose_speed_measured": 180.83759084546173,
+    "nose_speed_model": 180.34730083672915
+  }
+}

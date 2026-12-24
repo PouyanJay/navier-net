@@ -1,0 +1,56 @@
+[2026-11-11 01:33:54,334][__main__][INFO] - run_name=ghost7-smoke dataset=Series-1-w300 stage=train
+[2026-11-11 01:33:54,335][__main__][INFO] - output dir: /root/navier-net/outputs/ghost7-smoke
+[2026-11-11 01:33:54,354][naviernet.pipeline][INFO] - === stage: train ===
+[2026-11-11 01:33:54,763][naviernet.warmup_cache][INFO] - warm-up 1178926b8ef93d8d not cached: training its 20 steps once
+[2026-11-11 01:34:01,621][naviernet.data.dataset][INFO] - ghost start: 10 ghost frames before frame 1, from t* = -3.333
+[2026-11-11 01:34:01,624][naviernet.data.dataset][INFO] - ghost start: the energy growth takes the seed to the first image in 3.560 t*, arriving at 0.97 times the rate the first two images show
+[2026-11-11 01:34:01,699][naviernet.training][INFO] - mirror symmetry on: root height set to the channel centreline y*=0.4860
+[2026-11-11 01:34:01,703][naviernet.training][INFO] - front geometry on: root (x*=0.7837, y*=0.4860), nose from x*=1.6545 at rate 0.565, w0=0.1629
+[2026-11-11 01:34:12,047][naviernet.training][INFO] - front velocity on: 18 frame pairs [(-9, -8), (-8, -7), (-7, -6), (-6, -5), (-5, -4), (-4, -3), (-3, -2), (-2, -1), (-1, 0), (0, 1), (1, 2), (2, 3), (3, 4), (4, 5), (5, 6), (6, 7), (7, 8), (8, 9)], v_ref=0.5646, 16 body / 4 cap bins at 4 samples each, blur 1.5 px
+[2026-11-11 01:34:12,048][naviernet.training][INFO] - front velocity: no target from frames [9] (held out of supervision, or across an excluded frame)
+[2026-11-11 01:34:12,066][naviernet.training][INFO] - root supervision on: 19 frames [-9, -8, -7, -6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9], bluntness targets 0.556 -> 0.875, 48 cap samples
+[2026-11-11 01:34:12,083][naviernet.training][INFO] - energy budget of the measured growth: latent_power_mW_mean=2.91 latent_power_mW_max=4.03 footprint_power_mW_mean=3.33 wet_fraction_estimate=0.88
+[2026-11-11 01:34:12,085][naviernet.training][INFO] - pressure and temperature nets held at their initialisation through the warm-up
+[2026-11-11 01:34:12,086][naviernet.training][INFO] - training steps 1-20 on cpu
+[2026-11-11 01:34:29,655][naviernet.training][INFO] - step     1 | lr=2.00e-03 | data=8.53e-02 vof=3.30e-02 div=2.26e-03 bc=2.51e-01 brinkman=9.43e-04 vapour_potential=3.88e-05 kinematic=1.50e-02 laplace=4.60e+00 interface_shear=1.25e-08 energy_liquid=1.89e-02 theta_bc=1.50e+00 theta_floor=2.87e-03 fv_normal=1.75e-01 fv_apex=1.51e-01 root_sdf=2.05e-02 root_blunt=7.52e-02 mass_bal=1.33e+00 mass_bal_max=1.42e+00 film_um=3.50e+00 grad_norm=3.87e+01 causal_eps=1.00e-02 causal_min_weight=9.89e-01
+[2026-11-11 01:37:09,720][naviernet.training][INFO] - step    20 | rebalanced weights: data=10 vof=2.8 div=1.93 bc=4.43 brinkman=6.36 vapour_potential=6.48 kinematic=7.9 laplace=1 interface_shear=10 energy_liquid=56.8 theta_bc=10 theta_floor=10
+[2026-11-11 01:37:19,187][naviernet.training][INFO] - step    20 | lr=2.00e-03 | data=3.43e-02 vof=6.59e-02 div=4.64e-02 bc=2.87e-02 brinkman=1.46e-02 vapour_potential=1.11e-02 kinematic=1.29e-02 laplace=4.87e+00 interface_shear=1.45e-06 energy_liquid=1.48e-02 theta_bc=1.53e+00 theta_floor=2.63e-03 fv_normal=1.37e-02 fv_apex=1.20e-02 root_sdf=2.65e-02 root_blunt=2.06e-02 mass_bal=7.74e-02 mass_bal_max=6.47e-01 film_um=3.50e+00 grad_norm=5.08e+00 causal_eps=1.00e-02 causal_min_weight=9.19e-01
+[2026-11-11 01:37:19,384][naviernet.training][INFO] - checkpoint written to /root/navier-net/outputs/ghost7-smoke/checkpoints/ckpt.pt (20 steps total)
+[2026-11-11 01:37:19,596][naviernet.warmup_cache][INFO] - warm-up cached at /root/navier-net/outputs/_warmup/Series-1-w300/1178926b8ef93d8d
+[2026-11-11 01:37:27,220][naviernet.data.dataset][INFO] - ghost start: 10 ghost frames before frame 1, from t* = -3.333
+[2026-11-11 01:37:27,221][naviernet.data.dataset][INFO] - ghost start: the energy growth takes the seed to the first image in 3.560 t*, arriving at 0.97 times the rate the first two images show
+[2026-11-11 01:37:27,253][naviernet.training][INFO] - mirror symmetry on: root height set to the channel centreline y*=0.4860
+[2026-11-11 01:37:27,254][naviernet.training][INFO] - front geometry on: root (x*=0.7837, y*=0.4860), nose from x*=1.6545 at rate 0.565, w0=0.1629
+[2026-11-11 01:37:34,724][naviernet.training][INFO] - front velocity on: 18 frame pairs [(-9, -8), (-8, -7), (-7, -6), (-6, -5), (-5, -4), (-4, -3), (-3, -2), (-2, -1), (-1, 0), (0, 1), (1, 2), (2, 3), (3, 4), (4, 5), (5, 6), (6, 7), (7, 8), (8, 9)], v_ref=0.5646, 16 body / 4 cap bins at 4 samples each, blur 1.5 px
+[2026-11-11 01:37:34,724][naviernet.training][INFO] - front velocity: no target from frames [9] (held out of supervision, or across an excluded frame)
+[2026-11-11 01:37:34,744][naviernet.training][INFO] - root supervision on: 19 frames [-9, -8, -7, -6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9], bluntness targets 0.556 -> 0.875, 48 cap samples
+[2026-11-11 01:37:34,763][naviernet.training][INFO] - energy budget of the measured growth: latent_power_mW_mean=2.91 latent_power_mW_max=4.03 footprint_power_mW_mean=3.33 wet_fraction_estimate=0.88
+[2026-11-11 01:37:34,807][naviernet.training][INFO] - resuming from /root/navier-net/outputs/ghost7-smoke/checkpoints/ckpt.pt at step 20
+[2026-11-11 01:37:34,808][naviernet.training][WARNING] - outline guard: this run was resumed past its warm-up without a record of the warm-up's fit, so the guard cannot fire; the audit's outline_drop verdict is absent for the same reason.
+[2026-11-11 01:37:34,809][naviernet.training][INFO] - interface: the measured outline traced from the images
+[2026-11-11 01:37:34,809][naviernet.training][INFO] - geometry frozen at the warm-up's fit: the physics stage trains the fields
+[2026-11-11 01:37:34,810][naviernet.training][INFO] - training steps 21-60 on cpu
+[2026-11-11 01:37:48,865][naviernet.training][INFO] - warm-up fit recorded: IoU mean 0.994, min 0.981
+[2026-11-11 01:37:48,866][naviernet.training][INFO] - interface: the measured outline traced from the images
+[2026-11-11 01:37:48,867][naviernet.training][INFO] - geometry frozen at the warm-up's fit: the physics stage trains the fields
+[2026-11-11 01:37:48,868][naviernet.training][INFO] - physics-stage weights: vof 0.0, div 1.0, bc 50.0
+[2026-11-11 01:37:48,868][naviernet.training][INFO] - step    21 | Stage-B physics engaged (brinkman, vapour_potential, kinematic, laplace, interface_shear, energy_liquid, theta_bc, theta_floor)
+[2026-11-11 01:38:31,119][naviernet.training][INFO] - step    21 | lr=2.00e-03 | data=2.37e-04 vof=7.63e-02 div=2.84e-02 bc=1.41e-01 brinkman=8.78e-01 vapour_potential=2.34e-02 kinematic=4.35e-07 laplace=4.89e+00 interface_shear=2.85e-04 energy_liquid=1.46e-02 theta_bc=1.53e+00 theta_floor=2.49e-03 mass_bal=1.05e-01 mass_bal_max=1.89e+00 growth_closure=3.56e-02 growth_closure_max=2.41e-01 film_um=3.51e+00 grad_norm=3.85e+01 causal_eps=1.00e-02 causal_min_weight=1.08e-01
+[2026-11-11 01:47:38,974][naviernet.training][INFO] - step    40 | lr=2.00e-03 | data=2.58e-04 vof=4.00e-02 div=6.23e-03 bc=2.05e-02 brinkman=9.73e-01 vapour_potential=3.21e-03 kinematic=4.94e-07 laplace=1.91e-01 interface_shear=4.22e-04 energy_liquid=3.14e-02 theta_bc=6.43e-01 theta_floor=0.00e+00 mass_bal=1.10e-02 mass_bal_max=2.81e-01 growth_closure=4.50e-03 growth_closure_max=1.13e-01 film_um=3.45e+00 grad_norm=9.56e+00 causal_eps=1.00e-02 causal_min_weight=1.03e-01
+[2026-11-11 01:56:14,826][naviernet.training][INFO] - checkpoint written to /root/navier-net/outputs/ghost7-smoke/checkpoints/ckpt.pt (60 steps total)
+[2026-11-11 01:56:29,741][naviernet.training][INFO] - step    60 | lr=2.00e-03 | data=2.49e-04 vof=2.95e-02 div=5.23e-03 bc=1.27e-02 brinkman=8.34e-01 vapour_potential=4.31e-03 kinematic=5.13e-07 laplace=2.01e-01 interface_shear=4.10e-04 energy_liquid=8.81e-02 theta_bc=1.80e-01 theta_floor=0.00e+00 mass_bal=7.30e-03 mass_bal_max=2.13e-01 growth_closure=6.83e-03 growth_closure_max=1.30e-01 film_um=3.33e+00 grad_norm=1.69e+01 causal_eps=1.00e-02 causal_min_weight=9.37e-02
+[2026-11-11 01:56:29,844][naviernet.training][INFO] - checkpoint written to /root/navier-net/outputs/ghost7-smoke/checkpoints/ckpt.pt (60 steps total)
+[2026-11-11 01:56:39,444][__main__][INFO] - run_name=ghost7-smoke dataset=Series-1-w300 stage=evaluate
+[2026-11-11 01:56:39,445][__main__][INFO] - output dir: /root/navier-net/outputs/ghost7-smoke
+[2026-11-11 01:56:39,461][naviernet.pipeline][INFO] - === stage: evaluate ===
+[2026-11-11 01:56:46,190][naviernet.data.dataset][INFO] - ghost start: 10 ghost frames before frame 1, from t* = -3.333
+[2026-11-11 01:56:46,191][naviernet.data.dataset][INFO] - ghost start: the energy growth takes the seed to the first image in 3.560 t*, arriving at 0.97 times the rate the first two images show
+[2026-11-11 01:56:46,254][naviernet.training][INFO] - mirror symmetry on: root height set to the channel centreline y*=0.4860
+[2026-11-11 01:56:46,255][naviernet.training][INFO] - front geometry on: root (x*=0.7837, y*=0.4860), nose from x*=1.6545 at rate 0.565, w0=0.1629
+[2026-11-11 01:56:52,496][naviernet.training][INFO] - interface: the measured outline traced from the images
+[2026-11-11 01:56:54,289][naviernet.evaluation][INFO] - trajectory written to /root/navier-net/outputs/ghost7-smoke/trajectory.json
+[2026-11-11 01:56:55,881][naviernet.front_kinematics][INFO] - front-velocity report written to /root/navier-net/outputs/ghost7-smoke/front_velocity.json
+[2026-11-11 01:56:56,337][naviernet.evaluation][INFO] - IoU per frame: {-9: 1.0, -8: 1.0, -7: 1.0, -6: 1.0, -5: 1.0, -4: 1.0, -3: 1.0, -2: 1.0, -1: 1.0, 0: 1.0, 1: 0.981, 2: 0.982, 3: 0.986, 4: 0.987, 5: 0.987, 6: 0.992, 7: 0.992, 8: 0.99, 9: 0.989, 10: 0.991}
+[2026-11-11 01:56:56,338][naviernet.evaluation][INFO] - inferred nose speed: 113 mm/s
+[2026-11-11 01:56:56,342][naviernet.evaluation][INFO] - metrics written to /root/navier-net/outputs/ghost7-smoke/metrics.json
+[2026-11-11 01:59:55,686][naviernet.audit][INFO] - audit: outline=pass(0.981) nose=pass(0) outline_drop=pass(0) mirror=pass(0.0116) residuals=FAIL(1.63) flux=FAIL(0.209) heat=pass(0.166) liquid_gradient=pass(4) subcooling=pass(0) residuals_in_time=FAIL(3.46) flux_in_time=FAIL(0.69) jump_shape=FAIL(66.9) jump_pressure=FAIL(73.9)

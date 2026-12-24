@@ -1,0 +1,97 @@
+\subsection{Forecasting the outline from its history}
+\label{sec:forecast}
+
+The analysis so far used the outlines of all frames. A complementary question is how much of the motion of the bubble can be anticipated: given the outlines up to some frame, how well can the next frames be forecast? The answer measures how regular the motion is, it shows which part of the motion carries new information, and it is a blind test of the extrapolation, because the outline of a frame that is forecast enters only when the forecast is scored.
+
+\paragraph{Forecast rule.} The forecast uses the traced outlines only. Let $\vect{P}_j(k)$ be the position of station $j$ of the outline in frame $k$, at time $t_k=(k-1)\Delta t$ with $\Delta t=\SI{0.5}{\milli\second}$ (640 stations, \cref{sec:outline}). From the frames $1,\dots,k$, a cubic spline in time (with not-a-knot end conditions) is passed through the positions of each station, and its derivative at frame $k$ gives the station velocity $\dot{\vect{P}}_j(k)$. With three known frames this is the end slope of the parabola through them, and with more frames it is in effect a one-sided difference over the last five frames. The forecast $n$ frames ahead advances each station at this velocity,
+\begin{equation}
+\vect{P}_j^{\mathrm{fc}}(k+n)=\vect{P}_j(k)+n\,\Delta t\,\dot{\vect{P}}_j(k). \label{eq:forecast}
+\end{equation}
+No quantity in the rule is fitted to the frames that it forecasts, and no information from later frames enters it. It does contain one choice, the estimate of the velocity. Two alternatives were therefore computed as well. The simplest one repeats the last frame-to-frame displacement, $\vect{P}_j(k)-\vect{P}_j(k-1)$. The third lets the velocities keep changing as they did over the last three frames (a quadratic extrapolation). The spline rule is used in the figures, and the other two are reported for comparison.
+
+Each forecast is compared with the traced outline of the target frame by three measures: the overlap of the two shapes (intersection over union, evaluated on a grid of \SI{1}{\micro\metre}), the root-mean-square distance from the forecast stations to the nearest point of the measured curve (called the edge distance), and the error of the nose position (positive when the forecast nose is ahead of the measured one). Frame 11 needs special care. Its nose lies outside the image, and the nose cap of its traced outline is an extrapolation (\cref{sec:outline}). Frame 11 is therefore scored only upstream of $x=\SI{1624}{\micro\metre}$, on its body and neck, and no nose error is given for it.
+
+\paragraph{One frame ahead.} \Cref{fig:forecastone} shows the forecasts of frames 8, 9, 10 and 11, each made from the frames before it, and \cref{tab:forecastone} lists the eight cases with at least three known frames (targets in frames 4 to 11). In frames 4 to 10 the forecast overlaps the measured bubble by 0.97 to 0.99. Its edge distance is 1.0 to \SI{3.6}{\micro\metre} (mean \SI{1.9}{\micro\metre}, about one pixel), and its nose is within about \SI{10}{\micro\metre} of the measured nose. The mean nose error, \SI{5}{\micro\metre}, is 5\% of the distance the nose travels in one frame interval (86 to \SI{115}{\micro\metre}). For comparison, leaving the last frame unchanged gives an overlap of 0.78 to 0.82. The traced outlines themselves lie about \SI{1}{\micro\metre} from the points they were fitted to (\cref{sec:outline}), so an edge distance of \SI{1}{\micro\metre} is at the limit of the tracing. Repeating the last displacement is as good as the spline rule, and slightly better while the nose speed is steady.
+
+Frame 11 can be scored only on its body. There the forecast overlaps it by 0.965 with an edge distance of \SI{2.5}{\micro\metre}. This is somewhat worse than the same part of frames 4 to 10 (overlap 0.98 to 0.99, edge distance 0.9 to \SI{1.5}{\micro\metre}), because the neck narrows by \SI{25}{\micro\metre} between frames 10 and 11, after \SI{13}{\micro\metre} in the interval before, and no rule that continues the current motion can anticipate this.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{fig_forecast_one}
+\caption{Forecast one frame ahead (spline rule). Grey: outlines of the earlier frames, from which the forecast is made. Blue: traced outline of the frame being forecast (not used). Red dashed: forecast. Right: the nose region enlarged (the box in the left panel, \SI{80}{\micro\metre} square). Each left panel spans the channel width. In frame 11 the dotted vertical line marks the limit of the scored part, and the dotted part of the blue curve is not measured: the nose is outside the image.}
+\label{fig:forecastone}
+\end{figure}
+
+\begin{table}[!htbp]
+\centering
+\caption{Forecast one frame ahead: each frame forecast from the frames before it. Edge distance: root-mean-square distance of the forecast stations from the measured curve. Nose error: positive when the forecast nose is ahead. Frame 11 is scored upstream of $x=\SI{1624}{\micro\metre}$ only (n.a.: its nose is outside the image).}
+\label{tab:forecastone}
+\small
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Frame forecast & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 \\
+\midrule
+Overlap, spline rule & 0.975 & 0.983 & 0.985 & 0.981 & 0.993 & 0.971 & 0.988 & 0.965 \\
+Edge distance (\si{\micro\metre}) & 2.7 & 2.0 & 1.5 & 1.8 & 1.0 & 3.6 & 1.1 & 2.5 \\
+Nose error (\si{\micro\metre}) & $+9$ & $-6$ & $+3$ & $-4$ & $+1$ & $-10$ & $-2$ & n.a. \\
+\midrule
+Overlap, last displacement repeated & 0.985 & 0.995 & 0.991 & 0.989 & 0.987 & 0.972 & 0.977 & 0.962 \\
+Overlap, last frame kept & 0.802 & 0.809 & 0.820 & 0.817 & 0.809 & 0.794 & 0.778 & 0.836 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Several frames ahead.} \Cref{fig:forecastthree} shows the forecasts of frames 8, 9 and 10 made from frames 1 to 7 alone, and \cref{fig:forecastsix} the corresponding forecasts from frame 6 and from frame 8. \Cref{tab:forecastmulti} and \cref{fig:forecastaccuracy} collect all starting frames from 3 to 10. The accuracy decreases with the number of frames ahead. Over the targets in frames 4 to 10 (seven, six and five cases, which share frames and are not independent) the mean overlap is 0.98, 0.96 and 0.94 at one, two and three frames ahead (lowest value 0.905), the mean edge distance is 1.9, 4.8 and \SI{7.4}{\micro\metre}, and the mean absolute nose error is 5, 14 and \SI{22}{\micro\metre}. The three forecasts of frame 11 are scored on its body only and are not included in these means. Repeating the last displacement gives mean overlaps of 0.985, 0.965 and 0.946, slightly better than the spline rule, which amplifies small errors of the traced positions. The quadratic rule gives 0.98, 0.95 and 0.91.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{fig_forecast_three_from7}
+\caption{Forecast one, two and three frames ahead from frame 7 (frames 1 to 7 known). Colours and enlargements as in \cref{fig:forecastone}.}
+\label{fig:forecastthree}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{fig_forecast_three_from68}
+\caption{Forecast one, two and three frames ahead from frame 6 (left) and from frame 8 (right). Colours and dotted lines as in \cref{fig:forecastone}.}
+\label{fig:forecastsix}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{fig_forecast_accuracy}
+\caption{Accuracy of the forecast (spline rule) against the number of frames ahead, for all starting frames from 3 to 10. Circles are offset horizontally in order of the starting frame. Grey circles: forecasts of frame 11, scored on its body only. Bars and numbers: means over the targets in frames 4 to 10.}
+\label{fig:forecastaccuracy}
+\end{figure}
+
+\begin{table}[!htbp]
+\centering
+\caption{Forecast several frames ahead (spline rule): overlap with the measured bubble and, in brackets, the error of the nose position in \si{\micro\metre} (negative: the forecast nose is behind the measured one). Entries marked with a dagger are forecasts of frame 11, scored on its body only. The last two rows give the mean overlap over the targets in frames 4 to 10 for the spline rule and for the rule that repeats the last displacement.}
+\label{tab:forecastmulti}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Last known frame & 1 frame ahead & 2 frames ahead & 3 frames ahead \\
+\midrule
+3 & 0.975 ($+9$) & 0.952 ($+18$) & 0.923 ($+27$) \\
+4 & 0.983 ($-6$) & 0.973 ($-12$) & 0.954 ($-21$) \\
+5 & 0.985 ($+3$) & 0.977 ($+2$) & 0.969 ($-2$) \\
+6 & 0.981 ($-4$) & 0.953 ($-12$) & 0.905 ($-30$) \\
+7 & 0.993 ($+1$) & 0.969 ($-10$) & 0.925 ($-31$) \\
+8 & 0.971 ($-10$) & 0.925 ($-32$) & 0.909$^\dagger$ \\
+9 & 0.988 ($-2$) & 0.947$^\dagger$ & \\
+10 & 0.965$^\dagger$ & & \\
+\midrule
+Mean, spline rule & 0.982 & 0.958 & 0.935 \\
+Mean, last displacement & 0.985 & 0.965 & 0.946 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{What the forecast error shows.} The error has two sources. For the early starting frames it is the error of the velocity estimate. The forecast from frame 3 runs ahead of the measured nose by 9, 18 and \SI{27}{\micro\metre}, and the forecast from frame 4 falls behind by 6, 12 and \SI{21}{\micro\metre}. Both errors grow in proportion to the number of frames ahead, as the error of a constant velocity does: the spline gives nose speeds of 191 and \SI{161}{\milli\metre\per\second} at frames 3 and 4, where the adjacent intervals give 173 to \SI{179}{\milli\metre\per\second}. The rule that repeats the last displacement does not make this error (its nose error from these two frames stays below \SI{10}{\micro\metre}).
+
+In the forecasts that start from frames 6, 7 and 8 the error is systematic, and it appears with all three rules. The forecast nose falls behind the measured one, by 30 and \SI{31}{\micro\metre} after three frames from frames 6 and 7 and by \SI{32}{\micro\metre} after two frames from frame 8, and the forecast body is slightly too wide. Both are the trace of the same process: the nose accelerates (from \SI{172}{\milli\metre\per\second} between frames 5 and 6 to \SI{229}{\milli\metre\per\second} between frames 9 and 10) and the body thins faster, and a rule that carries the current velocities forward anticipates neither. Carrying the acceleration forward as well, as the quadratic rule does, removes part of the lag in this stage (from 31 to \SI{21}{\micro\metre} three frames ahead of frame 7) but not all of it, because the acceleration itself increases. (The forecast from frame 5 stays within \SI{3}{\micro\metre} of the measured nose over three frames, but partly by cancellation: its starting speed is about \SI{5}{\milli\metre\per\second} too high, which offsets most of what the nose gains by accelerating between frames 5 and 8.)
+
+This connects the forecast to the mechanism of \cref{sec:backflow}. Over one frame interval the motion of the outline is regular enough to be extrapolated with a root-mean-square error of about one pixel. The forecast keeps the nose speed and the rate of thinning of the body, and with them the vapour transfer rate at the head, at their values in the last known frame. In the event that transfer rate doubles between frames 6 and 10 (\cref{fig:threshold}a), and the late forecast error is the trace of this rise. In the forecast from frame 6, for example, the enclosed area is right to within 1\% after three frames while the nose is \SI{30}{\micro\metre} behind and the body too wide: the vapour is there, but not yet in the head. What a continuation of the outline does not supply is the growing transfer of vapour from the body into the head ahead of pinch-off. A reliable forecast over several frames in this stage would need a model of that transfer. The extrapolation rules tested here do not provide it.
+
+Finally, a remark on what this forecast is not. It is a kinematic continuation of the measured outline and does not use the reconstructed fields. They could not improve it: in the present model the outline is prescribed at every instant and the fields are computed from it, so they hold no independent information about its future. A forecast from the physics would require a forward model in which the outline is an unknown that moves under the pressure, the capillary forces and the evaporation that the model computes. The present model is not of this kind.

@@ -1,0 +1,79 @@
+{
+ "v": 5,
+ "attachments": {},
+ "cover": "cover",
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-20T23:48:17Z"
+ },
+ "designSystems": [],
+ "faces": {
+  "inter": {
+   "family": "Inter",
+   "href": "https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap"
+  },
+  "space-grotesk": {
+   "family": "Space Grotesk",
+   "href": "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&display=swap"
+  },
+  "stix-two-text": {
+   "family": "STIX Two Text",
+   "href": "https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,600&display=swap"
+  }
+ },
+ "format": {
+  "shared": [
+   "project/deck.css"
+  ],
+  "v": 1
+ },
+ "lists": "css",
+ "order": [
+  "cover",
+  "why-short",
+  "pb-data",
+  "pb-system",
+  "me-pinn",
+  "me-builtin",
+  "me-loop",
+  "re-fields",
+  "re-statement",
+  "re-mass",
+  "re-critical",
+  "re-trust",
+  "mo-model",
+  "mo-pinch",
+  "cl-conclusions"
+ ],
+ "sections": {
+  "intro": {
+   "description": "The title of the paper.",
+   "start": "cover"
+  },
+  "why": {
+   "description": "Why the liquid beside a confined bubble matters, and the open question.",
+   "start": "why-short"
+  },
+  "problem": {
+   "description": "The experiment, what was measured, and the exact problem that was solved.",
+   "start": "pb-data"
+  },
+  "method": {
+   "description": "The neural network, the key decision, and the closed loop on the shape.",
+   "start": "me-pinn"
+  },
+  "results": {
+   "description": "The reconstructed fields, the flow reversal, its criterion, and the checks.",
+   "start": "re-fields"
+  },
+  "model": {
+   "description": "The control-volume model of the flow reversal and its reading as the start of pinch-off.",
+   "start": "mo-model"
+  },
+  "close": {
+   "description": "Conclusions.",
+   "start": "cl-conclusions"
+  }
+ },
+ "title": "Hidden flow reversal around a growing confined bubble (short version)"
+}

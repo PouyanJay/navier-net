@@ -1,0 +1,14 @@
+- stage=evaluate
+- dataset=Series-1
+- run_name=film-t0-smoke
+- model=stage_b
+- model.hidden=64
+- model.layers=4
+- model.fourier_feats=48
+- model.front_geometry=true
+- model.sharp_interface=true
+- model.liquid_film=true
+- training=stage_b
+- training.steps=600
+- training.stage_b_warmup_steps=100
+- training.holdout_frame=-1

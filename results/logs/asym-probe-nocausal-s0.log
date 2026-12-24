@@ -1,0 +1,17 @@
+[2026-10-14 19:10:34,363][naviernet.cli][INFO] - run_name=asym-probe-nocausal-s0 dataset=Series-1 stage=train
+[2026-10-14 19:10:34,364][naviernet.cli][INFO] - output dir: ./outputs/asym-probe-nocausal-s0
+[2026-10-14 19:10:34,366][naviernet.pipeline][INFO] - === stage: train ===
+[2026-10-14 19:10:34,396][naviernet.training][INFO] - front geometry on: root (x*=0.7493, y*=0.4877), nose from x*=2.5912 at rate 0.860, w0=0.4550
+[2026-10-14 19:10:34,791][naviernet.training][INFO] - root supervision on: 9 frames [1, 2, 3, 4, 5, 6, 7, 8, 9], bluntness targets 0.638 -> 0.872, 48 cap samples
+[2026-10-14 19:10:34,791][naviernet.training][INFO] - training steps 1-3000 on cpu
+[2026-10-14 19:10:35,174][naviernet.training][INFO] - step     1 | lr=2.00e-03 | data=1.78e-01 vof=5.38e-01 div=3.66e-03 src=2.04e-04 bc=2.86e-02 darcy=4.19e-04 kinematic=3.54e-02 laplace=4.12e+00 energy=1.44e+00 evap=1.40e+00 root_sdf=1.44e-01 root_blunt=6.67e-03
+[2026-10-14 19:13:23,099][naviernet.training][INFO] - step   500 | lr=2.00e-03 | data=3.13e-03 vof=4.76e-03 div=2.71e-03 src=3.71e-02 bc=7.64e-04 darcy=3.20e-03 kinematic=2.56e-04 laplace=4.74e+00 energy=1.13e+00 evap=8.22e-01 root_sdf=1.76e-03 root_blunt=1.14e-04
+[2026-10-14 19:15:58,820][naviernet.training][INFO] - step  1000 | lr=1.00e-03 | data=1.33e-03 vof=3.52e-03 div=9.41e-04 src=2.76e-02 bc=5.58e-04 darcy=5.26e-03 kinematic=8.58e-05 laplace=4.78e+00 energy=1.13e+00 evap=7.97e-01 root_sdf=1.14e-03 root_blunt=6.49e-05
+[2026-10-14 19:18:30,798][naviernet.training][INFO] - step  1500 | rebalanced weights: data=10 vof=2.05 div=1.64 src=0.1 bc=5.55 darcy=2.4 kinematic=53.3 laplace=1 energy=0.526 evap=1
+[2026-10-14 19:18:30,962][naviernet.training][INFO] - step  1500 | lr=1.00e-03 | data=1.03e-03 vof=2.79e-03 div=8.98e-04 src=2.51e-02 bc=5.16e-04 darcy=6.45e-03 kinematic=5.08e-05 laplace=4.79e+00 energy=1.25e+00 evap=8.80e-01 root_sdf=1.10e-03 root_blunt=6.06e-05
+[2026-10-14 19:18:31,093][naviernet.training][INFO] - step  1501 | Stage-B physics engaged (darcy, kinematic, laplace, energy, evap)
+[2026-10-14 19:21:00,160][naviernet.training][INFO] - step  2000 | lr=5.00e-04 | data=1.39e-03 vof=8.95e-03 div=8.29e-03 src=1.90e-02 bc=9.81e-04 darcy=3.70e-02 kinematic=2.28e-04 laplace=2.13e-01 energy=3.34e-01 evap=4.35e-02 root_sdf=2.08e-03 root_blunt=1.03e-04
+[2026-10-14 19:23:28,516][naviernet.training][INFO] - step  2500 | lr=2.50e-04 | data=1.33e-03 vof=7.03e-03 div=6.57e-03 src=1.41e-02 bc=1.00e-03 darcy=4.51e-02 kinematic=2.17e-04 laplace=1.99e-01 energy=2.10e-01 evap=1.07e-02 root_sdf=2.08e-03 root_blunt=1.07e-04
+[2026-10-14 19:25:57,799][naviernet.training][INFO] - step  3000 | rebalanced weights: data=10 vof=4.18 div=2.56 src=0.1 bc=13.6 darcy=1.1 kinematic=49.6 laplace=1 energy=1.28 evap=1
+[2026-10-14 19:25:57,969][naviernet.training][INFO] - step  3000 | lr=2.50e-04 | data=1.41e-03 vof=5.05e-03 div=3.38e-03 src=1.11e-02 bc=5.94e-04 darcy=3.53e-02 kinematic=1.35e-04 laplace=1.89e-01 energy=1.69e-01 evap=3.79e-03 root_sdf=2.14e-03 root_blunt=1.08e-04
+[2026-10-14 19:25:57,990][naviernet.training][INFO] - checkpoint written to ./outputs/asym-probe-nocausal-s0/checkpoints/ckpt.pt (3000 steps total)

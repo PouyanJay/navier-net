@@ -1,0 +1,12 @@
+- paths.root=/root/navier-net
+- dataset=Series-1-w300
+- experiment=trusted_w300
+- model=trusted
+- training=trusted
+- run_name=trust-wpf9-s0
+- training.seed=0
+- training.device=cuda
+- training.checkpoint_every=1000
+- training.weights.energy_liquid=10.0
+- training.weights.brinkman=5.0
+- stage=evaluate

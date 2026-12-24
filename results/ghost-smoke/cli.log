@@ -1,0 +1,51 @@
+[2026-11-06 02:03:22,262][naviernet.cli][INFO] - run_name=ghost-smoke dataset=Series-1-w300 stage=train
+[2026-11-06 02:03:22,262][naviernet.cli][INFO] - output dir: ./outputs/ghost-smoke
+[2026-11-06 02:03:22,266][naviernet.pipeline][INFO] - === stage: train ===
+[2026-11-06 02:03:22,467][naviernet.data.dataset][INFO] - ghost start: 12 ghost frames before frame 1, from t* = -4.000
+[2026-11-06 02:03:22,521][naviernet.training][INFO] - mirror symmetry on: root height set to the channel centreline y*=0.4860
+[2026-11-06 02:03:22,521][naviernet.training][INFO] - front geometry on: root (x*=0.7837, y*=0.4860), nose from x*=1.5590 at rate 0.522, w0=0.1629
+[2026-11-06 02:03:23,265][naviernet.training][INFO] - front velocity on: 20 frame pairs [(-11, -10), (-10, -9), (-9, -8), (-8, -7), (-7, -6), (-6, -5), (-5, -4), (-4, -3), (-3, -2), (-2, -1), (-1, 0), (0, 1), (1, 2), (2, 3), (3, 4), (4, 5), (5, 6), (6, 7), (7, 8), (8, 9)], v_ref=0.5225, 16 body / 4 cap bins at 4 samples each, blur 1.5 px
+[2026-11-06 02:03:23,265][naviernet.training][INFO] - front velocity: no target from frames [9] (held out of supervision, or across an excluded frame)
+[2026-11-06 02:03:23,271][naviernet.training][INFO] - root supervision on: 21 frames [-11, -10, -9, -8, -7, -6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9], bluntness targets 0.556 -> 0.875, 48 cap samples
+[2026-11-06 02:03:23,332][naviernet.training][INFO] - energy budget of the measured growth: latent_power_mW_mean=2.67 latent_power_mW_max=4.03 footprint_power_mW_mean=3.97 wet_fraction_estimate=0.721
+[2026-11-06 02:03:23,333][naviernet.training][INFO] - pressure and temperature nets held at their initialisation through the warm-up
+[2026-11-06 02:03:23,333][naviernet.training][INFO] - training steps 1-40 on cpu
+[2026-11-06 02:03:24,243][naviernet.training][INFO] - step     1 | lr=2.00e-03 | data=8.43e-02 vof=4.87e-02 div=2.37e-03 bc=4.63e-01 brinkman=8.90e-04 vapour_potential=5.31e-05 kinematic=1.29e-02 laplace=4.79e+00 interface_shear=1.23e-08 energy_liquid=2.61e-02 theta_bc=9.24e-01 fv_normal=2.15e-01 fv_apex=1.88e-01 root_sdf=2.16e-02 root_blunt=6.73e-02 mass_bal=1.16e+00 mass_bal_max=1.20e+00 film_um=2.00e+00 grad_norm=2.33e+01 causal_eps=1.00e-02 causal_min_weight=9.92e-01
+[2026-11-06 02:03:28,119][naviernet.training][INFO] - step    10 | lr=2.00e-03 | data=6.74e-02 vof=2.18e-02 div=1.49e-01 bc=7.82e-02 brinkman=6.09e-02 vapour_potential=6.48e-03 kinematic=6.80e-03 laplace=4.60e+00 interface_shear=1.48e-06 energy_liquid=2.58e-02 theta_bc=1.03e+00 fv_normal=1.19e-01 fv_apex=8.98e-02 root_sdf=2.02e-02 root_blunt=4.19e-02 mass_bal=1.26e-01 mass_bal_max=8.67e-01 film_um=2.00e+00 grad_norm=8.83e+00 causal_eps=1.00e-02 causal_min_weight=9.75e-01
+[2026-11-06 02:03:32,400][naviernet.training][INFO] - step    20 | lr=2.00e-03 | data=3.95e-02 vof=5.96e-02 div=8.89e-02 bc=4.19e-02 brinkman=3.09e-02 vapour_potential=2.75e-02 kinematic=1.36e-02 laplace=4.31e+00 interface_shear=3.12e-06 energy_liquid=2.01e-02 theta_bc=1.01e+00 fv_normal=1.81e-02 fv_apex=1.08e-02 root_sdf=2.64e-02 root_blunt=1.83e-02 mass_bal=6.73e-02 mass_bal_max=6.24e-01 film_um=2.00e+00 grad_norm=4.01e+00 causal_eps=1.00e-02 causal_min_weight=9.77e-01
+[2026-11-06 02:03:32,544][naviernet.models.potential_flow][WARNING] - the liquid's potential flow misses the front's speed by 7.8% rms of its largest; the outline may neck too thinly for model.exact_continuity's sources
+[2026-11-06 02:03:32,544][naviernet.models.potential_flow][WARNING] - the liquid's potential flow misses the front's speed by 6.9% rms of its largest; the outline may neck too thinly for model.exact_continuity's sources
+[2026-11-06 02:03:32,544][naviernet.models.potential_flow][WARNING] - the liquid's potential flow misses the front's speed by 6.1% rms of its largest; the outline may neck too thinly for model.exact_continuity's sources
+[2026-11-06 02:03:32,803][naviernet.models.potential_flow][WARNING] - the liquid's potential flow misses the front's speed by 7.8% rms of its largest; the outline may neck too thinly for model.exact_continuity's sources
+[2026-11-06 02:03:32,803][naviernet.models.potential_flow][WARNING] - the liquid's potential flow misses the front's speed by 6.9% rms of its largest; the outline may neck too thinly for model.exact_continuity's sources
+[2026-11-06 02:03:32,803][naviernet.models.potential_flow][WARNING] - the liquid's potential flow misses the front's speed by 6.1% rms of its largest; the outline may neck too thinly for model.exact_continuity's sources
+[2026-11-06 02:03:32,931][naviernet.models.potential_flow][WARNING] - the liquid's potential flow misses the front's speed by 7.8% rms of its largest; the outline may neck too thinly for model.exact_continuity's sources
+[2026-11-06 02:03:32,931][naviernet.models.potential_flow][WARNING] - the liquid's potential flow misses the front's speed by 6.9% rms of its largest; the outline may neck too thinly for model.exact_continuity's sources
+[2026-11-06 02:03:32,931][naviernet.models.potential_flow][WARNING] - the liquid's potential flow misses the front's speed by 6.1% rms of its largest; the outline may neck too thinly for model.exact_continuity's sources
+[2026-11-06 02:03:33,149][naviernet.models.potential_flow][WARNING] - the liquid's potential flow misses the front's speed by 8.2% rms of its largest; the outline may neck too thinly for model.exact_continuity's sources
+[2026-11-06 02:03:33,149][naviernet.models.potential_flow][WARNING] - the liquid's potential flow misses the front's speed by 7.6% rms of its largest; the outline may neck too thinly for model.exact_continuity's sources
+[2026-11-06 02:03:33,149][naviernet.models.potential_flow][WARNING] - the liquid's potential flow misses the front's speed by 6.9% rms of its largest; the outline may neck too thinly for model.exact_continuity's sources
+[2026-11-06 02:03:33,149][naviernet.models.potential_flow][WARNING] - the liquid's potential flow misses the front's speed by 6.7% rms of its largest; the outline may neck too thinly for model.exact_continuity's sources
+[2026-11-06 02:03:33,149][naviernet.models.potential_flow][WARNING] - the liquid's potential flow misses the front's speed by 6.3% rms of its largest; the outline may neck too thinly for model.exact_continuity's sources
+[2026-11-06 02:03:33,149][naviernet.models.potential_flow][WARNING] - the liquid's potential flow misses the front's speed by 5.3% rms of its largest; the outline may neck too thinly for model.exact_continuity's sources
+[2026-11-06 02:03:33,596][naviernet.training][INFO] - warm-up fit recorded: IoU mean 0.786, min 0.723
+[2026-11-06 02:03:33,596][naviernet.training][INFO] - interface: the measured outline traced from the images
+[2026-11-06 02:03:33,596][naviernet.training][INFO] - geometry frozen at the warm-up's fit: the physics stage trains the fields
+[2026-11-06 02:03:33,596][naviernet.training][INFO] - physics-stage weights: vof 0.0, div 1.0, bc 50.0
+[2026-11-06 02:03:33,596][naviernet.training][INFO] - step    21 | Stage-B physics engaged (brinkman, vapour_potential, kinematic, laplace, interface_shear, energy_liquid, theta_bc)
+[2026-11-06 02:03:57,865][naviernet.training][INFO] - step    30 | lr=2.00e-03 | data=2.49e-04 vof=7.45e-02 div=2.08e-02 bc=1.11e-01 brinkman=1.79e+00 vapour_potential=1.30e-02 kinematic=8.03e-07 laplace=2.43e+00 interface_shear=7.48e-04 energy_liquid=2.48e-02 theta_bc=5.63e-01 mass_bal=1.87e-02 mass_bal_max=4.96e-01 growth_closure=4.85e-02 growth_closure_max=5.48e-01 film_um=2.01e+00 grad_norm=3.26e+01 causal_eps=1.00e-02 causal_min_weight=1.52e-01
+[2026-11-06 02:04:23,011][naviernet.training][INFO] - step    40 | lr=2.00e-03 | data=2.33e-04 vof=8.36e-02 div=1.92e-02 bc=7.77e-02 brinkman=2.74e+00 vapour_potential=1.14e-02 kinematic=8.49e-07 laplace=7.67e-01 interface_shear=8.57e-04 energy_liquid=3.16e-02 theta_bc=5.50e-01 mass_bal=1.78e-02 mass_bal_max=7.58e-01 growth_closure=4.57e-02 growth_closure_max=5.36e-01 film_um=1.98e+00 grad_norm=1.87e+01 causal_eps=1.00e-02 causal_min_weight=7.27e-02
+[2026-11-06 02:04:23,027][naviernet.training][INFO] - checkpoint written to ./outputs/ghost-smoke/checkpoints/ckpt.pt (40 steps total)
+[2026-11-06 02:04:24,735][naviernet.cli][INFO] - run_name=ghost-smoke dataset=Series-1-w300 stage=evaluate
+[2026-11-06 02:04:24,736][naviernet.cli][INFO] - output dir: ./outputs/ghost-smoke
+[2026-11-06 02:04:24,739][naviernet.pipeline][INFO] - === stage: evaluate ===
+[2026-11-06 02:04:24,918][naviernet.data.dataset][INFO] - ghost start: 12 ghost frames before frame 1, from t* = -4.000
+[2026-11-06 02:04:24,942][naviernet.training][INFO] - mirror symmetry on: root height set to the channel centreline y*=0.4860
+[2026-11-06 02:04:24,942][naviernet.training][INFO] - front geometry on: root (x*=0.7837, y*=0.4860), nose from x*=1.5590 at rate 0.522, w0=0.1629
+[2026-11-06 02:04:24,955][naviernet.training][INFO] - interface: the measured outline traced from the images
+[2026-11-06 02:04:25,660][naviernet.evaluation][INFO] - trajectory written to ./outputs/ghost-smoke/trajectory.json
+[2026-11-06 02:04:26,335][naviernet.front_kinematics][INFO] - front-velocity report written to ./outputs/ghost-smoke/front_velocity.json
+[2026-11-06 02:04:26,450][naviernet.evaluation][INFO] - IoU per frame: {-11: 1.0, -10: 1.0, -9: 1.0, -8: 1.0, -7: 1.0, -6: 1.0, -5: 1.0, -4: 1.0, -3: 1.0, -2: 1.0, -1: 1.0, 0: 1.0, 1: 0.981, 2: 0.982, 3: 0.986, 4: 0.987, 5: 0.987, 6: 0.992, 7: 0.992, 8: 0.99, 9: 0.989, 10: 0.991}
+[2026-11-06 02:04:26,450][naviernet.evaluation][INFO] - inferred nose speed: 104 mm/s
+[2026-11-06 02:04:26,451][naviernet.evaluation][INFO] - metrics written to ./outputs/ghost-smoke/metrics.json
+[2026-11-06 02:04:40,429][naviernet.audit][INFO] - audit: outline=pass(0.981) nose=pass(0) outline_drop=pass(-0.166) mirror=pass(0.0159) residuals=FAIL(1.45) flux=FAIL(0.314) heat=FAIL(0.71) residuals_in_time=FAIL(1.69) flux_in_time=FAIL(0.889) jump_shape=FAIL(184) jump_pressure=FAIL(111)

@@ -1,0 +1,34 @@
+✓ Initialized. View run at 
+https://modal.com/apps/jahangiri-pouyan/main/ap-4f2lVzFQtVtapGSNr941eE
+✓ Created objects.
+├── ✓ Uploaded 
+│   ./scripts/modal_bench.py
+├── ✓ Uploaded 
+│   ./data/processed/Series-1-w300/ten
+│   sors.npz
+├── ✓ Uploaded ./configs
+├── ✓ Uploaded ./src
+├── ✓ Created Function time_steps.
+└── ✓ Created Function bench.
+GPU: NVIDIA A10
+[2026-10-15 21:29:25,801][__main__][INFO] - run_name=trust-wpf-timing dataset=Series-1-w300 stage=train
+[2026-10-15 21:29:26,074][__main__][INFO] - output dir: /root/navier-net/outputs/trust-wpf-timing
+[2026-10-15 21:29:26,086][naviernet.pipeline][INFO] - === stage: train ===
+[2026-10-15 21:29:26,249][naviernet.training][INFO] - front geometry on: root (x*=0.7725, y*=0.5028), nose from x*=2.6713 at rate 0.887, w0=0.4691
+[2026-10-15 21:29:27,984][naviernet.training][INFO] - root supervision on: 9 frames [1, 2, 3, 4, 5, 6, 7, 8, 9], bluntness targets 0.637 -> 0.872, 48 cap samples
+[2026-10-15 21:29:28,003][naviernet.training][INFO] - background flux by energy balance: latent_power_mW_mean=3.08 latent_power_mW_max=3.84 cavity_power_mW=0.628 heated_footprint_mm2=0.517 q_wall_estimate_W_cm2=0.475
+[2026-10-15 21:29:29,012][naviernet.training][INFO] - resuming from /root/navier-net/outputs/trust-wpf-timing/checkpoints/ckpt.pt at step 60
+[2026-10-15 21:29:29,013][naviernet.training][INFO] - training steps 61-120 on cuda
+[2026-10-15 21:29:31,413][naviernet.training][INFO] - step    61 | lr=2.00e-03 | data=5.44e-02 vof=1.20e-01 div=7.34e-04 bc=2.09e-02 brinkman=8.91e-04 vapour_potential=1.53e-04 kinematic=1.45e-02 laplace=2.65e-01 energy_liquid=1.17e-02 theta_bc=5.44e-01 root_sdf=2.96e-02 root_blunt=1.42e-02 mass_bal=1.03e-02 mass_bal_max=1.93e-01 causal_eps=1.00e-02 causal_min_weight=9.25e-01
+[2026-10-15 21:29:52,119][naviernet.training][INFO] - step    80 | rebalanced weights: data=10 vof=2.83 div=379 bc=7.83 brinkman=222 vapour_potential=1e+03 kinematic=56 laplace=1 energy_liquid=7.08 theta_bc=3.28
+[2026-10-15 21:29:53,149][naviernet.training][INFO] - step    80 | lr=2.00e-03 | data=8.19e-02 vof=8.51e-02 div=1.51e-04 bc=2.01e-02 brinkman=4.18e-04 vapour_potential=2.20e-05 kinematic=4.89e-03 laplace=2.56e-01 energy_liquid=7.04e-03 theta_bc=5.61e-01 root_sdf=2.60e-02 root_blunt=1.46e-02 mass_bal=1.25e-02 mass_bal_max=2.60e-01 causal_eps=1.00e-02 causal_min_weight=9.32e-01
+[2026-10-15 21:30:14,854][naviernet.training][INFO] - step   100 | rebalanced weights: data=10 vof=11.4 div=1e+03 bc=10.6 brinkman=383 vapour_potential=1e+03 kinematic=134 laplace=1 energy_liquid=6.59 theta_bc=2.54
+[2026-10-15 21:30:15,873][naviernet.training][INFO] - step   100 | lr=2.00e-03 | data=1.01e-01 vof=2.41e-02 div=3.78e-05 bc=1.62e-02 brinkman=2.67e-04 vapour_potential=6.86e-06 kinematic=2.21e-03 laplace=2.49e-01 energy_liquid=9.14e-03 theta_bc=6.35e-01 root_sdf=2.14e-02 root_blunt=1.16e-02 mass_bal=4.33e-02 mass_bal_max=3.10e-01 causal_eps=1.00e-02 causal_min_weight=9.28e-01
+[2026-10-15 21:30:37,607][naviernet.training][INFO] - step   120 | rebalanced weights: data=10 vof=16.4 div=1e+03 bc=14.1 brinkman=440 vapour_potential=1e+03 kinematic=169 laplace=1 energy_liquid=18.2 theta_bc=3.71
+[2026-10-15 21:30:38,630][naviernet.training][INFO] - step   120 | lr=2.00e-03 | data=1.34e-01 vof=4.76e-03 div=1.25e-05 bc=1.33e-02 brinkman=1.39e-04 vapour_potential=5.01e-06 kinematic=6.14e-04 laplace=2.99e-01 energy_liquid=2.06e-03 theta_bc=5.52e-01 root_sdf=6.40e-03 root_blunt=4.94e-03 mass_bal=1.15e-01 mass_bal_max=4.29e-01 causal_eps=1.00e-02 causal_min_weight=9.71e-01
+[2026-10-15 21:30:38,688][naviernet.training][INFO] - checkpoint written to /root/navier-net/outputs/trust-wpf-timing/checkpoints/ckpt.pt (120 steps total)
+per step: 1.28 s -> 12000 steps in about 257 min
+Stopping app - local entrypoint completed.
+about 1.28 s per step including start-up
+✓ App completed. View run at 
+https://modal.com/apps/jahangiri-pouyan/main/ap-4f2lVzFQtVtapGSNr941eE

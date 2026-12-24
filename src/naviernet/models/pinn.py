@@ -22,15 +22,18 @@ import torch.nn as nn
 from torch.func import functional_call
 
 from naviernet.models.attention import SelfAdaptiveWeights
+from naviernet.models.depth_curve import DepthRootCurve
 from naviernet.models.film import LiquidFilm
 from naviernet.models.geometry import (
     GeometricInterface,
     GeometryContext,
     GeometryPriors,
 )
+from naviernet.models.inflow import InflowCurve
 from naviernet.models.layers import AdaptiveTanh, FourierFeatures, inverse_softplus, logit
 from naviernet.models.measured_outline import MeasuredInterface
 from naviernet.models.potential_flow import (
+    CACHE_SIZE,
     INLET_X,
     Channel,
     FieldCache,
@@ -75,6 +78,23 @@ STREAM_PREFIX = "stream_net."
 # is the difference of two solves. On exact4-s0's frame-9 gap the inertia it
 # gives agrees to 0.1% for steps from 3e-4 to 1e-2.
 RATE_STEP = 1e-3
+
+
+# Points whose thermal source is summed over their instant's front at once.
+SOURCE_CHUNK = 32768
+
+# Instants the rate's stencil reaches from one instant: itself and a step
+# either side (two steps to one side at the window's ends, a handful).
+RATE_STENCIL = 3
+
+
+def _field_cache_size(cfg) -> int:
+    """How many instants' solved potentials the model keeps: the fixed
+    quadratures alone when every step draws fresh instants, and under
+    ``training.instant_grid`` every grid instant with its rate stencil, so
+    each is solved once in the run."""
+    grid = int(getattr(cfg.training, "instant_grid", 0) or 0)
+    return CACHE_SIZE + RATE_STENCIL * (grid + 1) if grid > 0 else CACHE_SIZE
 
 
 def _shifted(velocity, base: torch.Tensor, shift: float):
@@ -254,6 +274,7 @@ class BubblePINN(nn.Module):
         # Last of all, for the same reason: its stream-function net draws from
         # the RNG only when the flag is on.
         self._init_exact_continuity(cfg)
+        self._init_depth_drain(cfg)
 
     def _validate_sharp_interface(self, cfg, names: list[str]) -> None:
         """Reject a sharp-interface composition that cannot work, before any net
@@ -274,6 +295,57 @@ class BubblePINN(nn.Module):
                 "it requires the 'p' field in model.fields (the Stage-B field set); "
                 f"this model has {names}."
             )
+
+    def _init_depth_drain(self, cfg) -> None:
+        """The depth's share of the edge rule (``model.depth_drain``, see
+        :mod:`naviernet.physics.depth_drain`): the root's law, the shape
+        tolerance, the drain's price and its easing, in the run's units."""
+        model = cfg.model
+        self.depth_drain = bool(getattr(model, "depth_drain", False))
+        self.depth_root: DepthRootCurve | None = None
+        if not self.depth_drain:
+            return
+        if not self.sharp_interface:
+            raise ValueError(
+                "model.depth_drain splits the mismatch of the edge's pressure step, so "
+                "it needs model.sharp_interface=true"
+            )
+        if str(getattr(model, "laplace_condition", "pointwise")) != "pointwise":
+            raise ValueError(
+                "model.depth_drain rebuilds the bubble from the pressure step at every "
+                "point of the edge, so it needs model.laplace_condition=pointwise"
+            )
+        if str(getattr(model, "laplace_weighting", "samples")) != "length":
+            raise ValueError(
+                "model.depth_drain measures the drain and the rebuilt edge by length of "
+                "edge, so the edge rule must too: it needs model.laplace_weighting=length"
+            )
+        tolerance_um = float(model.depth_drain_tolerance_um)
+        if not tolerance_um > 0.0:
+            raise ValueError(
+                f"model.depth_drain_tolerance_um must be positive, got {tolerance_um}"
+            )
+        price_Pa = float(model.depth_drain_price_Pa)
+        if price_Pa < 0.0:
+            raise ValueError(
+                "model.depth_drain_price_Pa is what a drain costs on top of the plain "
+                f"rule, so it cannot be negative; got {price_Pa}"
+            )
+        ease = float(getattr(model, "depth_drain_ease", 0.0))
+        if ease < 0.0:
+            raise ValueError(
+                "model.depth_drain_ease divides the drain's price where the outline "
+                f"forces the liquid to turn around, so it cannot be negative; got {ease}"
+            )
+        length_um = float(cfg.scales.L_ref_um)
+        pressure_Pa = float(cfg.fluid.rho_l) * float(cfg.scales.U_ref) ** 2
+        self.depth_drain_tolerance = tolerance_um / length_um
+        self.depth_drain_price = price_Pa / pressure_Pa
+        self.depth_drain_ease = ease
+        self.depth_drain_channel_width = float(cfg.experiment.channel_width_um) / length_um
+        self.depth_root = DepthRootCurve(
+            float(model.depth_root_reach_um) / length_um, int(model.depth_root_knots)
+        )
 
     def _validate_receding_cap(self, cfg) -> None:
         """The receding Bretherton branch modifies the gap curvature the jump
@@ -473,6 +545,13 @@ class BubblePINN(nn.Module):
         (``model.exact_continuity``, see :meth:`_exact_velocity`): the stream
         function's net, and the cache of the potentials solved per instant."""
         self.exact_continuity = bool(getattr(cfg.model, "exact_continuity", False))
+        self.inflow_curve: InflowCurve | None = None
+        unsteady = bool(getattr(cfg.model, "unsteady_inflow", False))
+        if unsteady and not self.exact_continuity:
+            raise ValueError(
+                "model.unsteady_inflow changes the flow the exact liquid velocity is built "
+                "on, so it needs model.exact_continuity=true"
+            )
         if not self.exact_continuity:
             return
         self._validate_exact_continuity(cfg)
@@ -493,7 +572,24 @@ class BubblePINN(nn.Module):
         with torch.no_grad():
             self.stream_net.mlp[-1].weight.zero_()
             self.stream_net.mlp[-1].bias.zero_()
-        self._liquid_fields = FieldCache()
+        self._liquid_fields = FieldCache(_field_cache_size(cfg))
+        if unsteady:
+            priors = self.nets["phi"].priors
+            self.inflow_curve = InflowCurve(
+                float(priors.t_min),
+                float(priors.t_max),
+                int(cfg.model.unsteady_inflow_intervals),
+                float(cfg.model.unsteady_inflow_min),
+                float(cfg.model.unsteady_inflow_max),
+            )
+
+    def inflow_factor(self, t: torch.Tensor) -> torch.Tensor:
+        """The inlet's flow at each instant ``t`` ``(N, 1)`` as a multiple of the
+        set flow rate, ``(N, 1)``: one under a steady inlet, the trained curve
+        under ``model.unsteady_inflow``."""
+        if self.inflow_curve is None:
+            return torch.ones_like(t)
+        return self.inflow_curve(t)
 
     def _validate_exact_continuity(self, cfg) -> None:
         model = cfg.model
@@ -1312,6 +1408,11 @@ class BubblePINN(nn.Module):
         through any of them. Each part is divergence-free, so the volume each section
         carries is the inlet's plus the bubble's growth behind it, exactly.
 
+        Under ``model.unsteady_inflow`` the inlet profile is scaled by the
+        instant's multiple ``f(t)`` of the set flow, and ``Phi``, linear in the
+        inflow, by the same: ``f U_in e_x + grad(Phi + (f - 1) R)``, with ``R``
+        the potential's response to the inflow alone.
+
         The vapour (``phi > 0``) keeps the network's velocity, as under
         ``model.kinematic_side=liquid``. The two sides are evaluated on their
         own rows: the potentials' sources sit inside the vapour, and evaluating
@@ -1342,13 +1443,21 @@ class BubblePINN(nn.Module):
         psi_x, psi_y, _ = torch.autograd.grad(
             psi, x, torch.ones_like(psi), create_graph=create_graph
         )[0].split(1, dim=1)
-        return self._inflow(x[:, 1:2]) + u_phi + psi_y, v_phi - psi_x
+        inflow = self._inflow(x[:, 1:2])
+        if self.inflow_curve is None:
+            return inflow + u_phi + psi_y, v_phi - psi_x
+        factor = self.inflow_curve(x[:, 2:3])
+        u_response, v_response = self._inflow_response_terms(x)
+        excess = factor - 1.0
+        return (
+            factor * inflow + u_phi + excess * u_response + psi_y,
+            v_phi + excess * v_response - psi_x,
+        )
 
     def _potential_terms(self, x: torch.Tensor) -> tuple[torch.Tensor, ...]:
         """``(Phi_x, Phi_y, C)`` at ``x``, each point at its own instant's fields,
         all instants in one sum."""
-        instants, groups = torch.unique(x[:, 2].detach(), return_inverse=True)
-        solved = self._fields_at(instants.tolist())
+        solved, groups = self._fields_of(x)
         potential = FieldStack([fields.potential for fields in solved], groups)
         capacity = FieldStack([fields.capacity for fields in solved], groups)
         xy = x[:, :2]
@@ -1357,6 +1466,20 @@ class BubblePINN(nn.Module):
             harmonic(potential, xy, 0, 1),
             harmonic(capacity, xy, 0, 0),
         )
+
+    def _inflow_response_terms(self, x: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
+        """``(R_x, R_y)`` at ``x``: the gradient of the potential's response to
+        the inflow, each point at its own instant's."""
+        solved, groups = self._fields_of(x)
+        response = FieldStack([fields.inflow_response for fields in solved], groups)
+        xy = x[:, :2]
+        return harmonic(response, xy, 1, 0), harmonic(response, xy, 0, 1)
+
+    def _fields_of(self, x: torch.Tensor) -> tuple[list[LiquidFields], torch.Tensor]:
+        """The solved fields of the instants among ``x``, and each point's index
+        into them."""
+        instants, groups = torch.unique(x[:, 2].detach(), return_inverse=True)
+        return self._fields_at(instants.tolist()), groups
 
     def _inflow(self, y: torch.Tensor) -> torch.Tensor:
         """The inlet's streamwise profile ``U_in(y)``, ``(N, 1)``: uniform in x,
@@ -1394,7 +1517,11 @@ class BubblePINN(nn.Module):
             problem = FrontProblem(stacked, dense, dense.normal[..., 0] * inflow)
             times = [instants[i] for i in members]
             fields = solve_liquid_fields(
-                self.channel, problem, layout, self._vapour_test(times)
+                self.channel,
+                problem,
+                layout,
+                self._vapour_test(times),
+                with_inflow_response=self.inflow_curve is not None,
             )
             for i, field in zip(members, fields, strict=True):
                 solved[i] = field
@@ -1474,7 +1601,10 @@ class BubblePINN(nn.Module):
         shaped by the images and the interface conditions, never through this
         side door. The flux itself keeps its gradient, so the temperature learns
         from the growth the source has to carry. Points are grouped by their
-        instant, so a batch whose times are binned costs one front per bin.
+        instant, so a batch whose times are binned costs one front per bin, and
+        the bins' fronts are sampled and their flux read in one call
+        (:meth:`_front_fluxes`): one instant at a time, the small launches were
+        a third of a step on the H100 once the liquid's solves were kept.
 
         Under ``model.footprint_evaporation`` the film's source
         (:meth:`footprint_source`) is added: the wall flux under the bubble
@@ -1484,15 +1614,16 @@ class BubblePINN(nn.Module):
         sigma = self.source_kernel_width
         source = torch.zeros_like(x[:, :1])
         instants, inverse = torch.unique(x[:, 2].detach(), return_inverse=True)
-        for k, instant in enumerate(instants):
-            members = inverse == k
-            flux, weights, points = self._front_flux(instant, c)
-            offsets = x[members, :2].unsqueeze(1) - points.unsqueeze(0)
+        flux, weights, points = self._front_fluxes(instants, c)
+        strength = (flux * weights)[..., 0]
+        parts = []
+        for rows in torch.arange(len(x), device=x.device).split(SOURCE_CHUNK):
+            own = inverse[rows]
+            offsets = x[rows, :2].unsqueeze(1) - points[own]
             kernel = torch.exp(-(offsets**2).sum(dim=-1) / (2.0 * sigma**2))
             kernel = kernel / (2.0 * torch.pi * sigma**2)
-            source[members] = coefficient * (kernel * (flux * weights).T).sum(
-                dim=1, keepdim=True
-            )
+            parts.append(coefficient * (kernel * strength[own]).sum(dim=1, keepdim=True))
+        source = torch.cat(parts) if parts else source
         return source + self.footprint_source(x, c)
 
     def interface_flux_at(self, front, c: torch.Tensor | None = None) -> torch.Tensor:
@@ -1529,15 +1660,22 @@ class BubblePINN(nn.Module):
         self, instant: torch.Tensor, c: torch.Tensor | None
     ) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
         """``(flux, arclength weights, xy)`` of the front at one instant."""
+        flux, weights, points = self._front_fluxes(instant.reshape(1), c)
+        return flux[0], weights[0], points[0]
+
+    def _front_fluxes(
+        self, instants: torch.Tensor, c: torch.Tensor | None
+    ) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
+        """``(flux, arclength weights, xy)`` of the front at each of ``instants``
+        ``(K,)``: ``(K, P, 1)``, ``(K, P, 1)`` and ``(K, P, 2)``, every front
+        sampled in one geometry call and every flux read in one."""
         model_cfg = self.cfg.model
         n_body, n_cap = int(model_cfg.front_body_samples), int(model_cfg.front_cap_samples)
-        front = self.front(instant.reshape(1, 1), n_body, n_cap, c)
-        points = front.points.detach()[:, :2]
-        return (
-            self.interface_flux_at(front, c),
-            _arclength_weights(points, n_body, n_cap),
-            points,
-        )
+        counts = (n_body, n_body, n_cap, n_cap)
+        front = self.front(instants.reshape(-1, 1), n_body, n_cap, c)
+        flux = _by_instant(self.interface_flux_at(front, c), len(instants), counts)
+        points = _by_instant(front.points.detach()[:, :2], len(instants), counts)
+        return flux, _arclength_weights(points, n_body, n_cap), points
 
     def pressure(self, x: torch.Tensor, c: torch.Tensor | None = None) -> torch.Tensor:
         """The pressure field. Stage B; raises if the pressure field was not configured.

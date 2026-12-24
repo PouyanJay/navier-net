@@ -845,12 +845,14 @@ def interface_shear_residual(
 BRETHERTON_COEFF = 1.79 * 3.0 ** (2.0 / 3.0)
 
 # The RECEDING branch of the same correction (`model.receding_cap`): a rear
-# meniscus is FLATTER than static, kappa R = 1 + beta (3 Ca)^{2/3} with
-# beta_rear = -1.13 (Bretherton 1961; Balestra, Zhu & Gallaire 2018; the
-# receding coefficient as quoted by Lu, Glasner, Bertozzi & Kim 2007). Without
-# it a receding section is clamped TO static -- an O(10%) overstatement at our
-# Ca on exactly the receding root body.
-BRETHERTON_RECEDING_COEFF = 1.13 * 3.0 ** (2.0 / 3.0)
+# meniscus is FLATTER than static, kappa R = 1 - beta Ca^{2/3} with beta = 1.13.
+# The 1.13 is the coefficient of Ca^{2/3} itself, unlike the advancing 1.79,
+# which belongs to (3 Ca)^{2/3}. This previously carried 1.13 * 3^{2/3} = 2.35,
+# which made the receding reduction 2.08x too large (up to 2.6 Pa on the
+# receding body at our speeds). Without the branch a receding section is
+# clamped TO static -- a 5% overstatement at our Ca on exactly the receding
+# root body.
+BRETHERTON_RECEDING_COEFF = 1.13
 
 # Park & Homsy's weight on the IN-PLANE curvature in the same depth-averaged jump
 # condition: `dp = gamma[(2/b)(1 + 3.8 Ca^{2/3}) + (pi/4) kappa_par]`. It accounts

@@ -1,0 +1,8 @@
+# The scales of the paper's reconstruction. The liquid enters at saturation, so
+# the superheat scale cannot come from the inlet: 1 K, about what the liquid
+# gains over the heaters.
+
+defaults:
+  - default
+
+dT_ref_K: 1.0

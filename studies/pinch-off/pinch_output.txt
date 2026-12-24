@@ -1,0 +1,40 @@
+frame t  neck_w  neck_x  bulge_w  head_w  R_nose | R_ax(neck) | cap. pressure of the liquid, Pa: neck-flank, neck-tip (negative = neck is lower)
+  1  0.0   209.8     329   209.8   233.0   118.3 |       inf |     -4.7     65.9
+  2  0.5   183.6     329   183.6   233.1   120.4 |      2100 |      4.0     73.3
+  3  1.0   164.1     329   164.1   233.2   117.8 |      2553 |      3.3     74.2
+  4  1.5   152.8     329   152.8   233.0   117.0 |     10762 |      0.8     72.1
+  5  2.0   144.0     329   144.0   232.9   117.8 |     95802 |     -4.6     66.3
+  6  2.5   138.8     402   139.3   233.0   117.0 |      5839 |     -7.6     63.8
+  7  3.0   129.5     488   136.3   233.5   116.7 |      2670 |    -14.5     57.1
+  8  3.5   117.5     537   134.4   232.9   115.5 |      2436 |    -27.3     45.0
+  9  4.0   107.0     618   132.9   233.0   117.3 |      2776 |    -41.8     29.4
+ 10  4.5    93.7     683   131.9   235.2   117.0 |      2542 |    -63.5      7.9
+ 11  5.0    68.5     772   136.1   237.8   130.8 |      1523 |   -127.0    -63.2
+neck width below 150 um at t = 2.00 ms
+neck width below 100 um at t = 4.30 ms
+neck width below 91 um at t = 4.60 ms
+linear stage frames 6-10: -22.5 um/ms, rms dev 0.9 um; frame 11 lies -15.0 um below the line; line reaches zero at 8.7 ms
+last interval: -50 um/ms; pinch before 5.5 ms needs at least 137 um/ms
+d=150 um: inertial-capillary time sqrt(rho r^3/sigma) = 0.284 ms; viscous-capillary mu r/sigma = 4.01 us; Oh = 0.0141
+d=100 um: inertial-capillary time sqrt(rho r^3/sigma) = 0.155 ms; viscous-capillary mu r/sigma = 2.67 us; Oh = 0.0172
+d=70 um: inertial-capillary time sqrt(rho r^3/sigma) = 0.091 ms; viscous-capillary mu r/sigma = 1.87 us; Oh = 0.0206
+
+Q_in  onset(ms)  backward volume through the gaps (nL) to 4.25 ms / to 5.0 ms | share of the body's liquid uptake after onset fed from downstream | at frame 10, 11: backflow share of uptake
+  10     1.54       3.10     6.17   |  0.40 |  0.58  0.64
+  12     2.62       1.94     4.60   |  0.37 |  0.49  0.57
+  14     3.04       1.15     3.40   |  0.31 |  0.41  0.51
+  15     3.22       0.84     2.88   |  0.28 |  0.37  0.48
+  16     3.40       0.58     2.42   |  0.26 |  0.32  0.44
+  18     3.76       0.21     1.63   |  0.21 |  0.24  0.38
+  20     4.08       0.02     1.04   |  0.17 |  0.15  0.32
+  22     4.36       0.00     0.62   |  0.14 |  0.07  0.25
+  25     4.64       0.00     0.22   |  0.08 |  0.00  0.16
+  30      nan       0.00     0.00   |  0.00 |  0.00  0.00
+
+liquid taken up by the thinning body, 2.5 to 5.0 ms: 12.9 nL; whole event 0 to 5 ms: 17.9 nL
+  inlet delivers 9.7 nL in 2.5 ms at 14 mL/h
+  inlet delivers 10.4 nL in 2.5 ms at 15 mL/h
+  inlet delivers 11.1 nL in 2.5 ms at 16 mL/h
+  inlet delivers 13.9 nL in 2.5 ms at 20 mL/h
+uptake rate (mL/h) at frames 1..11: [ 2.1  4.8  6.9  8.5  9.9 11.1 13.9 16.8 19.2 23.3 31.3]
+D at shoulder: [ 4.7  8.5  9.3  9.9 10.8 11.5 13.8 16.6 19.5 23.5 29.9]

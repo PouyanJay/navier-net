@@ -1,0 +1,2 @@
+== trust-wpf-s1: evaluate + audit
+{'mirror': {'worst': 0.9585762934716422, 'max': 0.05, 'pass': False}, 'residuals': {'worst': 974725.923762895, 'max': 0.05, 'pass': False}, 'flux': {'worst': 16.363313674926758, 'max': 0.05, 'pass': False}, 'heat': {'worst': 1.0091556541455982, 'max': 0.3, 'pass': False}}

@@ -1,0 +1,93 @@
+Note that running a local entrypoint in detached mode only keeps the last triggered Modal function alive after the parent process has been killed or disconnected.
+✓ Initialized. View run at 
+https://modal.com/apps/jahangiri-pouyan/main/ap-363Iujwn7ELz9ijO43ocaF
+✓ Created objects.
+├── ✓ Uploaded 
+│   ./scripts/modal_bench.py
+├── ✓ Uploaded 
+│   ./data/processed/Series-1-w300/ten
+│   sors.rim-centre-only.npz
+├── ✓ Uploaded ./configs
+├── ✓ Uploaded ./src
+├── ✓ Created Function time_steps.
+└── ✓ Created Function bench.
+dispatching seeds [0] on A10G as trust-rim-s* training.weights.energy_liquid=10.0 training.weights.brinkman=5.0 experiment.footprint_wetting=microlayer experiment.microlayer_mode=fit experiment.microlayer_um=0.5 training.growth_closure_weight=1.0 training.growth_closure_stride=6
+trust-rim-s0: 10000 steps to train
+[2026-10-17 23:18:24,714][__main__][INFO] - run_name=trust-rim-s0 dataset=Series-1-w300 stage=train
+[2026-10-17 23:18:24,834][__main__][INFO] - output dir: /root/navier-net/outputs/trust-rim-s0
+[2026-10-17 23:18:24,846][naviernet.pipeline][INFO] - === stage: train ===
+[2026-10-17 23:18:25,021][naviernet.training][INFO] - front geometry on: root (x*=0.7725, y*=0.5028), nose from x*=2.6713 at rate 0.889, w0=0.3848
+[2026-10-17 23:18:27,089][naviernet.training][INFO] - front velocity on: 8 frame pairs [(1, 2), (2, 3), (3, 4), (4, 5), (5, 6), (6, 7), (7, 8), (8, 9)], v_ref=0.8890, 16 body / 4 cap bins at 4 samples each, blur 1.5 px
+[2026-10-17 23:18:27,089][naviernet.training][INFO] - front velocity: no target from frames [9] (held out of supervision, or across an excluded frame)
+[2026-10-17 23:18:27,103][naviernet.training][INFO] - root supervision on: 9 frames [1, 2, 3, 4, 5, 6, 7, 8, 9], bluntness targets 0.619 -> 0.872, 48 cap samples
+[2026-10-17 23:18:27,137][naviernet.training][INFO] - energy budget of the measured growth: latent_power_mW_mean=3.29 latent_power_mW_max=4.06 footprint_power_mW_mean=2.94 wet_fraction_estimate=0.895
+[2026-10-17 23:18:27,207][naviernet.training][INFO] - resuming from /root/navier-net/outputs/trust-rim-s0/checkpoints/ckpt.pt at step 2000
+[2026-10-17 23:18:27,208][naviernet.training][INFO] - training steps 2001-12000 on cuda
+[2026-10-17 23:18:28,675][naviernet.training][INFO] - step  2001 | lr=2.00e-03 | data=5.78e-04 vof=1.74e-03 div=6.03e-04 bc=4.44e-04 brinkman=1.72e-02 vapour_potential=1.63e-01 kinematic=2.77e-05 laplace=5.04e+00 energy_liquid=3.65e-03 theta_bc=1.95e+00 fv_normal=3.24e-04 fv_apex=2.90e-04 root_sdf=1.04e-03 root_blunt=9.56e-06 mass_bal=2.76e-03 mass_bal_max=1.36e-01 film_um=5.00e-01 grad_norm=1.95e+00 causal_eps=1.00e-02 causal_min_weight=9.99e-01
+[2026-10-17 23:21:34,510][naviernet.training][INFO] - step  2500 | rebalanced weights: data=10 vof=2.9 div=2.89 bc=3.37 brinkman=1.67 vapour_potential=0.136 kinematic=39.4 laplace=1 energy_liquid=3.06 theta_bc=10
+[2026-10-17 23:21:34,791][naviernet.training][INFO] - step  2500 | lr=1.00e-03 | data=5.34e-04 vof=1.34e-03 div=9.65e-04 bc=6.12e-04 brinkman=2.47e-02 vapour_potential=1.30e-01 kinematic=2.94e-05 laplace=5.06e+00 energy_liquid=3.52e-03 theta_bc=1.95e+00 fv_normal=3.05e-04 fv_apex=2.79e-04 root_sdf=1.05e-03 root_blunt=1.09e-05 mass_bal=5.79e-03 mass_bal_max=1.82e-01 film_um=5.00e-01 grad_norm=2.10e+00 causal_eps=1.00e-02 causal_min_weight=9.99e-01
+[2026-10-17 23:24:40,544][naviernet.training][INFO] - step  3000 | rebalanced weights: data=10 vof=4.7 div=4.52 bc=4.96 brinkman=1 vapour_potential=0.122 kinematic=61.7 laplace=1 energy_liquid=3.71 theta_bc=10
+[2026-10-17 23:24:40,831][naviernet.training][INFO] - checkpoint written to /root/navier-net/outputs/trust-rim-s0/checkpoints/ckpt.pt (3000 steps total)
+[2026-10-17 23:24:40,902][naviernet.training][INFO] - step  3000 | lr=1.00e-03 | data=4.90e-04 vof=9.37e-04 div=2.98e-04 bc=2.74e-04 brinkman=4.13e-02 vapour_potential=1.35e-01 kinematic=3.06e-05 laplace=5.06e+00 energy_liquid=3.51e-03 theta_bc=1.98e+00 fv_normal=2.88e-04 fv_apex=2.63e-04 root_sdf=1.04e-03 root_blunt=8.51e-06 mass_bal=2.46e-04 mass_bal_max=8.57e-02 film_um=5.00e-01 grad_norm=2.47e-01 causal_eps=1.00e-02 causal_min_weight=9.99e-01
+[2026-10-17 23:24:41,318][naviernet.training][INFO] - warm-up fit recorded: IoU mean 0.981, min 0.973
+[2026-10-17 23:24:41,318][naviernet.training][INFO] - geometry frozen at the warm-up's fit: the physics stage trains the fields
+[2026-10-17 23:24:41,319][naviernet.training][INFO] - step  3001 | Stage-B physics engaged (brinkman, vapour_potential, kinematic, laplace, energy_liquid, theta_bc)
+[2026-10-17 23:32:00,676][naviernet.training][INFO] - step  3500 | outline guard: IoU mean 0.981 (floor 0.931)
+[2026-10-17 23:32:00,923][naviernet.training][INFO] - step  3500 | lr=1.00e-03 | data=5.15e-04 vof=5.31e-02 div=1.48e-02 bc=1.62e-03 brinkman=1.42e-02 vapour_potential=1.99e-02 kinematic=5.55e-03 laplace=3.18e-01 energy_liquid=9.70e-02 theta_bc=4.29e-02 mass_bal=6.84e-03 mass_bal_max=3.24e-01 growth_closure=8.17e-02 growth_closure_max=4.73e-01 film_um=3.73e-01 grad_norm=3.18e+00 causal_eps=1.00e-02 causal_min_weight=8.49e-01
+[2026-10-17 23:39:21,190][naviernet.training][INFO] - checkpoint written to /root/navier-net/outputs/trust-rim-s0/checkpoints/ckpt.pt (4000 steps total)
+[2026-10-17 23:39:21,216][naviernet.training][INFO] - step  4000 | outline guard: IoU mean 0.981 (floor 0.931)
+[2026-10-17 23:39:21,454][naviernet.training][INFO] - step  4000 | lr=1.00e-03 | data=5.48e-04 vof=5.21e-02 div=1.36e-02 bc=3.64e-03 brinkman=1.18e-02 vapour_potential=1.66e-02 kinematic=5.96e-03 laplace=3.17e-01 energy_liquid=1.12e-01 theta_bc=3.12e-02 mass_bal=7.00e-03 mass_bal_max=2.57e-01 growth_closure=6.83e-02 growth_closure_max=4.89e-01 film_um=3.12e-01 grad_norm=8.21e+00 causal_eps=1.00e-02 causal_min_weight=8.27e-01
+[2026-10-17 23:46:41,505][naviernet.training][INFO] - step  4500 | outline guard: IoU mean 0.981 (floor 0.931)
+[2026-10-17 23:46:41,734][naviernet.training][INFO] - step  4500 | lr=1.00e-03 | data=4.82e-04 vof=6.11e-02 div=1.41e-02 bc=1.45e-03 brinkman=1.27e-02 vapour_potential=1.62e-02 kinematic=6.64e-03 laplace=3.00e-01 energy_liquid=1.24e-01 theta_bc=8.06e-02 mass_bal=7.95e-03 mass_bal_max=3.09e-01 growth_closure=4.03e-02 growth_closure_max=3.27e-01 film_um=2.78e-01 grad_norm=1.29e+01 causal_eps=1.00e-02 causal_min_weight=8.17e-01
+[2026-10-17 23:54:02,125][naviernet.training][INFO] - checkpoint written to /root/navier-net/outputs/trust-rim-s0/checkpoints/ckpt.pt (5000 steps total)
+[2026-10-17 23:54:02,151][naviernet.training][INFO] - step  5000 | outline guard: IoU mean 0.981 (floor 0.931)
+[2026-10-17 23:54:02,382][naviernet.training][INFO] - step  5000 | lr=5.00e-04 | data=4.96e-04 vof=6.07e-02 div=1.57e-02 bc=2.73e-03 brinkman=1.21e-02 vapour_potential=1.86e-02 kinematic=6.05e-03 laplace=2.95e-01 energy_liquid=1.50e-01 theta_bc=9.52e-03 mass_bal=9.29e-03 mass_bal_max=3.37e-01 growth_closure=5.77e-02 growth_closure_max=4.63e-01 film_um=2.62e-01 grad_norm=1.08e+01 causal_eps=1.00e-02 causal_min_weight=7.86e-01
+[2026-10-18 00:01:22,861][naviernet.training][INFO] - step  5500 | outline guard: IoU mean 0.981 (floor 0.931)
+[2026-10-18 00:01:23,094][naviernet.training][INFO] - step  5500 | lr=5.00e-04 | data=5.12e-04 vof=5.63e-02 div=1.48e-02 bc=1.17e-03 brinkman=1.06e-02 vapour_potential=2.07e-02 kinematic=6.12e-03 laplace=2.91e-01 energy_liquid=9.51e-02 theta_bc=1.20e-02 mass_bal=9.09e-03 mass_bal_max=4.33e-01 growth_closure=4.82e-02 growth_closure_max=3.88e-01 film_um=2.59e-01 grad_norm=1.34e+00 causal_eps=1.00e-02 causal_min_weight=8.51e-01
+[2026-10-18 00:08:41,847][naviernet.training][INFO] - checkpoint written to /root/navier-net/outputs/trust-rim-s0/checkpoints/ckpt.pt (6000 steps total)
+[2026-10-18 00:08:41,872][naviernet.training][INFO] - step  6000 | outline guard: IoU mean 0.981 (floor 0.931)
+[2026-10-18 00:08:42,101][naviernet.training][INFO] - step  6000 | lr=5.00e-04 | data=5.35e-04 vof=6.26e-02 div=1.68e-02 bc=1.21e-03 brinkman=1.02e-02 vapour_potential=1.83e-02 kinematic=5.90e-03 laplace=2.92e-01 energy_liquid=1.03e-01 theta_bc=1.45e-02 mass_bal=9.55e-03 mass_bal_max=3.69e-01 growth_closure=4.55e-02 growth_closure_max=3.59e-01 film_um=2.56e-01 grad_norm=1.23e+00 causal_eps=1.00e-02 causal_min_weight=8.43e-01
+[2026-10-18 00:16:01,393][naviernet.training][INFO] - step  6500 | outline guard: IoU mean 0.981 (floor 0.931)
+[2026-10-18 00:16:01,625][naviernet.training][INFO] - step  6500 | lr=5.00e-04 | data=4.51e-04 vof=5.82e-02 div=1.56e-02 bc=1.41e-03 brinkman=9.47e-03 vapour_potential=1.80e-02 kinematic=6.70e-03 laplace=2.98e-01 energy_liquid=1.37e-01 theta_bc=2.43e-02 mass_bal=5.65e-03 mass_bal_max=3.22e-01 growth_closure=4.29e-02 growth_closure_max=3.31e-01 film_um=2.56e-01 grad_norm=2.33e+00 causal_eps=1.00e-02 causal_min_weight=7.90e-01
+[2026-10-18 00:23:22,038][naviernet.training][INFO] - checkpoint written to /root/navier-net/outputs/trust-rim-s0/checkpoints/ckpt.pt (7000 steps total)
+[2026-10-18 00:23:22,064][naviernet.training][INFO] - step  7000 | outline guard: IoU mean 0.981 (floor 0.931)
+[2026-10-18 00:23:22,289][naviernet.training][INFO] - step  7000 | lr=5.00e-04 | data=4.86e-04 vof=5.18e-02 div=1.38e-02 bc=1.35e-03 brinkman=1.17e-02 vapour_potential=1.73e-02 kinematic=5.92e-03 laplace=2.83e-01 energy_liquid=1.15e-01 theta_bc=9.79e-03 mass_bal=1.23e-02 mass_bal_max=4.36e-01 growth_closure=4.64e-02 growth_closure_max=3.74e-01 film_um=2.57e-01 grad_norm=3.23e+00 causal_eps=1.00e-02 causal_min_weight=8.19e-01
+[2026-10-18 00:30:39,932][naviernet.training][INFO] - step  7500 | outline guard: IoU mean 0.981 (floor 0.931)
+[2026-10-18 00:30:40,168][naviernet.training][INFO] - step  7500 | lr=2.50e-04 | data=5.38e-04 vof=6.66e-02 div=1.53e-02 bc=1.05e-03 brinkman=1.13e-02 vapour_potential=1.72e-02 kinematic=6.29e-03 laplace=2.82e-01 energy_liquid=1.29e-01 theta_bc=1.34e-02 mass_bal=6.85e-03 mass_bal_max=2.98e-01 growth_closure=4.78e-02 growth_closure_max=3.78e-01 film_um=2.58e-01 grad_norm=1.20e+00 causal_eps=1.00e-02 causal_min_weight=7.98e-01
+[2026-10-18 00:37:57,375][naviernet.training][INFO] - checkpoint written to /root/navier-net/outputs/trust-rim-s0/checkpoints/ckpt.pt (8000 steps total)
+[2026-10-18 00:37:57,401][naviernet.training][INFO] - step  8000 | outline guard: IoU mean 0.981 (floor 0.931)
+[2026-10-18 00:37:57,641][naviernet.training][INFO] - step  8000 | lr=2.50e-04 | data=5.92e-04 vof=6.40e-02 div=1.60e-02 bc=1.23e-03 brinkman=1.04e-02 vapour_potential=1.85e-02 kinematic=6.09e-03 laplace=2.86e-01 energy_liquid=1.28e-01 theta_bc=9.93e-03 mass_bal=6.88e-03 mass_bal_max=3.58e-01 growth_closure=4.75e-02 growth_closure_max=3.77e-01 film_um=2.58e-01 grad_norm=1.16e+00 causal_eps=1.00e-02 causal_min_weight=8.08e-01
+[2026-10-18 00:45:17,878][naviernet.training][INFO] - step  8500 | outline guard: IoU mean 0.981 (floor 0.931)
+[2026-10-18 00:45:18,108][naviernet.training][INFO] - step  8500 | lr=2.50e-04 | data=4.85e-04 vof=5.81e-02 div=1.45e-02 bc=1.04e-03 brinkman=1.06e-02 vapour_potential=1.60e-02 kinematic=6.29e-03 laplace=2.85e-01 energy_liquid=1.09e-01 theta_bc=1.05e-02 mass_bal=6.89e-03 mass_bal_max=3.61e-01 growth_closure=4.64e-02 growth_closure_max=3.69e-01 film_um=2.60e-01 grad_norm=7.18e-01 causal_eps=1.00e-02 causal_min_weight=8.35e-01
+[2026-10-18 00:52:37,028][naviernet.training][INFO] - checkpoint written to /root/navier-net/outputs/trust-rim-s0/checkpoints/ckpt.pt (9000 steps total)
+[2026-10-18 00:52:37,054][naviernet.training][INFO] - step  9000 | outline guard: IoU mean 0.981 (floor 0.931)
+[2026-10-18 00:52:37,291][naviernet.training][INFO] - step  9000 | lr=2.50e-04 | data=4.28e-04 vof=5.99e-02 div=1.43e-02 bc=1.16e-03 brinkman=1.14e-02 vapour_potential=1.90e-02 kinematic=6.14e-03 laplace=2.81e-01 energy_liquid=9.59e-02 theta_bc=1.43e-02 mass_bal=6.97e-03 mass_bal_max=3.25e-01 growth_closure=4.56e-02 growth_closure_max=3.61e-01 film_um=2.63e-01 grad_norm=1.88e+01 causal_eps=1.00e-02 causal_min_weight=8.50e-01
+[2026-10-18 00:59:55,401][naviernet.training][INFO] - step  9500 | outline guard: IoU mean 0.981 (floor 0.931)
+[2026-10-18 00:59:55,628][naviernet.training][INFO] - step  9500 | lr=2.50e-04 | data=4.86e-04 vof=6.60e-02 div=1.43e-02 bc=1.31e-03 brinkman=9.97e-03 vapour_potential=1.76e-02 kinematic=6.47e-03 laplace=2.84e-01 energy_liquid=1.04e-01 theta_bc=1.56e-02 mass_bal=6.42e-03 mass_bal_max=3.61e-01 growth_closure=4.39e-02 growth_closure_max=3.36e-01 film_um=2.63e-01 grad_norm=2.68e+00 causal_eps=1.00e-02 causal_min_weight=8.34e-01
+[2026-10-18 01:07:16,454][naviernet.training][INFO] - checkpoint written to /root/navier-net/outputs/trust-rim-s0/checkpoints/ckpt.pt (10000 steps total)
+[2026-10-18 01:07:16,480][naviernet.training][INFO] - step 10000 | outline guard: IoU mean 0.981 (floor 0.931)
+[2026-10-18 01:07:16,723][naviernet.training][INFO] - step 10000 | lr=1.25e-04 | data=5.19e-04 vof=5.55e-02 div=1.37e-02 bc=1.14e-03 brinkman=1.18e-02 vapour_potential=1.74e-02 kinematic=6.16e-03 laplace=2.80e-01 energy_liquid=9.58e-02 theta_bc=1.10e-02 mass_bal=7.11e-03 mass_bal_max=3.76e-01 growth_closure=4.53e-02 growth_closure_max=3.57e-01 film_um=2.63e-01 grad_norm=1.24e+00 causal_eps=1.00e-02 causal_min_weight=8.49e-01
+[2026-10-18 01:14:40,156][naviernet.training][INFO] - step 10500 | outline guard: IoU mean 0.981 (floor 0.931)
+[2026-10-18 01:14:40,386][naviernet.training][INFO] - step 10500 | lr=1.25e-04 | data=5.88e-04 vof=6.29e-02 div=1.42e-02 bc=1.26e-03 brinkman=1.15e-02 vapour_potential=1.74e-02 kinematic=6.18e-03 laplace=2.80e-01 energy_liquid=1.09e-01 theta_bc=7.70e-03 mass_bal=6.16e-03 mass_bal_max=3.76e-01 growth_closure=4.55e-02 growth_closure_max=3.59e-01 film_um=2.64e-01 grad_norm=1.54e+00 causal_eps=1.00e-02 causal_min_weight=8.32e-01
+[2026-10-18 01:21:58,700][naviernet.training][INFO] - checkpoint written to /root/navier-net/outputs/trust-rim-s0/checkpoints/ckpt.pt (11000 steps total)
+[2026-10-18 01:21:58,725][naviernet.training][INFO] - step 11000 | outline guard: IoU mean 0.981 (floor 0.931)
+[2026-10-18 01:21:58,952][naviernet.training][INFO] - step 11000 | lr=1.25e-04 | data=4.78e-04 vof=6.14e-02 div=1.43e-02 bc=1.34e-03 brinkman=1.13e-02 vapour_potential=1.84e-02 kinematic=6.38e-03 laplace=2.82e-01 energy_liquid=1.08e-01 theta_bc=1.88e-02 mass_bal=5.81e-03 mass_bal_max=3.46e-01 growth_closure=4.37e-02 growth_closure_max=3.36e-01 film_um=2.66e-01 grad_norm=3.27e+00 causal_eps=1.00e-02 causal_min_weight=8.30e-01
+[2026-10-18 01:29:18,641][naviernet.training][INFO] - step 11500 | outline guard: IoU mean 0.981 (floor 0.931)
+[2026-10-18 01:29:18,877][naviernet.training][INFO] - step 11500 | lr=1.25e-04 | data=5.26e-04 vof=5.61e-02 div=1.75e-02 bc=1.17e-03 brinkman=1.11e-02 vapour_potential=1.86e-02 kinematic=6.17e-03 laplace=2.81e-01 energy_liquid=8.20e-02 theta_bc=1.06e-02 mass_bal=5.78e-03 mass_bal_max=3.36e-01 growth_closure=4.60e-02 growth_closure_max=3.61e-01 film_um=2.65e-01 grad_norm=1.22e+00 causal_eps=1.00e-02 causal_min_weight=8.63e-01
+[2026-10-18 01:36:40,249][naviernet.training][INFO] - checkpoint written to /root/navier-net/outputs/trust-rim-s0/checkpoints/ckpt.pt (12000 steps total)
+[2026-10-18 01:36:40,274][naviernet.training][INFO] - step 12000 | outline guard: IoU mean 0.981 (floor 0.931)
+[2026-10-18 01:36:40,507][naviernet.training][INFO] - step 12000 | lr=1.25e-04 | data=4.44e-04 vof=6.30e-02 div=1.59e-02 bc=1.29e-03 brinkman=1.24e-02 vapour_potential=1.83e-02 kinematic=6.37e-03 laplace=2.79e-01 energy_liquid=9.83e-02 theta_bc=1.35e-02 mass_bal=5.77e-03 mass_bal_max=3.15e-01 growth_closure=4.34e-02 growth_closure_max=3.29e-01 film_um=2.65e-01 grad_norm=1.52e+00 causal_eps=1.00e-02 causal_min_weight=8.39e-01
+[2026-10-18 01:36:40,556][naviernet.training][INFO] - checkpoint written to /root/navier-net/outputs/trust-rim-s0/checkpoints/ckpt.pt (12000 steps total)
+[2026-10-18 01:36:46,637][__main__][INFO] - run_name=trust-rim-s0 dataset=Series-1-w300 stage=evaluate
+[2026-10-18 01:36:46,637][__main__][INFO] - output dir: /root/navier-net/outputs/trust-rim-s0
+[2026-10-18 01:36:46,648][naviernet.pipeline][INFO] - === stage: evaluate ===
+[2026-10-18 01:36:47,021][naviernet.training][INFO] - front geometry on: root (x*=0.7725, y*=0.5028), nose from x*=2.6713 at rate 0.889, w0=0.3848
+[2026-10-18 01:36:47,539][naviernet.evaluation][INFO] - trajectory written to /root/navier-net/outputs/trust-rim-s0/trajectory.json
+[2026-10-18 01:36:48,587][naviernet.front_kinematics][INFO] - front-velocity report written to /root/navier-net/outputs/trust-rim-s0/front_velocity.json
+[2026-10-18 01:36:49,139][naviernet.evaluation][INFO] - IoU per frame: {1: 0.976, 2: 0.978, 3: 0.985, 4: 0.981, 5: 0.984, 6: 0.977, 7: 0.986, 8: 0.987, 9: 0.988, 10: 0.973}
+[2026-10-18 01:36:49,139][naviernet.evaluation][INFO] - inferred nose speed: 179 mm/s
+[2026-10-18 01:36:49,141][naviernet.evaluation][INFO] - metrics written to /root/navier-net/outputs/trust-rim-s0/metrics.json
+[2026-10-18 01:37:12,060][naviernet.audit][INFO] - audit: outline=pass(0.973) nose=pass(0.0225) outline_drop=pass(0) mirror=FAIL(0.411) residuals=FAIL(0.401) flux=FAIL(0.354) heat=FAIL(0.491) residuals_in_time=FAIL(0.42) flux_in_time=FAIL(0.364) jump_shape=FAIL(46.5)
+downloaded ./outputs/trust-rim-s0
+✓ App completed. View run at 
+https://modal.com/apps/jahangiri-pouyan/main/ap-363Iujwn7ELz9ijO43ocaF

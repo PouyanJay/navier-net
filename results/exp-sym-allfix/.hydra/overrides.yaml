@@ -1,0 +1,16 @@
+- dataset=Series-1-w300
+- experiment=trusted_w300
+- model=trusted
+- training=trusted
+- training.seed=0
+- stage=train
+- training.lr=1e-3
+- training.lr_halflife=1000000
+- training.log_every=250
+- training.checkpoint_every=500
+- training.one_way_advection=true
+- run_name=exp-sym-allfix
+- training.steps=3000
+- model.theta_gate=saturating
+- model.theta_gate_length=0.04
+- model.theta_gate_width=0.001

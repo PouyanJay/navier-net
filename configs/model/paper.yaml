@@ -1,0 +1,33 @@
+# The model of the paper's reconstruction (paper/flow-reversal: the run
+# ghost15-15-s0, Appendix A's table of settings): the trusted model with the
+# choices the ghost runs added.
+
+defaults:
+  - trusted
+
+# The liquid's inertia in the momentum law, and the outline traced from the
+# images rather than the masks.
+momentum_inertia: true
+measured_outline: true
+
+# Young-Laplace imposed point by point away from the root, each point weighted
+# by the length of edge it stands for. The outlet pressure is left free: the
+# channel runs 1 mm past the view (experiment.outlet_extension_um).
+laplace_condition: pointwise
+laplace_root: exclude
+laplace_weighting: length
+outlet_pressure_Pa: null
+
+# The inflow learned in time, within 14 to 16 mL/h of the nominal 15.
+unsteady_inflow: true
+unsteady_inflow_min: 0.93333
+unsteady_inflow_max: 1.06667
+
+# The drained part: tolerance 5 um, price 20 Pa, easing on. It is off for the
+# first 5,000 steps: its root law is fitted to the pressure the physics stage
+# has trained by then, so the run is made in two launches, the second with
+# model.depth_drain=true (scripts/modal_bench.py --mode paper does both).
+depth_drain: false
+depth_drain_tolerance_um: 5.0
+depth_drain_price_Pa: 20.0
+depth_drain_ease: 1.0

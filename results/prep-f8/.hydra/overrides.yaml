@@ -1,0 +1,10 @@
+- dataset=Series-1-w300
+- experiment=trusted_w300
+- model=trusted
+- training=trusted
+- run_name=prep-f8
+- stage=preprocess
+- experiment.n_frames_usable=8
+- experiment.n_frames_event=8
+- imaging.truncated_cols=0
+- paths.processed_dir=<scratch>/w300-f8

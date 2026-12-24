@@ -1,0 +1,162 @@
+This note describes what was measured, what is known about the conditions of the measurement, and how the bubble moves in the images. It also fixes the computational domain and the boundary and initial conditions used later. A distinction is kept throughout between quantities that were \emph{recorded} in the experiment and quantities that had to be \emph{inferred}, because several operating conditions of this event are not known precisely.
+
+\subsection{The experiment}
+\label{sec:experiment}
+
+The data are twelve consecutive high-speed images of the dielectric fluid FC-72 boiling in a horizontal rectangular microchannel. They cover most of one ebullition cycle and the first image of the next. The channel is $W=\SI{300}{\micro\metre}$ wide in the plane of the image and $H=\SI{150}{\micro\metre}$ deep along the optical axis, so its hydraulic diameter is $D_h=2WH/(W+H)=\SI{200}{\micro\metre}$. The floor of the channel is heated. The bubble sits on a cavity on the channel centreline, close to the upstream edge of the field of view. According to the archive, nucleation at this cavity is triggered by a \SI{0.3}{\volt} pulse applied near the inlet. The duration of the pulse and its timing relative to the recorded frames are not documented, and the nucleation itself is not in the images. The images are \SI{0.5}{\milli\second} apart and have $1024\times1024$ pixels. No scale bar was recorded. The pixel size, \SI{1.685}{\micro\metre}, is the nominal channel width divided by the separation of the two dark wall lines in frame 1 (178 pixels), which gives a field of view \SI{1726}{\micro\metre} long. Two uncertainties attach to this calibration. A sub-pixel fit of the wall lines in all twelve frames gives a separation of 177.1 to 177.4 pixels, so the pixel size used is 0.3 to 0.5\% smaller than this fit would give. The larger uncertainty is the width itself: whether the dark lines mark the inner faces of the walls is not documented, and an earlier entry of the data archive gave \SI{291}{\micro\metre}, 3\% less, before the width was set to \SI{300}{\micro\metre}. All lengths, speeds and volumes of this work scale with this calibration. The camera, the optics, the illumination and the exposure time, the material of the channel and of its cover, the layout of the heater and the total length of the channel are not documented for this recording.
+
+\Cref{fig:frames} shows the twelve frames. The bubble appears as a thick dark band around a brighter interior. The band is read here as the image of the meniscus, which is curved across the depth; the illumination and the optics of the recording are not documented. Its upstream end, the \emph{root}, stays at the cavity for the whole sequence (these terms are also marked in \cref{fig:setup}). Its downstream end, the \emph{nose}, advances downstream, and behind the nose the bubble has a wide \emph{head} whose traced outline spans 78\% of the channel width. From about frame 7 a \emph{neck} forms in the body between root and head. In frame 11 the nose has left the field of view. Frame 1 also shows, at the downstream edge of the view, the curved dark rim of a separate vapour body, which has left the view by frame 2. Frame 12 again shows a short bubble on the cavity together with such a rim at the downstream edge: the bubble must have pinched off between frames 11 and 12 (the break-up itself was not imaged), and a new cycle has begun. Inside the channel, frame 12 differs less from frame 1 than frame 1 differs from frame 2 (mean absolute grey difference 10.1 against 15.1 levels, and an overlap of the segmented bubbles of 0.98 against 0.84). Frame 12, taken \SI{5.5}{\milli\second} after frame 1, thus shows nearly the same picture as frame 1. Its attached bubble is \SI{10}{\micro\metre} longer and the detached body lies \SI{39}{\micro\metre} further downstream, as for a slightly later phase. This suggests a cycle with a period close to 11 frame intervals. Only this one repeat was recorded, so the periodicity is an inference. Frames 1 to 10 form the continuous growth event analysed in this work (\SI{4.5}{\milli\second}). Frame 11 is used with its downstream edge masked, and frame 12 is not used.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{fig_frames}
+\caption{The twelve camera frames, \SI{0.5}{\milli\second} apart, cropped to the interior of the channel (the two wall lines lie just outside each strip) and mirrored so that the liquid flows from left to right. The orange curve is the traced outline (the centre of the dark band), which is used as the edge of the bubble in this work. It is drawn for frames 1 to 11; in frame 11 its nose cap lies outside the view and is extrapolated. The thin bright and dark lines behind the channel are metal patterns of the device, whose function is not documented. The dark rim at the downstream edge of frames 1 and 12 belongs to a separate vapour body. Frame 12 belongs to the next cycle.}
+\label{fig:frames}
+\end{figure}
+
+The operating conditions are summarised in \cref{tab:conditions} and the fluid properties in \cref{tab:fluid}. Three of the conditions need a comment.
+
+\emph{Flow rate.} The inlet flow rate of this event is known only as a range, 14 to \SI{20}{\milli\litre\per\hour}, and no measurement record of it is available. (An earlier nominal entry of \SI{5}{\milli\litre\per\hour} in the data archive is superseded by this range.) The model uses a nominal flow rate $Q_0=\SI{15}{\milli\litre\per\hour}$, for which the mean inlet speed $\Uin=\Qin/(WH)$ is \SI{92.6}{\milli\metre\per\second}, and lets the inflow $\Qin(t)$ vary in time between 14 and \SI{16}{\milli\litre\per\hour} (\cref{sec:continuity}). The band is kept narrow so that the inflow stays close to a steady supply. The sensitivity of the main findings to the flow rate over the whole range of 14 to \SI{20}{\milli\litre\per\hour} is quantified in \cref{sec:backflow}.
+
+\emph{Heat flux.} The recorded value is a nominal floor heat flux of \SI{2.0}{\watt\per\centi\metre\squared}. The layout of the heater on the floor and the local wall temperature are not recorded. The measured growth of the bubble (\cref{sec:kinematics}) needs a latent power that falls from about 4.1 to \SI{2.4}{\milli\watt} during the event, while the bubble's footprint on the floor grows by a factor 1.9. The nominal flux acting uniformly under the footprint would supply \SI{2.0}{\milli\watt} at frame 1 and \SI{3.7}{\milli\watt} at frame 10: too little at the start, and the opposite trend. For this reason the heat input was treated as unknown and identified from the measured growth with a simple film-evaporation energy balance. The identified distribution has three zones along the channel: no heating upstream of the cavity, a hot zone of $q_h=\SI{6.5}{\watt\per\centi\metre\squared}$ from $x=\SI{233}{\micro\metre}$, the position assigned to the cavity, to $x=\SI{600}{\micro\metre}$ (about \SI{7}{\milli\watt} over the channel width), and $q_w=\SI{0.75}{\watt\per\centi\metre\squared}$ further downstream (the subscript $h$ stands for the hot zone, $w$ for the weakly heated floor downstream of it). These values are inferred, not measured, and they are not unique: within the tolerance of the fit the hot zone carries 6 to \SI{8}{\watt\per\centi\metre\squared} and ends at $x=550$ to \SI{650}{\micro\metre}, and the downstream floor carries 0.5 to \SI{1.5}{\watt\per\centi\metre\squared}. The cavity itself is not resolved in the images. Its position, $x=\SI{233}{\micro\metre}$, is the value carried by the configuration of the model, 4 to \SI{11}{\micro\metre} downstream of the traced root tip. The heater values affect the temperature field and the start-up history (\cref{sec:domain}), not the outline, and are discussed in \cref{sec:fields}.
+
+\emph{Temperatures.} Neither the inlet temperature nor the system pressure was measured, and the notes in the data archive on the inlet temperature are not consistent (about \SI{55}{\celsius} in one place, \SI{58}{\celsius} in another). The model takes the pressure as \SI{1}{atm} and the inlet liquid to be at the saturation temperature, $\Tsat=\SI{56.6}{\celsius}$, and lets the heated floor warm it on its way downstream.
+
+\begin{table}[!htbp]
+\centering
+\caption{Conditions of the experiment as recorded, and as used in the model.}
+\label{tab:conditions}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.20\textwidth}>{\raggedright\arraybackslash}p{0.33\textwidth}>{\raggedright\arraybackslash}p{0.40\textwidth}@{}}
+\toprule
+Quantity & Recorded & Used in the model \\
+\midrule
+Fluid & FC-72; system pressure not measured & constant saturated properties at \SI{1}{atm} (\cref{tab:fluid}) \\
+Channel section & $300\times\SI{150}{\micro\metre}$ (width $\times$ depth) & same \\
+Frame interval & \SI{0.5}{\milli\second} & same \\
+Pixel size & no scale recorded & \SI{1.685}{\micro\metre}, from the wall lines (178 pixels $=W$) \\
+Inlet flow rate & known as a range, 14 to \SI{20}{\milli\litre\per\hour} & nominal \SI{15}{\milli\litre\per\hour}; unknown function of time between 14 and \SI{16}{\milli\litre\per\hour} \\
+Floor heat flux & nominal \SI{2.0}{\watt\per\centi\metre\squared}, layout not recorded & three zones: 0, 6.5 and \SI{0.75}{\watt\per\centi\metre\squared} (inferred) \\
+Inlet temperature & not measured & $\Tsat=\SI{56.6}{\celsius}$ \\
+Nucleation site & cavity on the centreline; position along the channel not recorded & cavity and start of the hot zone at $x=\SI{233}{\micro\metre}$; traced root tip at $x=222$ to \SI{229}{\micro\metre} \\
+Side walls, cover & not characterised & no slip, adiabatic; cover not heated \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{Properties of saturated FC-72 at \SI{56.6}{\celsius} and \SI{1}{atm} used in this work, all taken as constants. The values are those stored with the code, where they are attributed to the manufacturer's data sheet.}
+\label{tab:fluid}
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Property & Symbol & Value & Unit \\
+\midrule
+Liquid, vapour density & $\rho_l$, $\rho_v$ & 1601.6, 13.39 & \si{\kilogram\per\cubic\metre} \\
+Liquid, vapour viscosity & $\mu_l$, $\mu_v$ & $4.46\times10^{-4}$, $1.2\times10^{-5}$ & \si{\pascal\second} \\
+Liquid thermal conductivity & $k_l$ & 0.0522 & \si{\watt\per\metre\per\kelvin} \\
+Liquid specific heat & $c_{p,l}$ & 1101.5 & \si{\joule\per\kilogram\per\kelvin} \\
+Surface tension & $\sigma$ & $8.35\times10^{-3}$ & \si{\newton\per\metre} \\
+Latent heat & $\hlv$ & $8.45\times10^{4}$ & \si{\joule\per\kilogram} \\
+Liquid kinematic viscosity & $\nu_l=\mu_l/\rho_l$ & $2.78\times10^{-7}$ & \si{\metre\squared\per\second} \\
+Liquid thermal diffusivity & $a_l=k_l/(\rho_l c_{p,l})$ & $2.96\times10^{-8}$ & \si{\metre\squared\per\second} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{From images to the bubble outline}
+\label{sec:outline}
+
+The only quantity the images provide is the position of the interface seen from above. It is extracted in three steps. First, the dark band of each frame is segmented by a grey threshold followed by morphological opening and closing, which removes the thin metallic lines of the background. Second, the \emph{centre} of the band is located as the zero level of the difference between the distances to the band's outer and inner edges, after averaging with its mirror image about the channel centreline. Where the band runs into a wall line, the edge of the image crop, 3 to \SI{5}{\micro\metre} inside the wall line, is taken as its outer edge. Third, a smooth closed curve is fitted to these band-centre points: one curve from the nose tip to the root tip whose curvature is a cubic spline in arc length (30 coefficients), mirrored about the centreline. The curve lies 0.8 to \SI{1.1}{\micro\metre} (root mean square) from the band-centre points in frames 2 to 10, \SI{1.6}{\micro\metre} in frame 1 and \SI{1.8}{\micro\metre} in frame 11, which is about one pixel or less. Each outline is stored as 640 stations. Between frames the outline is interpolated station by station with a cubic spline in time, so that position, normal, curvature and normal speed of the interface are available at every instant and are consistent with each other. (In the model, frame 6 is left out of this spline as a check, \cref{sec:hard}.)
+
+Two properties of this outline matter for everything that follows. (i) It is the centre of the dark band, not one of its edges. The band is 54 to \SI{62}{\micro\metre} thick around the head and ends in a solid dark tip 96 to \SI{98}{\micro\metre} long at the root. Beside the head its outer edge is not separated from the wall line. Which line of the band marks the liquid-vapour interface is not established by any calibration. Its centre is taken here as the edge of the vapour. This is an assumption, and it enters every length quoted below. The outer edge of the band lies about \SI{30}{\micro\metre} ahead of the traced nose tip and \SI{53}{\micro\metre} upstream of the traced root tip, the gap beside the head (\cref{sec:kinematics}) is, to within about \SI{2}{\micro\metre}, half the band thickness plus the margin of the image crop, and the area enclosed by the outer edge is at least 1.5 times the area enclosed by the centre (1.50 to 1.55 in frames 1 to 10). (ii) In frame 11 the last \SI{50}{\micro\metre} of the outline, the whole nose cap, is an extrapolation, because the nose is outside the image. The extrapolated nose tip lies at $x=\SI{1741}{\micro\metre}$. A registration of the frame-10 nose cap onto the part of the frame-11 band that is still in the image puts the nose near \SI{1764}{\micro\metre} instead, so the traced nose of frame 11 is probably about \SI{20}{\micro\metre} too far upstream. This matters beyond frame 11 itself, because the time spline through frames 1 to 11 sets the speed of the outline in the last frames: the nose speed and the growth rate at the end of the event are probably underestimated. Results for frame 11 are therefore reported separately and only upstream of $x\approx\SI{1625}{\micro\metre}$ (the forecasts of \cref{sec:forecast} are scored upstream of \SI{1624}{\micro\metre}): the 60 pixel columns (\SI{101}{\micro\metre}) next to the downstream edge of the image are masked.
+
+\subsection{Observed motion of the bubble}
+\label{sec:kinematics}
+
+\Cref{tab:kinematics} and \cref{fig:kinematics} summarise the motion measured from the outlines. Positions are given in coordinates with $x$ along the flow, measured from the upstream edge of the field of view, and $y$ across the channel, measured from a side wall. An independent raster segmentation of the same band centre agrees with the values of \cref{tab:kinematics} within 1.4\% in area, \SI{2.1}{\micro\metre} in nose position and 4\% in growth rate.
+
+\begin{table}[!htbp]
+\centering
+\caption{Geometry of the traced outline (the centre of the dark band) in frames 1 to 10. The gap is $g=(W-w_h)/2$. The volume $V=AH$ takes the vapour to fill the depth inside the outline; it is a quantity of the model, not a measurement. The nose speed $\Un$ and the growth rate $\dot V$ are differences between this frame and the next.}
+\label{tab:kinematics}
+\small
+\begin{tabular}{@{}rrrrrrrrrrr@{}}
+\toprule
+Frame & $t$ & root $x$ & nose $x$ & $\ell$ & $w_h$ & $g$ & $A$ & $V$ & $\Un$ & $\dot V$ \\
+ & (\si{\milli\second}) & (\si{\micro\metre}) & (\si{\micro\metre}) & (\si{\micro\metre}) & (\si{\micro\metre}) & (\si{\micro\metre}) & ($10^3\,\si{\micro\metre\squared}$) & (\si{\nano\litre}) & (\si{\milli\metre\per\second}) & (\si{\milli\litre\per\hour}) \\
+\midrule
+1 & 0.0 & 222.4 & 803.1 & 580.7 & 233.0 & 33.5 & 99.0 & 14.85 & 155 & 12.9 \\
+2 & 0.5 & 222.5 & 880.4 & 657.9 & 233.1 & 33.4 & 111.0 & 16.65 & 179 & 13.2 \\
+3 & 1.0 & 224.2 & 969.7 & 745.5 & 233.2 & 33.4 & 123.2 & 18.48 & 173 & 12.4 \\
+4 & 1.5 & 223.7 & 1056.4 & 832.6 & 233.0 & 33.5 & 134.7 & 20.21 & 173 & 11.2 \\
+5 & 2.0 & 225.3 & 1142.7 & 917.4 & 232.9 & 33.6 & 145.1 & 21.77 & 172 & 10.6 \\
+6 & 2.5 & 225.2 & 1228.6 & 1003.4 & 233.0 & 33.5 & 154.9 & 23.24 & 179 & 9.8 \\
+7 & 3.0 & 226.0 & 1317.9 & 1091.9 & 233.5 & 33.3 & 164.1 & 24.61 & 184 & 7.9 \\
+8 & 3.5 & 224.2 & 1410.0 & 1185.8 & 232.9 & 33.5 & 171.4 & 25.71 & 206 & 8.0 \\
+9 & 4.0 & 225.0 & 1513.1 & 1288.1 & 233.0 & 33.5 & 178.8 & 26.82 & 229 & 7.7 \\
+10 & 4.5 & 228.8 & 1627.7 & 1398.8 & 235.2 & 32.4 & 186.0 & 27.89 & (226) & (3.4) \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+{\footnotesize The values in parentheses use frame 11, whose nose is partly extrapolated.}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{fig_kinematics}
+\caption{Kinematics of the traced outline in frames 1 to 10. (a) Outlines between the channel walls. (b) Positions of the root tip, the widest section of the head and the nose tip. (c) Nose speed from frame-to-frame differences (circles, at mid-interval) and from the cubic time spline through frames 1 to 11 (line). The two ends of the line are not measurements: at $t=0$ its value (\SI{129}{\milli\metre\per\second}) is an end effect of the spline, and at \SI{4.5}{\milli\second} it depends on the partly extrapolated frame 11. (d) Vapour volume $V=AH$ and its growth rate (line: time spline, circles: frame-to-frame differences). (e) Width of the head, length-averaged width, and width of the neck from the instant the outline has one ($t\approx\SI{2.7}{\milli\second}$).}
+\label{fig:kinematics}
+\end{figure}
+
+Five observations organise the rest of the analysis.
+\begin{enumerate}[leftmargin=1.6em,itemsep=0.1em,topsep=0.2em]
+\item \emph{The root is pinned.} Its tip stays between $x=222$ and \SI{229}{\micro\metre} in all ten frames.
+\item \emph{The head keeps its width.} In frames 1 to 10 the widest section of the traced outline is $w_h=232.9$ to \SI{235.2}{\micro\metre} wide and lies 130 to \SI{140}{\micro\metre} behind the nose tip. This leaves $g=(W-w_h)/2=32.4$ to \SI{33.6}{\micro\metre} between the outline and each side wall, 11\% of the channel width. The gap is not seen as a bright strip of liquid in the images: beside the head the dark band reaches the wall lines in every frame, and $g$ is the distance from the wall to the centre of that band (\cref{sec:outline}).
+\item \emph{The nose accelerates.} Its speed is \SI{155}{\milli\metre\per\second} in the first interval, 172 to \SI{179}{\milli\metre\per\second} up to frame 7, and then rises to \SI{229}{\milli\metre\per\second} between frames 9 and 10. This is 1.7 to 2.5 times the mean inlet speed at \SI{15}{\milli\litre\per\hour}, and still 1.3 to 1.9 times at \SI{20}{\milli\litre\per\hour}.
+\item \emph{The growth slows down.} The volume growth rate falls from about 13 to about \SI{7.7}{\milli\litre\per\hour}. In latent power, $\rho_v\hlv\dot V$, this is a fall from 4.1 to \SI{2.4}{\milli\watt}.
+\item \emph{The body thins.} The bubble lengthens faster than it gains volume. Its length-averaged width $\bar w=A/\ell$ (the length-averaged blockage $\bar\beta=\bar w/W$ is used in \cref{sec:backflow}) falls from 171 to \SI{133}{\micro\metre}, and from frame 7 on a neck appears, which narrows from \SI{130}{\micro\metre} (frame 7) to \SI{94}{\micro\metre} (frame 10) and \SI{69}{\micro\metre} (frame 11) while it moves downstream.
+\end{enumerate}
+The five observations are linked by the volume budget of the bubble. With the root pinned, the length $\ell$ grows at the nose speed, so that $\dot V=H\,\dd(\ell\bar w)/\dd t\simeq H\,(\Un\bar w+\ell\,\dd\bar w/\dd t)$, with $\bar w$ the length-averaged width of observation 5. In the last interval $H\Un\bar w=\SI{16.8}{\milli\litre\per\hour}$, more than twice the measured $\dot V=\SI{7.7}{\milli\litre\per\hour}$; in the first interval the two are 14.2 and \SI{12.9}{\milli\litre\per\hour}. The difference is the thinning of the body, $\dd\bar w/\dd t<0$. Because the head keeps its width, the volume taken up by the advancing head is supplied only in part by new vapour, and the rest is given up by the body behind it. \Cref{sec:backflow} shows that this redistribution is what makes the liquid beside the head flow backward late in the event.
+
+\subsection{Domain, boundary conditions and initial condition}
+\label{sec:domain}
+
+\Cref{fig:setup} shows the geometry and the conditions of the problem as it is solved. The model is two-dimensional in the plane of the image and describes fields averaged over the depth (\cref{sec:equations}). The computational domain starts at the upstream edge of the field of view, $x=0$. This is not the inlet of the channel, whose distance from the field of view is not documented, but the images give no information further upstream. The liquid is assumed to enter there with a developed velocity profile at saturation temperature, only \SI{222}{\micro\metre} ($0.74\,W$) upstream of the root. The domain ends \SI{1000}{\micro\metre} downstream of the field of view, at $x=\SI{2726}{\micro\metre}$, so that the nose of the bubble in the late frames is not next to an artificial boundary. The side walls at $y=0$ and $y=W$ are impermeable, no-slip and adiabatic. The model imposes symmetry about the centreline $y=W/2$, and the traced outlines are symmetric by construction. The vapour is not resolved: it has a uniform pressure $p_v(t)$ and the temperature $\Tsat$ (\cref{sec:scales}). The model assumes that the bubble leaves a thin liquid film on the heated floor, which the floor heat flux then evaporates (\cref{fig:setup}b, \cref{sec:evaporation}). The computation covers the time from $t=\SI{-5.0}{\milli\second}$ to \SI{5.0}{\milli\second} (frame 11).
+
+\begin{figure}[!htbp]
+\centering
+\makebox[\textwidth][c]{\input{fig_setup}}
+\caption{The problem. (a) Plan view at true scale (the channel between the camera view and the outlet is shortened) with the traced outlines of frames 1, 6 and 10, the inlet, the side walls, the cavity and the main features of the bubble. The strip below it gives the three zones of the floor heat flux used in the model and the extent of the camera view. (b) Section along the centreline and (c) cross-section through the head, as the model assumes them; the shape of the bubble across the depth was not measured. (b) shows the heated floor, the cover, the liquid film left under the bubble and the parabolic velocity profile across the depth. (c) shows the gaps $g$ between the traced outline and the side walls and the meniscus curved across the depth. The dash-dotted line is the centreline and the dotted line the downstream end of the camera view. No condition is imposed at the outlet, and the start-up frames are not shown (\cref{tab:bcs}).}
+\label{fig:setup}
+\end{figure}
+
+The interface is not an unknown of the problem. It is the measured outline, prescribed at every instant, and the liquid must move with it. The conditions on the interface (kinematic, zero shear, pressure jump, saturation temperature) are derived in \cref{sec:interface}.
+
+The initial condition needs a remark. The first image already shows a bubble \SI{581}{\micro\metre} long. Its state at that instant, that is, the age of the liquid film under it, the temperature of the liquid around it and the velocity of the liquid, results from a history that was not imaged. Imposing an arbitrary state at frame 1 would contaminate the early frames. Instead, the computation starts before the first image and follows an outline made by a rule. The rule starts from a seed, which is the frame-1 outline shrunk about its root tip to the area of a disc \SI{150}{\micro\metre} across. The area then grows at the rate at which the floor heat flux of \cref{tab:conditions} evaporates the film under the footprint, and the outline remains the frame-1 outline scaled about the root tip, separately along and across the channel. The seed reaches the frame-1 area after \SI{5.34}{\milli\second}. Ten \emph{start-up frames} (called ghost frames in the code) are taken from this history, one frame interval apart from $t=\SI{-5.0}{\milli\second}$ to \SI{-0.5}{\milli\second}. At the first of them the bubble is \SI{274}{\micro\metre} long and \SI{100}{\micro\metre} wide, and the liquid has the steady temperature of a flow over the heaters without a bubble, which rises from $\Tsat$ at the inlet to about \SI{1.3}{\kelvin} above $\Tsat$ at the end of the field of view.
+
+The start-up frames are a modelling device, not data, and no result is reported for them. They are also not the real history of the bubble. If the event is periodic (\cref{sec:experiment}), the bubble of frame 1 is the part left on the cavity by the pinch-off of the previous cycle, and the floor under it was covered by vapour throughout that cycle. The rule replaces this history by the simplest growth that ends at the frame-1 outline. The film age, the thermal layer and the flow at frame 1 are therefore computed from an assumed history, and the results that depend on them, namely the temperature field and the identified heat flux, carry this assumption. The rule also leaves a mismatch at the join: it brings the nose to frame 1 at \SI{120}{\milli\metre\per\second}, against \SI{155}{\milli\metre\per\second} in the first imaged interval, so the interface velocity prescribed around frame 1 is not purely measured. \Cref{tab:bcs} collects all conditions.
+
+\begin{table}[!htbp]
+\centering
+\caption{Boundary and initial conditions of the two-dimensional problem. ``Exact'' means satisfied by construction of the solution, ``penalty'' means enforced through a term of the loss function (\cref{sec:method}).}
+\label{tab:bcs}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.17\textwidth}>{\raggedright\arraybackslash}p{0.31\textwidth}>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.22\textwidth}@{}}
+\toprule
+Boundary & Flow & Temperature & Enforced \\
+\midrule
+Inlet, $x=0$ & developed profile across the width, flow rate $\Qin(t)$ within 14 to \SI{16}{\milli\litre\per\hour}, $v=0$ & $T=\Tsat$ & flow rate exact; profile, $v$ and $T$ by penalty \\
+Outlet, $x=\SI{2726}{\micro\metre}$ & no condition imposed (free outflow) & none & \\
+Side walls, $y=0$ and $y=W$ & no penetration; no slip & adiabatic & no penetration exact; no slip and adiabatic by penalty \\
+Centreline, $y=W/2$ & symmetry & symmetry & exact \\
+Bubble outline & liquid moves with the measured outline; zero shear; capillary pressure jump & $T=\Tsat$ & kinematic condition and $T$ exact; shear and pressure jump by penalty \\
+Floor and cover & not boundaries of the 2D model; wall friction and floor heat flux appear as terms in the equations & & \\
+Pressure level & not fixed by any condition; only pressure differences are determined & & \\
+Start, $t=\SI{-5.0}{\milli\second}$ & none imposed & steady heated profile without a bubble, imposed more than \SI{20}{\micro\metre} from the outline; film of age zero under the bubble & penalty \\
+End, $t=\SI{5.0}{\milli\second}$ (frame 11) & none & none & \\
+\bottomrule
+\end{tabular}
+\end{table}

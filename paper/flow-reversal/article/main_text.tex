@@ -1,0 +1,365 @@
+\begin{center}
+{\Large\bfseries \articletitle\par}
+\vspace{0.5em}
+{\small December 2026}
+\end{center}
+\vspace{-0.6em}
+
+\begin{abstract}
+\noindent Thin liquid films surround bubbles confined in small channels and control heat and mass transfer in boiling, electrolysis, and microfluidics. The liquid beside such a bubble is usually pictured as at rest or moving with the imposed flow. Here we show that beside the head of a growing vapor bubble it can flow backward relative to the walls while the bubble advances and the inlet flow stays forward. The evidence is one bubble, filmed at high speed, that stays pinned at its nucleation cavity in a heated microchannel. A control-volume mass balance gives an exact criterion that needs only the bubble outlines and the inlet flow: liquid flows backward where the vapor volume upstream shrinks faster than the inlet resupplies liquid. The criterion separates taper, necking, and head widening, and identifies necking of the body, not confinement of the head, as the cause. For a steady shape it reduces to a threshold in the boiling number, density ratio, channel geometry, and one shape factor. In the recorded event the liquid reverses after 3.0 to \SI{4.1}{\milli\second} for every inlet flow in the experimental range. The hidden velocity, pressure, and temperature of the liquid are reconstructed with a physics-informed neural network that takes the measured outline as a moving interface and conserves mass by construction. The reconstructed forces match the measured shape until the last frames, where a depth-averaged model no longer closes the force balance at the head. The criterion is kinematic and can be tested on any recorded bubble.
+\end{abstract}
+
+% nomenclature of the article (the supplement has its own full list in its last note)
+\section*{Nomenclature}
+\vspace{-0.3em}
+\noindent\rule{\textwidth}{0.4pt}
+\begingroup
+\footnotesize
+\setlength{\columnsep}{1.5em}
+\setlength{\multicolsep}{2pt}
+\raggedright
+\begin{multicols}{3}
+\nomhead{Latin symbols}
+\nom{$A_1$, $A_2$}{vapor cross-section at the root end of the body and at the shoulder; $\Delta A=A_2-A_1$}
+\nom{$A_v$}{vapor cross-section at a section, $wH$}
+\nom{$C$}{factor of $\psi$ that is zero on the outline}
+\nom{$c_{p,l}$}{specific heat of the liquid}
+\nom{$D$}{vapor transfer rate through a section, $-\partial V_{\mathrm{up}}/\partial t$}
+\nom{$D_{\mathrm{neck}}$, $D_{\mathrm{head}}$, $D_{\mathrm{root}}$}{necking, head-widening, and root terms of $D$, \cref{m:eq:cvsplit}}
+\nom{$\vect{e}_x$}{unit vector along the channel}
+\nom{$F$}{normalized profile of $A_v$ along the body}
+\nom{$f$}{inflow factor, $\Qin/Q_0$, learned with the fields}
+\nom{$H$}{depth of the channel, \SI{150}{\micro\metre}}
+\nom{$\hlv$}{latent heat of evaporation}
+\nom{$I$}{shape factor of the body, the mean of $F$}
+\nom{$k_l$}{thermal conductivity of the liquid}
+\nom{$L_h$, $P_h$}{heated length of the channel and heated width under the body}
+\nom{$N_\psi$}{neural network of the stream function}
+\nom{$\nn$, $\vect{t}$}{unit normal and unit tangent of the outline}
+\nom{$p_l$, $p_v$}{pressure of the liquid and of the vapor}
+\nom{$Q_0$}{nominal inlet flow rate, \SI{15}{\milli\litre\per\hour}}
+\nom{$Q_c$}{critical inflow, the largest $D$ along the bubble}
+\nom{$\Qin$}{inlet flow rate (inflow), $\Qin(t)$}
+\nom{$Q_l$}{flow rate of liquid through a section}
+\nom{$q''$}{heat flux of the floor}
+\nom{$\mathcal{R}$}{root law: the fixed part of $r$ near the root}
+\nom{$r$}{mismatch of the pressure jump, \cref{m:eq:split}}
+\nom{$r_d$, $r_k$}{drained part and kept part of $r$}
+\nom{$T$}{depth-averaged temperature of the liquid}
+\nom{$\Tsat$}{saturation temperature}
+\nom{$t$}{time, zero at frame 1}
+\nom{$U_0$}{velocity scale, \SI{0.2}{\metre\per\second}}
+\nom{$\Ua$}{mean velocity of the liquid ahead of the bubble, $(\Qin+\dot V)/(WH)$}
+\nom{$\Uin$}{mean inlet velocity, $\Qin/(WH)$}
+\nom{$U_{\mathrm{in}}(y)$}{developed inlet velocity profile at $Q_0$}
+\nom{$\Un$}{speed of the nose}
+\nom{$\uu$, $u$}{depth-averaged velocity of the liquid and its axial component}
+\nom{$V$, $\dot V$}{vapor volume of the bubble and its growth rate}
+\nom{$V_n$}{normal speed of the outline}
+\nom{$V_{\mathrm{head}}$}{vapor volume downstream of the shoulder}
+\nom{$V_{\mathrm{up}}$}{vapor volume upstream of a section}
+\nom{$W$}{width of the channel, \SI{300}{\micro\metre}}
+\nom{$w$, $w_h$}{width of the bubble seen from above, and its value at the head}
+\nom{$x$, $y$}{coordinates along and across the channel}
+\nom{$x_s$}{length of the body, from the root tip to the shoulder}
+\nomhead{Greek symbols and groups}
+\nom{$\beta$}{blockage of the head, $w_h/W$}
+\nom{$\Gamma$}{outline of the bubble: the interface seen from above}
+\nom{$\zeta$}{factor of $\psi$ that is zero on the side walls}
+\nom{$\eta_q$}{fraction of the floor heat that produces vapor}
+\nom{$\kpar$, $\kappa_\perp$}{curvature of the interface in the plane of the image and across the depth}
+\nom{$\Lambda$}{backflow number, \cref{m:eq:lambda}; backflow for $\Lambda>1$}
+\nom{$\mu_l$, $\rho_l$}{viscosity and density of the liquid}
+\nom{$\rho_v$}{density of the vapor}
+\nom{$\xi$, $\hat\xi$}{axial distance from the root tip, and $\xi/x_s$}
+\nom{$\Pi$}{shape number of the body, \cref{m:eq:cvpi}}
+\nom{$\sigma$}{surface tension}
+\nom{$\Phi_f$}{harmonic potential that moves the liquid with the outline}
+\nom{$\psi$}{stream function of the rotational part of $\uu$}
+\nom{$\mathit{Bl}$}{boiling number, $q''/(\rho_l\Uin\hlv)$}
+\nom{$\Rey$}{Reynolds number, $\rho_lU_0W/\mu_l$}
+\nom{$\nabla^{\!\perp}$}{rotated gradient, $(\partial_y,-\partial_x)$}
+\nomhead{Terms and abbreviations}
+\setlength{\nomwidth}{41pt}
+\nom{frame}{one camera image; frame $k$ is at $t=0.5\,(k-1)$~ms}
+\nom{outline}{traced edge of the bubble, the center of the dark band of the image}
+\nom{root, nose}{upstream end of the bubble, pinned at the cavity, and its downstream end}
+\nom{head, neck}{wide front part of the bubble, and the narrowest part of the body}
+\nom{shoulder}{widest section of the head}
+\nom{body}{part of the bubble between root and head}
+\nom{gap}{liquid passage between the head and a side wall}
+\nom{overlap}{intersection over union of two shapes}
+\nom{superheat}{temperature of the liquid above saturation, $T-\Tsat$}
+\nom{r.m.s.}{root mean square}
+\nom{PINN}{physics-informed neural network}
+\end{multicols}
+\endgroup
+\vspace{-0.4em}
+\noindent\rule{\textwidth}{0.4pt}
+
+\section{Introduction}
+\label{m:intro}
+
+Bubbles that grow in confined geometries occur in flow boiling~\cite{karayiannis2017}, gas-evolving electrochemistry~\cite{angulo2020}, microfluidics~\cite{stone2004,anna2016}, and porous media~\cite{li1995}. Once such a bubble fills the cross-section of the channel it can only lengthen~\cite{verma2025}, and it remains separated from the walls by thin liquid films and, in a channel of rectangular cross-section, by liquid-filled corners~\cite{bretherton1961,aussillous2000,fuerstman2007,matin2020,matin2021bretherton}. The thickness of the films is set by the capillary number and is modified by inertia, buoyancy, and unsteady motion of the bubble~\cite{atasi2017,magnini2017,yu2018}. In microchannel flow boiling, which removes high heat fluxes from small areas and is studied for the cooling of electronics~\cite{karayiannis2017,kandlikar2002}, the evaporation of these films is regarded as the main mechanism of heat transfer~\cite{jacobi2002,thome2004,bigham2015ijhmt,matin2019,bigham2017}, and their depletion leads to dryout~\cite{matin2020,matin2023}; in isothermal flows the films can also rupture by dewetting~\cite{khodaparast2018}.
+
+In the classical picture the film deposited behind the nose of a steadily translating bubble is at rest relative to the wall~\cite{bretherton1961}. The known departures have identifiable causes: liquid leaks from the films into the corners of a rectangular channel and flows along them~\cite{fuerstman2007,khodaparast2018}, and buoyancy drives liquid through the film past a bubble in a vertical tube~\cite{bretherton1961,yu2021}. In boiling, the behavior of the films depends in addition on the dynamics of the bubble interface~\cite{bigham2015apl}: smooth elongated bubbles are associated with stationary films, whereas interfacial waves and the transition toward annular flow set the films in motion and redistribute them~\cite{matin2023,matin2021,kriz2025}. How the liquid beside a growing bubble moves therefore determines how long the wall stays wetted and how much heat it transfers.
+
+A growing confined bubble displaces liquid downstream and can also drive liquid back toward the inlet~\cite{kandlikar2002}. This reverse flow is associated with oscillations of pressure, temperature, and flow rate~\cite{wu2004} and with premature dryout~\cite{bergles2005}, and it limits the stable operation of microchannel evaporators~\cite{kandlikar2006stab}. It has been described mainly at the scale of the channel and the system. The bubble expands toward the inlet when upstream compressibility or neighboring channels accommodate the displaced liquid~\cite{kandlikar2006nucl,gedupudi2011,lin2021}, and the onset has been expressed through force-based dimensionless groups~\cite{kandlikar2004}, system-level instability models~\cite{lee2010}, and regime boundaries measured on particular test sections~\cite{wang2007}. A different, local reversal is known for confined gas threads in microfluidic junctions. There the neck collapses at a rate set by the supply of the carrier liquid~\cite{garstecki2005}, the pressure that squeezes it arises from the resistance to flow in the thin films around the emerging bubble~\cite{garstecki2006}, and liquid flowing from the tip of the thread back to its neck triggers pinch-off~\cite{vansteijn2009}. The pinch-off of a confined bubble has also been shown to follow universal dynamics~\cite{pahlavan2019}. These results concern quasi-static break-up at low capillary number without phase change. Whether the liquid beside a vapor bubble that grows by phase change can reverse while its upstream end stays pinned and the inlet flow stays forward, and under what condition, has not been established.
+
+The quantities needed to answer this question are hidden. High-speed imaging resolves the shape, displacement, and growth of a bubble with high temporal resolution~\cite{thoroddsen2008}, and thermography at the wall can follow the liquid films~\cite{matin2019}, but the velocity and the pressure of the liquid around a rapidly moving interface are not measured. Combined velocimetry, fluorescence, and thermography have been demonstrated for nucleating bubbles~\cite{voulgaropoulos2022}, at the cost of instrumentation that is rarely available in microchannels. Interface-resolving simulations provide complete fields~\cite{sussman1994,mukherjee2011,magnini2016,ferrari2018,zhang2025}, but they are forward solutions that require initial conditions, boundary conditions, wetting characteristics, and a phase-change closure. A simulation started from assumed conditions reproduces a bubble, not the bubble that was filmed. Reconstructing the state of a particular observed bubble is an inverse problem, in which the observations and the governing laws must be used together.
+
+Physics-informed neural networks (PINNs) address such problems by representing the unknown fields with neural networks and imposing the governing equations through the training loss~\cite{raissi2019,karniadakis2021}. Unlike purely data-driven reconstructions~\cite{erichson2020,zhao2024}, they can constrain quantities that were never measured. Velocity and pressure fields have been inferred from flow visualizations~\cite{raissi2020science}, and PINNs have been applied to heat-transfer problems~\cite{cai2021} and to two-phase film boiling with numerical training data~\cite{jalili2025}. A standard PINN, however, treats every condition as a soft penalty, and competing penalties are a known cause of inaccurate solutions~\cite{krishnapriyan2021,wang2021gradient}. For a confined bubble this weakness is critical. Mass conservation applied to the measured outlines already fixes how much liquid passes every section of the channel, and a solution that conserves mass only approximately can miss a reversal of that flow.
+
+Here we analyze one recorded growth event of a vapor bubble in a heated microchannel, in two steps. First, we reconstruct the depth-averaged velocity, pressure, and temperature of the liquid with a PINN formulated for this problem. The measured outline is prescribed as a moving interface and is not an unknown, and what is known exactly is built into the form of the solution~\cite{lagaris1998}: the velocity conserves mass identically and moves with the interface. The reconstruction shows that the liquid beside the head of the bubble reverses in the last part of the event, although the inlet flow stays forward, and it quantifies where a depth-averaged model no longer closes the force balance on the bubble. Second, we derive a control-volume model that explains the reversal and requires no knowledge of the flow field. It gives an exact criterion: the liquid at a section flows backward when the vapor volume upstream of it shrinks faster than the inlet resupplies liquid. Written in terms of the bubble shape, the criterion separates the contributions of taper, necking, and head widening, and for a steady shape it reduces to a threshold in the boiling number. Applied to the traced outlines, it shows that necking of the body, not confinement of the head, controls the onset. All results are statements of consistency with the images and the conservation laws; no independent measurement of the fields exists.
+
+\section{Problem definition}
+\label{m:problem}
+
+The data are twelve consecutive high-speed images, \SI{0.5}{\milli\second} apart, of FC-72 boiling in a horizontal microchannel $W=\SI{300}{\micro\metre}$ wide and $H=\SI{150}{\micro\metre}$ deep with a heated floor (\cref{m:fig:frames}, \note{sec:experiment}). The notes and figures with the prefix S that are cited here and below belong to the Supplementary Information, which gives the full account with derivations, settings, checks, and tables. The upstream end of the bubble, its \emph{root}, stays at the nucleation cavity, and its downstream end, the \emph{nose}, advances along the channel. Behind the nose the bubble has a wide \emph{head}, whose traced outline is 233 to \SI{235}{\micro\metre} wide in frames 1 to 10 and leaves a gap of about \SI{33}{\micro\metre} at each side wall. In these ten frames, the event analyzed here, the bubble lengthens from 0.58 to \SI{1.40}{\milli\metre} in \SI{4.5}{\milli\second}. The nose accelerates from 155 to \SI{229}{\milli\metre\per\second}, the growth rate $\dot V$ of the vapor volume $V$ falls from about 13 to \SI{7.7}{\milli\litre\per\hour}, and the body between root and head thins and, from frame 7 on, forms a \emph{neck} (\note{sec:kinematics}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{fig_a_frames}
+\caption{The twelve camera frames, \SI{0.5}{\milli\second} apart, each marked with its number and its time $t$ after the first frame. The frames are cropped to the interior of the channel, which is $W=\SI{300}{\micro\metre}$ wide, and mirrored so that the liquid flows from left to right. Scale bar (frame 1): \SI{500}{\micro\metre}; the scale follows from the channel width, because no scale was recorded with the images. Orange: the traced outline (frames 1 to 11), the center of the dark band, which is used as the edge of the bubble. Frames 1 to 10 are analyzed here. In frame 11 the nose has left the field of view and its outline is extrapolated there, and frame 12 belongs to the next cycle. The dark rim at the downstream edge of frames 1 and 12 belongs to a separate vapor body.}
+\label{m:fig:frames}
+\end{figure}
+
+Only the outline is measured. It is traced along the center of the dark band that images the meniscus. This is an assumption, because the band is 54 to \SI{62}{\micro\metre} thick around the head (\note{sec:outline}). The inlet flow rate is known only as a range, 14 to \SI{20}{\milli\litre\per\hour}. The heat input, the inlet temperature, and the system pressure were not measured, and no measurement of the liquid exists. The problem is therefore: find the velocity, pressure, and temperature fields of the liquid that satisfy, at every instant, mass, momentum, and energy conservation and the conditions on the measured, moving interface; establish which of their features follow from the outlines and mass conservation alone and which depend on the model; and test whether the reconstructed forces on the interface are consistent with the observed shape.
+
+\section{Model and method}
+\label{m:model}
+
+\subsection{Depth-averaged model}
+\label{m:equations}
+
+The model resolves the plane of the image, with $x$ along and $y$ across the channel, and describes fields averaged over the depth (\note{sec:equations}). With the density $\rho_l$, viscosity $\mu_l$, specific heat $c_{p,l}$, thermal conductivity $k_l$, and surface tension $\sigma$ of liquid FC-72 and the velocity scale $U_0=\SI{0.2}{\metre\per\second}$ of the nose, the Reynolds number is $\Rey=\rho_lU_0W/\mu_l=215$ and its reduced value $\Rey\,(H/W)^2/12=4.5$, so inertia exceeds the friction on the floor and the cover and must be kept. The vapor is 120 times lighter than the liquid and is treated as passive, with a uniform pressure $p_v(t)$ and the saturation temperature $\Tsat$. With a parabolic velocity profile assumed across the depth, the depth-averaged liquid velocity $\uu$, pressure $p_l$, and temperature $T$ obey
+\begin{align}
+\nabla\cdot\uu &= 0, \label{m:eq:cont}\\
+\rho_l\left(\pd{\uu}{t}+\frac{6}{5}\,\uu\cdot\nabla\uu\right) &= -\nabla p_l-\frac{12\mu_l}{H^2}\,\uu+\mu_l\nabla^2\uu, \label{m:eq:mom}\\
+\rho_lc_{p,l}\left(\pd{T}{t}+\uu\cdot\nabla T\right) &= k_l\nabla^2T+\frac{q''(x)}{H}. \label{m:eq:energy}
+\end{align}
+\Cref{m:eq:mom} is the Hele-Shaw law extended by inertia~\cite{gondret1997} and by the in-plane viscous term of Brinkman~\cite{brinkman1949}, which lets the liquid satisfy no slip on the side walls and carries the shear across the narrow gaps. The floor heat flux $q''(x)$ is not known and is inferred, in three zones, from the measured growth (\note{sec:experiment}). On the measured outline $\Gamma(t)$, with normal $\nn$, tangent $\vect{t}$, normal speed $V_n$, and in-plane curvature $\kpar$, the liquid satisfies
+\begin{gather}
+\uu\cdot\nn=V_n,\qquad \vect{t}\cdot\left(\nabla\uu+\nabla\uu^{\mathsf T}\right)\cdot\nn=0,\qquad T=\Tsat, \label{m:eq:kin}\\
+p_v(t)-p_l=\sigma\left(\frac{\pi}{4}\,\kpar+\kappa_\perp\right). \label{m:eq:jump}
+\end{gather}
+\Cref{m:eq:jump} is the depth-averaged Young--Laplace law for a meniscus between two wetted plates~\cite{park1984}. The curvature across the depth, $\kappa_\perp$, is $2/H$ with a correction for the local speed of the meniscus~\cite{bretherton1961} (\note{sec:interface}). Since $p_v$ is uniform, this condition makes the shape of the bubble a consequence of the liquid pressure along its edge.
+
+Because the liquid is incompressible and the vapor is bounded by the outline, the liquid flow rate through any section $x$ of the channel follows from the outlines and the inlet flow rate $\Qin$ alone,
+\begin{equation}
+Q_l(x,t)=\Qin(t)+\pd{V_{\mathrm{up}}}{t}, \label{m:eq:flux}
+\end{equation}
+where $V_{\mathrm{up}}$ is the vapor volume upstream of $x$, and the liquid consumed by evaporation, less than 1\% of the inflow, is neglected (\note{sec:continuity}). The inflow is written $\Qin=f(t)\,Q_0$ with $Q_0=\SI{15}{\milli\litre\per\hour}$ and an unknown factor $f(t)$ between 0.933 and 1.067, the band of 14 to \SI{16}{\milli\litre\per\hour}. The factor is learned with the fields, so the inflow can respond to the bubble, which pushes against its supply line; it rises from 14.0 to \SI{16.0}{\milli\litre\per\hour} during the event (\note{sec:overview}). The growth of the bubble is supplied by conduction to the outline and by the evaporation of a liquid film of unknown thickness left on the floor under the bubble (\note{sec:evaporation}).
+
+With the outline prescribed, the problem is over-determined: \cref{m:eq:jump} is one condition at every point of the edge, against few remaining freedoms. Its mismatch is therefore a result in itself. It is split into three parts,
+\begin{equation}
+r\equiv p_v-p_l-\sigma\left(\frac{\pi}{4}\,\kpar+\kappa_\perp\right)=\mathcal{R}(\xi)+r_d+r_k. \label{m:eq:split}
+\end{equation}
+The \emph{root law} $\mathcal{R}(\xi)$ is a fixed function of the distance $\xi$ from the root tip, zero beyond \SI{150}{\micro\metre}, which is fitted once during the training and then held. It absorbs the mismatch at the pointed root, where \cref{m:eq:jump} is not expected to hold because the in-plane radius (26 to \SI{34}{\micro\metre}) is well below the half depth. The \emph{drained part} $r_d$ is the smallest correction, in the least-squares sense along the edge, for which the outline rebuilt from the pressure lies within \SI{5}{\micro\metre} (root mean square) of the measured one. The outline is rebuilt by integrating twice along the edge the in-plane curvature that \cref{m:eq:jump} implies. The \emph{kept part} $r_k$ is the rest. The split does not relax the condition: the whole of $r-\mathcal{R}$ is penalized in the training, and the drained part is penalized a second time. It is a diagnostic that shows how much of the edge force balance the two-dimensional model does not close, and in which frames (\note{sec:depthshare}).
+
+\subsection{Physics-informed neural network with the kinematics built in}
+\label{m:method}
+
+Each unknown field is a fully connected network with random Fourier features~\cite{tancik2020} and $\tanh$ layers, with $6.1\times10^5$ trained parameters in total (\note{sec:networks}). The liquid velocity is not a free output of a network. It is written as
+\begin{equation}
+\uu=f(t)\,U_{\mathrm{in}}(y)\,\vect{e}_x+\nabla\Phi_f+\nabla^{\!\perp}\psi,\qquad \psi=\zeta(y)\,C(x,y,t)\,N_\psi(x,y,t), \label{m:eq:velocity}
+\end{equation}
+where $U_{\mathrm{in}}(y)$ is the developed inlet profile for the flow rate $Q_0$, $\vect{e}_x$ the unit vector along the channel, $\Phi_f$ a harmonic potential that moves the liquid with the measured outline, computed at each instant with the method of fundamental solutions~\cite{fairweather1998}, and $\nabla^{\!\perp}=(\partial_y,-\partial_x)$. The stream function $\psi$ carries the rotational part of the flow through the network $N_\psi$. Its factors $\zeta$ and $C$ vanish on the side walls and on the outline, respectively. Whatever the network does, this velocity is divergence-free, does not penetrate the walls, and carries the flow rate $f(t)\,Q_0$. It satisfies the kinematic condition, and with it \cref{m:eq:flux}, to the accuracy of the potentials, about $10^{-3}\,U_0$ (root mean square). The saturation temperature on the outline and the symmetry about the centerline are built in as well (\note{sec:hard}).
+
+The loss function is a weighted sum of the mean squared residuals of \cref{m:eq:mom,m:eq:energy}, weighted causally in time~\cite{wang2022causal}, of the zero-shear and pressure-jump conditions on the outline, of the inlet, no-slip, and thermal boundary conditions, and of the balance between the vapor produced and the measured growth (\note{sec:loss}). The state of the bubble at the first image results from a history that was not filmed. The computation therefore starts \SI{5}{\milli\second} earlier and follows ten start-up outlines made by a rule, for which no result is reported (\note{sec:domain}). The training takes a fixed 12{,}000 steps of the Adam optimizer, without a convergence criterion, and one realization (one random seed) was computed (\note{sec:training}). No independent measurement of the fields exists, so the solution is checked for consistency only (\note{sec:verifymethod}).
+
+\section{Results and discussion}
+\label{m:results}
+
+\subsection{The reconstructed fields and how far they can be trusted}
+\label{m:fields}
+
+\Cref{m:fig:fields} shows the reconstruction in four frames (all ten frames: \cref{fig:fields}). The liquid is everywhere at a lower pressure than the vapor, by about 60 to \SI{240}{\pascal}, and along the edge of the bubble its pressure follows the curvature of the outline. In frames 1 to 6 the jump $p_v-p_l$ is 182 to \SI{188}{\pascal} at the nose tip, 134 to \SI{141}{\pascal} at the widest section of the head and 104 to \SI{118}{\pascal} along the nearly straight body. The mean velocity in the gaps beside the head falls from \SI{271}{\milli\metre\per\second} in frame 1 to \SI{45}{\milli\metre\per\second} in frame 7 and then reverses, to $-19$, $-97$, and \SI{-213}{\milli\metre\per\second} in frames 8, 9, and 10. The depth-averaged superheat rises downstream to about \SI{1.4}{\kelvin} and is depressed around the bubble. Of the fitted unknowns, the inflow stays at the lower limit of its band up to frame 5 and is at the upper limit from frame 9 on, and the film thickness is \SI{3.96}{\micro\metre} (\notes{sec:overview}{sec:fields}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.9\textwidth]{fig_a_fields}
+\caption{The reconstruction in four frames. Left: liquid pressure relative to the vapor pressure. Center: axial liquid velocity (blue is backward; scale clipped at \SI{-300}{\milli\metre\per\second}) with instantaneous streamlines. Right: depth-averaged superheat of the liquid. The vapor region is white and the black curve is the traced outline. Flow is from left to right, and each panel spans the field of view between the side walls.}
+\label{m:fig:fields}
+\end{figure}
+
+The checks give a clear ranking (\note{sec:verification}). Continuity, symmetry, and the flow rate through every section are exact: the flux through the gaps, integrated from the velocity field, agrees with \cref{m:eq:flux} within \SI{0.5}{\milli\metre\per\second} of the mean gap speed. The momentum equation is satisfied approximately, with a residual of 5 to 26\% of the size of its terms. Within about \SI{36}{\micro\metre} of the outline the terms are several times larger than the residual, and their balance is resolved. In the open liquid the residual is as large as the inertia and the in-plane viscous term, the balance is not resolved, and pressure differences over long distances are uncertain by some tens of pascal. The zero-shear condition is not met beside the head (4 to \SI{13}{\pascal}) and on the nose in the late frames (up to \SI{44}{\pascal}), so the velocity next to the edge of the head is not reliable, although the flow rate through the gaps is. The temperature is the least certain field. The energy residual is 17 to 46\% of the size of its terms, the heat input is inferred, and the depth average hides a strongly stratified liquid. A second reconstruction, with the same initial weights and the inflow fixed at \SI{15}{\milli\litre\per\hour}, correlates with the reference above 0.98 for each field in every frame, which shows reproducibility, not accuracy.
+
+\subsection{Backflow of liquid beside the head}
+\label{m:backflow}
+
+The reversal of the flow in the gaps is not a property of the reconstruction. Write \cref{m:eq:flux} as $Q_l=\Qin-D$, with the \emph{vapor transfer rate} $D(x,t)=-\partial V_{\mathrm{up}}/\partial t$. The liquid at $x$ flows backward if and only if $D>\Qin$: wherever the bubble carries vapor forward through a section faster than evaporation replaces it upstream, liquid must fill the vacated volume, and what the inlet cannot supply comes from downstream. The largest transfer rate along the bubble, $Q_c(t)=\max_xD(x,t)$, which is found at the widest section of the head, is therefore a \emph{critical inflow}: liquid flows backward somewhere beside the bubble if and only if $\Qin<Q_c$. \Cref{m:fig:threshold}a shows that $Q_c$ rises through the event from about 5 to \SI{23.5}{\milli\litre\per\hour}. For a constant inflow of 14, 15, and \SI{16}{\milli\litre\per\hour} the backflow begins 3.0, 3.2, and \SI{3.4}{\milli\second} after frame 1, and for \SI{20}{\milli\litre\per\hour}, the upper end of the experiment's range, at \SI{4.1}{\milli\second}. With the inflow learned by the reconstruction, which rises through the event, it begins at \SI{3.4}{\milli\second}, at \SI{15.9}{\milli\litre\per\hour}. Over the whole range the liquid beside the head therefore flows backward in the last part of the event. At \SI{15}{\milli\litre\per\hour} the backward region grows to about \SI{290}{\micro\metre} in length, and the mean backward speed at the widest section reaches \SI{0.24}{\metre\per\second} in frame 10. The critical inflow is robust, because an error of the outline that does not change in time drops out of $D$: displacing the whole outline by $\pm\SI{10}{\micro\metre}$ changes $Q_c$ at frame 10 by less than 0.3\%. The gap speed is less robust, because it depends on the gap width (about 0.18 to \SI{0.35}{\metre\per\second} for the same displacement).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.74\textwidth]{fig_a_threshold}
+\caption{The threshold of backflow, from the traced outlines and mass conservation alone. (a) Critical inflow $Q_c(t)$ (line: time spline of the outlines, circles: means over each frame interval). Below the curve the liquid beside the head flows backward. Purple: inflow of the reconstruction within its band. Red dots: onset of backflow for an inflow of \SI{20}{\milli\litre\per\hour} and for the inflow of the reconstruction. (b) Backflow number $\Lambda$ of \cref{m:eq:lambda} for four constant inflows.}
+\label{m:fig:threshold}
+\end{figure}
+
+The reversal is kinematic and local (\note{sec:backflow}). The head keeps its width $w_h=\beta W$, with $\beta=0.78$, while it advances at the nose speed $\Un$. It therefore sweeps the volume $\Un\beta WH$ per unit time, of which evaporation supplies only the growth rate $\dot V$ of the bubble, so that $Q_c\simeq\Un\beta WH-\dot V$. The liquid ahead of the bubble moves at $\Ua=(\Qin+\dot V)/(WH)$, and backflow occurs when the backflow number
+\begin{equation}
+\Lambda\equiv\frac{Q_c+\dot V}{\Qin+\dot V}\simeq\frac{\beta\,\Un}{\Ua} \label{m:eq:lambda}
+\end{equation}
+exceeds one, that is when the head sweeps more volume than can move away ahead of it (\cref{m:fig:threshold}b). The excess returns through the gaps. Why the critical inflow rises during the event, and which change of the shape is responsible, is the subject of the model of \cref{m:cvmodel}.
+
+\subsection{Pressure at the nose and the force balance on the interface}
+\label{m:forces}
+
+Mass conservation fixes how much liquid passes the head. What pressure this requires is a question of momentum, and here the model and the measured shape conflict (\note{sec:nosepressure}). Relative to the nose, the liquid ahead approaches at the speed $\Un-\Ua$ and must pass through the gaps at $(\Un-\Ua)/(1-\beta)$. An inviscid estimate of the pressure difference this requires between the liquid ahead and the gaps, $\tfrac12\rho_l(\Un-\Ua)^2[(1-\beta)^{-2}-1]$, is at most \SI{13}{\pascal} in frames 1 to 6 and rises to 15, 34, 75, and \SI{146}{\pascal} in frames 7 to 10, and the reconstructed fields carry an inertial pressure rise of this size. The measured outline shows no sign of it. The shape of the nose hardly changes, and through \cref{m:eq:jump} its curvature requires the liquid at the nose tip to be 47 to \SI{50}{\pascal} below that at the widest section in every frame. The reconstructed pressure satisfies this within \SI{3}{\pascal} up to frame 6 and exceeds it by 5, 17, 37, and \SI{101}{\pascal} in frames 7 to 10.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.9\textwidth]{fig_a_forces}
+\caption{Force balance on the interface. (a) Outline rebuilt from the reconstructed edge pressure through \cref{m:eq:jump}, with the root law applied, in four frames. Gray: measured bubble. Orange: with the drained part taken out. Blue: with nothing drained. (b) Overlap (intersection over union) of the rebuilt and the measured bubble. (c) Size of the drained part (root mean square along the edge). All ten rebuilt outlines are shown in \cref{fig:rebuild}.}
+\label{m:fig:forces}
+\end{figure}
+
+\Cref{m:fig:forces} shows the same conflict as a force balance along the whole edge (\note{sec:forces}). The root law is \SI{-242}{\pascal} at the root tip. With it taken out, the mismatch of the pressure jump is 2.1 to \SI{3.3}{\pascal} (root mean square outside the last \SI{60}{\micro\metre} at the root) in the first eight frames, for a jump of 100 to \SI{190}{\pascal}, and 5.3 and \SI{13.5}{\pascal} in frames 9 and 10. With the drained part taken out as well, the outline rebuilt from the reconstructed pressure overlaps the measured bubble by 0.92 to 0.97 in all ten frames. The drained part is defined to achieve this, so the informative quantity is its size. It is at most \SI{0.2}{\pascal} in frames 1 to 7, where the overlap is 0.94 to 0.97 without its removal: there the pressure on the edge is consistent with the measured shape. It is 0.5 and \SI{0.9}{\pascal} in frames 8 and 9, and \SI{8.3}{\pascal} in frame 10 (4.5 to \SI{10.1}{\pascal} for tolerances of 10 to \SI{3}{\micro\metre}), a force of \SI{2.8}{\micro\newton}, equivalent to about two fifths of the in-plane capillary force, which is the part of the capillary force that shapes the outline. Without its removal the overlap is 0.89, 0.83, and 0.78 in frames 8 to 10. The agreement thus degrades over the last three frames, and in the last frame a substantial part of the shape-forming force balance at the head is not closed by the two-dimensional model.
+
+Two reservations apply. First, the agreement is a result of consistency and not a validation: the pressure jump and, through the drained part, the rebuilt shape were targets of the training, and the root law is fitted. Second, beside the head the early agreement rests on a shear stress on the bubble edge, which should carry none. A developed flow with the same flux past a shear-free edge would give a pressure fall of only 12 to \SI{19}{\pascal} between the widest section and the nose, against the 40 to \SI{50}{\pascal} of the reconstruction. With the inflow fixed at \SI{15}{\milli\litre\per\hour}, the drained part of frame 10 is \SI{11.7}{\pascal}, so the freedom of $\pm\SI{1}{\milli\litre\per\hour}$ reduces the unexplained part without removing it (the two runs also differ in their training history). Four physical explanations are possible, and the present data cannot separate them: a three-dimensional, unsteady flow past the head; a passage beside the head that is wider than the traced gap; an inflow that varies more than the band allows; and the limits of \cref{m:eq:jump} at a nose whose in-plane radius is only 1.6 times the half depth.
+
+\subsection{Predictability of the outline}
+\label{m:forecast}
+
+Advancing each point of the outline at its current velocity, estimated from the earlier frames only, forecasts the next frame with an overlap of 0.97 to 0.99 and an edge distance of 1.0 to \SI{3.6}{\micro\metre} (root mean square, mean \SI{1.9}{\micro\metre}) in frames 4 to 10 (\note{sec:forecast}). Three frames ahead the mean overlap is 0.94, and in the late stage the forecast nose falls about \SI{30}{\micro\metre} behind. A continuation of the current motion anticipates neither the acceleration of the nose nor the faster thinning of the body, the same processes that drive the backflow. The forecast is a kinematic continuation of the measured outline and does not use the reconstructed fields, which hold no independent information about the future of a prescribed outline.
+
+\subsection{Discussion}
+\label{m:discussion}
+
+The results differ in how strongly they depend on the model. The section fluxes, the backflow, its range, and its kinematic origin depend only on the traced outlines, on the assumption that the vapor fills the depth inside them, and on the inflow. They are independent of the momentum model and of the neural network. The pressure along the edge depends on \cref{m:eq:jump} and is checked by the rebuilt shapes, with the reservations named above. The velocity and the pressure in the open liquid rest on a momentum balance that is not resolved there, and the temperature should be read as an estimate of the mean enthalpy of the liquid column, not as a local temperature.
+
+Reverse flow in microchannel boiling is commonly described as the consequence of a confined bubble that expands toward the inlet~\cite{kandlikar2002}. The present event shows a different route. The root does not move upstream, and no reversal of the inlet flow is needed. The reversal is confined to the gaps beside the head and accompanies the transfer of vapor from the thinning body into the head before pinch-off. It recalls the flow of liquid from the tip of a confined gas thread back to its neck that precedes pinch-off in microfluidic junctions~\cite{vansteijn2009}, but it occurs here for a vapor bubble that grows by phase change and stays pinned at its cavity. Because the criterion is kinematic, it can be evaluated for any recorded bubble from its outlines and the flow rate, which makes its generality testable.
+
+The limitations are stated in full in \note{si:discussion}. The main ones are that one event was analyzed with one random initialization of the networks, that no independent measurement of the fields exists, that the inflow, the heat input, and the length scale of the images were not measured, and that the outline is the center of a thick dark band.
+
+\section{Control-volume model of the flow reversal}
+\label{m:cvmodel}
+
+The reversal was found in the reconstruction and traced to mass conservation in \cref{m:backflow}. The model of this section was built afterward to explain it. It relates the critical inflow to the visible shape of the bubble, identifies the change of shape that produces the reversal, and gives the form of the criterion for a bubble of steady shape (\note{si:cvmodel}).
+
+\subsection{The model}
+\label{m:cvshape}
+
+The control volume is the slab of channel between a fixed section upstream of the root and a section through the bubble. The balances of liquid and of vapor in this slab, combined, give \cref{m:eq:flux} whatever the speed at which the downstream section moves, without any assumption about the flow field, the viscosity, or the pressure, and for an inflow $\Qin(t)$ that changes in time, as the inflow learned by the reconstruction does. At the widest section of the head, called the \emph{shoulder}, the balance reads $Q_l=\Qin-D$, where $D$ is the vapor transfer rate of \cref{m:backflow} at the shoulder, which is there equal to $Q_c$. It is the rate at which liquid must replace vapor upstream of the shoulder, and what the inlet does not supply is drawn backward through the gaps.
+
+To express $D$ through the shape, the body is described by its length $x_s$ from the root tip to the shoulder, by the vapor cross-sections $A_1$ at its root end and $A_2$ at the shoulder, and by one number for the profile between them. With the vapor cross-section written as $A_v=A_1+\Delta A\,F(\hat\xi,t)$, where $\Delta A=A_2-A_1$ and $\hat\xi=\xi/x_s$, this number is the \emph{shape factor} $I=\int_0^1F\,\dd\hat\xi$. It is $1/2$ when the cross-section grows linearly from the root to the shoulder, and it tends to zero for a thin neck that widens only next to the head. The vapor volume upstream of the shoulder is then exactly $x_s(A_1+I\,\Delta A)$, and its rate of change at a fixed section gives, for a constant $A_1$,
+\begin{equation}
+D=\underbrace{(1-I)\,\Delta A\,\dot x_s}_{\text{taper}}\;\underbrace{-\;x_s\,\Delta A\,\dot I}_{\text{necking}}\;\underbrace{-\;x_s\,I\,\dot A_2}_{\text{head widening}}. \label{m:eq:cvterms}
+\end{equation}
+\Cref{m:fig:cvmodel}a shows the three terms. The taper term is positive whenever the head advances and leaves behind a body narrower than itself, because a fixed section that was at the shoulder soon lies in the narrower body. The necking term is positive when the body becomes slimmer relative to its ends ($\dot I<0$). The head-widening term is negative while the head still widens, because a growing head adds vapor upstream of the section and pushes liquid forward, and it vanishes once the head has reached its final width. A cross-section $A_1$ that changes adds the root term $-x_s(1-I)\dot A_1$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.97\textwidth]{fig_a_cvmodel}
+\caption{The control-volume model. (a) The three terms of \cref{m:eq:cvterms} at a section fixed in space (red, dashed). Gray, dashed: the bubble a moment earlier. Blue: the bubble now. Orange: vapor volume lost upstream of the section, which liquid must replace. Green: vapor volume gained upstream of the section, which pushes liquid forward. Red arrows: liquid drawn backward through the gaps when the loss exceeds $\Qin$. Blue arrows: liquid pushed forward. (b) The critical inflow $Q_c$ on the traced outlines, its terms, and the transfer rate $\Pi\dot V$ of a steady shape. Shaded: the inflow range of the experiment. Red dots: onset of backflow at the two ends of this range. (c) Mean liquid velocity through the shoulder section: the model, evaluated on the outlines at the inflow learned by the reconstruction, and the reconstructed velocity field. (d) Speed of the shoulder, measured and from \cref{m:eq:cvlength} with the shape frozen.}
+\label{m:fig:cvmodel}
+\end{figure}
+
+The same description of the whole bubble, whose volume is $V=x_s(A_1+I\,\Delta A)+V_{\mathrm{head}}$ with $V_{\mathrm{head}}$ the vapor volume downstream of the shoulder, gives an equation for its length,
+\begin{equation}
+\left(A_1+I\,\Delta A\right)\dot x_s=\dot V-x_s\,\Delta A\,\dot I-x_s\,I\,\dot A_2-\dot V_{\mathrm{head}}. \label{m:eq:cvlength}
+\end{equation}
+The vapor produced either lengthens the bubble or changes its shape. For a bubble of steady shape ($\dot I=\dot A_2=\dot V_{\mathrm{head}}=0$) only the taper term remains, with $\dot x_s=\dot V/(A_1+I\,\Delta A)$, and the criterion reduces to a single \emph{shape number} $\Pi$:
+\begin{equation}
+\Qin<\Pi\,\dot V,\qquad \Pi\equiv\frac{(1-I)\,\Delta A}{A_1+I\,\Delta A}. \label{m:eq:cvpi}
+\end{equation}
+For any shape, the taper term is $\Pi$ times the right side of \cref{m:eq:cvlength}. Eliminating $\dot x_s$ between \cref{m:eq:cvterms,m:eq:cvlength} therefore gives, exactly,
+\begin{equation}
+D=\Pi\,\dot V+(1+\Pi)\left(D_{\mathrm{neck}}+D_{\mathrm{head}}+D_{\mathrm{root}}\right)-\Pi\,\dot V_{\mathrm{head}}, \label{m:eq:cvsplit}
+\end{equation}
+where $D_{\mathrm{neck}}$, $D_{\mathrm{head}}$, and $D_{\mathrm{root}}$ are the necking, head-widening, and root terms (when $A_1$ changes, the root term $-x_s(1-I)\dot A_1$ is added to \cref{m:eq:cvlength} as well as to \cref{m:eq:cvterms}). The first term is the transfer rate of a steady shape. The necking, head-widening, and root terms each enter with the factor $1+\Pi$, so necking acts twice: it adds its own term to $D$, and it makes the same vapor production lengthen the bubble faster, which adds $\Pi D_{\mathrm{neck}}$ to the taper term (\note{si:cv:length}).
+
+If, at a constant inflow, the vapor is produced by a fraction $\eta_q$ of a floor heat flux $q''$ that acts over the heated width $P_h$ under the body, $\dot V=\eta_qq''P_hx_s/(\rho_v\hlv)$ grows with the length, where $\rho_v$ is the vapor density and $\hlv$ the latent heat. With the boiling number $\mathit{Bl}=q''/(\rho_l\Uin\hlv)$, where $\Uin=\Qin/(WH)$ is the mean inlet velocity, the liquid then reverses once the body is longer than
+\begin{equation}
+x_s^{\mathrm{on}}=\frac{\rho_v}{\rho_l}\,\frac{WH}{P_h}\,\frac{1}{\eta_q\,\Pi\,\mathit{Bl}}. \label{m:eq:cvonset}
+\end{equation}
+In a channel heated over the length $L_h$ this happens when $\mathit{Bl}>(\rho_v/\rho_l)\,[WH/(P_hL_h)]/(\eta_q\Pi)$, a threshold in the boiling number that is set by the density ratio, the channel geometry, the shape number, and the fraction $\eta_q$ of the floor heat that produces vapor. Boundaries between stable and unstable flow boiling have been reported as values of the ratio of heat flux to mass flux found for particular test sections~\cite{wang2007}; here a threshold of the same form follows, for the local reversal beside the head, from the geometry, the fluid properties, the shape of the bubble, and $\eta_q$.
+
+\subsection{The recorded event: what the model explains, and comparison with the reconstruction}
+\label{m:cvevent}
+
+The model was evaluated on the traced outlines with $A_v=wH$, where $w$ is the width of the outline (\cref{m:fig:cvmodel}b). The terms of \cref{m:eq:cvterms} and the root term add up to the transfer rate taken directly from its definition within \SI{0.02}{\milli\litre\per\hour}. The head keeps its width, so the head-widening term stays between $-0.9$ and \SI{0.3}{\milli\litre\per\hour}, and the root term stays between $-1.0$ and \SI{1.7}{\milli\litre\per\hour}. The shape factor falls from 0.47 to 0.21, and the shape number rises from 0.41 to 0.86. The taper term rises from 5.7 to \SI{13.8}{\milli\litre\per\hour} and the necking term from about zero to \SI{11.1}{\milli\litre\per\hour}. For a steady shape the transfer rate would be $\Pi\dot V=4.9$ to \SI{6.4}{\milli\litre\per\hour} throughout, less than half the lowest inflow of the experiment. In frame 10, \cref{m:eq:cvsplit} reads $5.6+1.86\times9.7-0.1=\SI{23.5}{\milli\litre\per\hour}$: the change of shape supplies \SI{18.0}{\milli\litre\per\hour}, or 77\%, close to the share that the thinning of the body takes in the blockage split of \note{sec:backflow}. The necking term alone is under half of the critical inflow, but with its second action through the taper term, $\Pi D_{\mathrm{neck}}=\SI{9.6}{\milli\litre\per\hour}$, necking accounts for 20.7 of the \SI{23.5}{\milli\litre\per\hour}. The head is confined from the first frame, but a confined head on a body of steady shape would not reverse the flow. The reversal sets in because the body necks. The necking is real and not an effect of the normalization of $I$: at a fixed section \SI{425}{\micro\metre} downstream of the root tip, which the shoulder passes just before frame 1, the width of the bubble falls from 232 to \SI{114}{\micro\metre} and is still falling \SI{4.5}{\milli\second} later.
+
+The model is compared with the reconstruction and with the measured motion of the outline. The first comparison is the flow through the gaps (\cref{m:fig:cvmodel}c). At the inflow learned by the reconstruction, which rises from 14.0 to \SI{16.0}{\milli\litre\per\hour}, the model gives a mean liquid velocity through the shoulder section that falls from 260 to \SI{40}{\milli\metre\per\second} in frames 1 to 7 and is $-18$, $-98$, and \SI{-215}{\milli\metre\per\second} in frames 8 to 10. The velocity field of the reconstruction, integrated across the gaps, gives 271 to \SI{45}{\milli\metre\per\second} and then $-19$, $-97$, and \SI{-213}{\milli\metre\per\second}. The two agree within \SI{12}{\milli\metre\per\second} in every frame (\SI{5}{\milli\metre\per\second} root mean square), and both reverse between frames 7 and 8. The remaining difference comes from the interpolation of the outlines in time, which the reconstruction makes with its own spline. The model gives the net flow only. In the reconstruction a part of the gap flow is already backward in frame 7 (down to \SI{-81}{\milli\metre\per\second}) while the mean is still forward, which suggests that a local reversal precedes the net one; these backward velocities lie next to the bubble edge, however, where the reconstructed velocity is not reliable (\cref{m:fields}). The second comparison is with the measured speed of the shoulder (\cref{m:fig:cvmodel}d). With all its terms \cref{m:eq:cvlength} is a volume identity and returns the measured speed. With the shape frozen it gives a speed that falls from about 150 to about \SI{100}{\milli\metre\per\second} with the falling vapor production, whereas the measured speed rises from 156 to \SI{236}{\milli\metre\per\second}: the change of shape, not the vapor production, accelerates the bubble.
+
+Three limits apply. First, the agreement with the reconstruction is a check of consistency and not an independent validation, because the reconstruction takes the same outlines as its interface and conserves mass by construction. Second, \cref{m:eq:cvpi,m:eq:cvonset} are a limiting case that this event does not reach. Its shape changes, and its vapor production does not grow with its length: the latent power of the measured growth per unit floor area under the bubble falls from 3.8 to \SI{1.5}{\watt\per\centi\metre\squared} between frames 2 and 9. Third, the vapor cross-section is inferred from a top view. With liquid films on the floor and the cover and a rounded body in place of the full depth, the onset for constant inflows of 14 to \SI{16}{\milli\litre\per\hour} moves by up to \SI{0.3}{\milli\second}, and with a body of elliptical section an inflow of \SI{20}{\milli\litre\per\hour} is no longer reached within the ten frames. The model is a bookkeeping of volume. It shows what the change of shape does to the liquid, not which force makes the body neck.
+
+\section{Conclusions}
+\label{m:conclusions}
+
+One filmed growth event of a confined vapor bubble was turned into a quantitative description of the liquid around it, with a physics-informed neural network that takes the measured outline as a prescribed interface and builds mass conservation and the kinematics of the interface into the form of the solution. (i) The liquid beside the head of the pinned bubble flows backward in the last part of the event. This follows from the outlines and mass conservation alone: the backflow sets in when the inlet flow is below a critical inflow, which rises from about 5 to \SI{23.5}{\milli\litre\per\hour} as the thinning body gives up vapor to the head. (ii) A control-volume model splits this transfer of vapor into taper, necking, and head widening, and it holds for an inflow that changes in time, as the one learned by the reconstruction does. The necking of the body, not the confinement of the head, causes the reversal: for a steady shape the transfer rate would stay at 4.9 to \SI{6.4}{\milli\litre\per\hour}, below every inflow of the experiment, and the criterion would reduce to a threshold in the boiling number. The necking, head-widening, and root terms enter the transfer rate with the factor $1+\Pi$, which reaches 1.86 in the last frame, so that necking accounts for 20.7 of the \SI{23.5}{\milli\litre\per\hour}. (iii) With the fitted root law and the drained part taken out, the outline rebuilt from the reconstructed pressure overlaps the measured bubble by 0.92 to 0.97 in all ten frames, as it must by the definition of the drained part. The informative quantity is its size: at most \SI{0.2}{\pascal} in the first seven frames. (iv) In the last frame, where the nose outruns the liquid ahead of it most strongly, it is \SI{8.3}{\pascal}, and the two-dimensional model does not close the force balance at the head. These are results of consistency, not an independent validation.
+
+\begingroup
+\footnotesize
+\setlength{\bibsep}{0.5pt}
+\setlength{\columnsep}{1.6em}
+\renewcommand{\bibsection}{\section*{References}}
+\begin{multicols}{2}
+\raggedright
+\setbiblabelwidth{99}\begin{thebibliography}{99}
+\bibitem{karayiannis2017} T. G. Karayiannis, M. M. Mahmoud, Flow boiling in microchannels: Fundamentals and applications. \emph{Appl. Therm. Eng.} \textbf{115}, 1372--1397 (2017).
+\bibitem{angulo2020} A. Angulo, P. van der Linde, H. Gardeniers, M. Modestino, D. Fern\'andez Rivas, Influence of bubbles on the energy conversion efficiency of electrochemical reactors. \emph{Joule} \textbf{4}, 555--579 (2020).
+\bibitem{stone2004} H. A. Stone, A. D. Stroock, A. Ajdari, Engineering flows in small devices: Microfluidics toward a lab-on-a-chip. \emph{Annu. Rev. Fluid Mech.} \textbf{36}, 381--411 (2004).
+\bibitem{anna2016} S. L. Anna, Droplets and bubbles in microfluidic devices. \emph{Annu. Rev. Fluid Mech.} \textbf{48}, 285--309 (2016).
+\bibitem{li1995} X. Li, Y. C. Yortsos, Theory of multiple bubble growth in porous media by solute diffusion. \emph{Chem. Eng. Sci.} \textbf{50}, 1247--1271 (1995).
+\bibitem{verma2025} A. Verma, S. Moghaddam, On the transition from bubbly to elongated bubbles flow regime: A physics-based framework. \emph{Int. J. Heat Mass Transfer} \textbf{251}, 127401 (2025).
+\bibitem{bretherton1961} F. P. Bretherton, The motion of long bubbles in tubes. \emph{J. Fluid Mech.} \textbf{10}, 166--188 (1961).
+\bibitem{aussillous2000} P. Aussillous, D. Qu\'er\'e, Quick deposition of a fluid on the wall of a tube. \emph{Phys. Fluids} \textbf{12}, 2367--2371 (2000).
+\bibitem{fuerstman2007} M. J. Fuerstman, A. Lai, M. E. Thurlow, S. S. Shevkoplyas, H. A. Stone, G. M. Whitesides, The pressure drop along rectangular microchannels containing bubbles. \emph{Lab Chip} \textbf{7}, 1479--1489 (2007).
+\bibitem{matin2020} M. Habibi Matin, S. Moghaddam, Thin liquid films formation and evaporation mechanisms around elongated bubbles in rectangular cross-section microchannels. \emph{Int. J. Heat Mass Transfer} \textbf{163}, 120474 (2020).
+\bibitem{matin2021bretherton} M. Habibi Matin, S. Moghaddam, On the extension of Bretherton theory for thin liquid films formed around elongated bubbles. \emph{Phys. Fluids} \textbf{33}, 123303 (2021).
+\bibitem{atasi2017} O. Atasi, S. Khodaparast, B. Scheid, H. A. Stone, Effect of buoyancy on the motion of long bubbles in horizontal tubes. \emph{Phys. Rev. Fluids} \textbf{2}, 094304 (2017).
+\bibitem{magnini2017} M. Magnini, A. Ferrari, J. R. Thome, H. A. Stone, Undulations on the surface of elongated bubbles in confined gas-liquid flows. \emph{Phys. Rev. Fluids} \textbf{2}, 084001 (2017).
+\bibitem{yu2018} Y. E. Yu, L. Zhu, S. Shim, J. Eggers, H. A. Stone, Time-dependent motion of a confined bubble in a tube: Transition between two steady states. \emph{J. Fluid Mech.} \textbf{857}, R4 (2018).
+\bibitem{kandlikar2002} S. G. Kandlikar, Fundamental issues related to flow boiling in minichannels and microchannels. \emph{Exp. Therm. Fluid Sci.} \textbf{26}, 389--407 (2002).
+\bibitem{jacobi2002} A. M. Jacobi, J. R. Thome, Heat transfer model for evaporation of elongated bubble flows in microchannels. \emph{J. Heat Transfer} \textbf{124}, 1131--1136 (2002).
+\bibitem{thome2004} J. R. Thome, V. Dupont, A. M. Jacobi, Heat transfer model for evaporation in microchannels. Part I: Presentation of the model. \emph{Int. J. Heat Mass Transfer} \textbf{47}, 3375--3385 (2004).
+\bibitem{bigham2015ijhmt} S. Bigham, S. Moghaddam, Microscale study of mechanisms of heat transfer during flow boiling in a microchannel. \emph{Int. J. Heat Mass Transfer} \textbf{88}, 111--121 (2015).
+\bibitem{matin2019} M. Habibi Matin, A. Fazeli, S. Moghaddam, Thermographic characterization of thin liquid film formation and evaporation in microchannels. \emph{Lab Chip} \textbf{19}, 2610--2618 (2019).
+\bibitem{bigham2017} S. Bigham, S. Moghaddam, Physics of the microchannel flow boiling process and comparison with the existing theories. \emph{J. Heat Transfer} \textbf{139}, 111503 (2017).
+\bibitem{matin2023} M. Habibi Matin, A. Kriz, S. Moghaddam, Annular liquid film thermohydraulic and intermittent dryout in microchannel flow boiling. \emph{Appl. Therm. Eng.} \textbf{219}, 119589 (2023).
+\bibitem{khodaparast2018} S. Khodaparast, O. Atasi, A. Deblais, B. Scheid, H. A. Stone, Dewetting of thin liquid films surrounding air bubbles in microchannels. \emph{Langmuir} \textbf{34}, 1363--1370 (2018).
+\bibitem{yu2021} Y. E. Yu, M. Magnini, L. Zhu, S. Shim, H. A. Stone, Non-unique bubble dynamics in a vertical capillary with an external flow. \emph{J. Fluid Mech.} \textbf{911}, A34 (2021).
+\bibitem{bigham2015apl} S. Bigham, S. Moghaddam, Role of bubble growth dynamics on microscale heat transfer events in microchannel flow boiling process. \emph{Appl. Phys. Lett.} \textbf{107}, 244103 (2015).
+\bibitem{matin2021} M. Habibi Matin, S. Moghaddam, Mechanism of transition from elongated bubbles to wavy-annular regime in flow boiling through microchannels. \emph{Int. J. Heat Mass Transfer} \textbf{176}, 121464 (2021).
+\bibitem{kriz2025} A. Kriz, S. Moghaddam, Onset of liquid films instability in microchannel flow boiling. \emph{Int. J. Heat Mass Transfer} \textbf{244}, 126964 (2025).
+\bibitem{wu2004} H. Y. Wu, P. Cheng, Boiling instability in parallel silicon microchannels at different heat flux. \emph{Int. J. Heat Mass Transfer} \textbf{47}, 3631--3641 (2004).
+\bibitem{bergles2005} A. E. Bergles, S. G. Kandlikar, On the nature of critical heat flux in microchannels. \emph{J. Heat Transfer} \textbf{127}, 101--107 (2005).
+\bibitem{kandlikar2006stab} S. G. Kandlikar, W. K. Kuan, D. A. Willistein, J. Borrelli, Stabilization of flow boiling in microchannels using pressure drop elements and fabricated nucleation sites. \emph{J. Heat Transfer} \textbf{128}, 389--396 (2006).
+\bibitem{kandlikar2006nucl} S. G. Kandlikar, Nucleation characteristics and stability considerations during flow boiling in microchannels. \emph{Exp. Therm. Fluid Sci.} \textbf{30}, 441--447 (2006).
+\bibitem{gedupudi2011} S. Gedupudi, Y. Q. Zu, T. G. Karayiannis, D. B. R. Kenning, Y. Y. Yan, Confined bubble growth during flow boiling in a mini/micro-channel of rectangular cross-section Part I: Experiments and 1-D modelling. \emph{Int. J. Therm. Sci.} \textbf{50}, 250--266 (2011).
+\bibitem{lin2021} Y. Lin, Y. Luo, W. Li, J. Li, Z. Sun, Y. Cao, W. J. Minkowycz, Numerical study of flow reversal during bubble growth and confinement of flow boiling in microchannels. \emph{Int. J. Heat Mass Transfer} \textbf{177}, 121491 (2021).
+\bibitem{kandlikar2004} S. G. Kandlikar, Heat transfer mechanisms during flow boiling in microchannels. \emph{J. Heat Transfer} \textbf{126}, 8--16 (2004).
+\bibitem{lee2010} H. J. Lee, D. Y. Liu, S.-C. Yao, Flow instability of evaporative micro-channels. \emph{Int. J. Heat Mass Transfer} \textbf{53}, 1740--1749 (2010).
+\bibitem{wang2007} G. Wang, P. Cheng, H. Wu, Unstable and stable flow boiling in parallel microchannels and in a single microchannel. \emph{Int. J. Heat Mass Transfer} \textbf{50}, 4297--4310 (2007).
+\bibitem{garstecki2005} P. Garstecki, H. A. Stone, G. M. Whitesides, Mechanism for flow-rate controlled breakup in confined geometries: A route to monodisperse emulsions. \emph{Phys. Rev. Lett.} \textbf{94}, 164501 (2005).
+\bibitem{garstecki2006} P. Garstecki, M. J. Fuerstman, H. A. Stone, G. M. Whitesides, Formation of droplets and bubbles in a microfluidic T-junction: Scaling and mechanism of break-up. \emph{Lab Chip} \textbf{6}, 437--446 (2006).
+\bibitem{vansteijn2009} V. van Steijn, C. R. Kleijn, M. T. Kreutzer, Flows around confined bubbles and their importance in triggering pinch-off. \emph{Phys. Rev. Lett.} \textbf{103}, 214501 (2009).
+\bibitem{pahlavan2019} A. A. Pahlavan, H. A. Stone, G. H. McKinley, R. Juanes, Restoring universality to the pinch-off of a bubble. \emph{Proc. Natl. Acad. Sci. U.S.A.} \textbf{116}, 13780--13784 (2019).
+\bibitem{thoroddsen2008} S. T. Thoroddsen, T. G. Etoh, K. Takehara, High-speed imaging of drops and bubbles. \emph{Annu. Rev. Fluid Mech.} \textbf{40}, 257--285 (2008).
+\bibitem{voulgaropoulos2022} V. Voulgaropoulos, G. M. Aguiar, C. N. Markides, M. Bucci, Simultaneous laser-induced fluorescence, particle image velocimetry and infrared thermography for the investigation of the flow and heat transfer characteristics of nucleating vapour bubbles. \emph{Int. J. Heat Mass Transfer} \textbf{187}, 122525 (2022).
+\bibitem{sussman1994} M. Sussman, P. Smereka, S. Osher, A level set approach for computing solutions to incompressible two-phase flow. \emph{J. Comput. Phys.} \textbf{114}, 146--159 (1994).
+\bibitem{mukherjee2011} A. Mukherjee, S. G. Kandlikar, Z. J. Edel, Numerical study of bubble growth and wall heat transfer during flow boiling in a microchannel. \emph{Int. J. Heat Mass Transfer} \textbf{54}, 3702--3718 (2011).
+\bibitem{magnini2016} M. Magnini, J. R. Thome, A CFD study of the parameters influencing heat transfer in microchannel slug flow boiling. \emph{Int. J. Therm. Sci.} \textbf{110}, 119--136 (2016).
+\bibitem{ferrari2018} A. Ferrari, M. Magnini, J. R. Thome, Numerical analysis of slug flow boiling in square microchannels. \emph{Int. J. Heat Mass Transfer} \textbf{123}, 928--944 (2018).
+\bibitem{zhang2025} Z. Zhang, G. Zhang, X. Ma, M. Tian, Three dimensional numerical simulation of slug flow boiling in microchannels. \emph{Int. J. Heat Mass Transfer} \textbf{238}, 126505 (2025).
+\bibitem{raissi2019} M. Raissi, P. Perdikaris, G. E. Karniadakis, Physics-informed neural networks: A deep learning framework for solving forward and inverse problems involving nonlinear partial differential equations. \emph{J. Comput. Phys.} \textbf{378}, 686--707 (2019).
+\bibitem{karniadakis2021} G. E. Karniadakis, I. G. Kevrekidis, L. Lu, P. Perdikaris, S. Wang, L. Yang, Physics-informed machine learning. \emph{Nat. Rev. Phys.} \textbf{3}, 422--440 (2021).
+\bibitem{erichson2020} N. B. Erichson, L. Mathelin, Z. Yao, S. L. Brunton, M. W. Mahoney, J. N. Kutz, Shallow neural networks for fluid flow reconstruction with limited sensors. \emph{Proc. R. Soc. A} \textbf{476}, 20200097 (2020).
+\bibitem{zhao2024} X. Zhao, X. Chen, Z. Gong, W. Yao, Y. Zhang, A hybrid method based on proper orthogonal decomposition and deep neural networks for flow and heat field reconstruction. \emph{Expert Syst. Appl.} \textbf{247}, 123137 (2024).
+\bibitem{raissi2020science} M. Raissi, A. Yazdani, G. E. Karniadakis, Hidden fluid mechanics: Learning velocity and pressure fields from flow visualizations. \emph{Science} \textbf{367}, 1026--1030 (2020).
+\bibitem{cai2021} S. Cai, Z. Wang, S. Wang, P. Perdikaris, G. E. Karniadakis, Physics-informed neural networks for heat transfer problems. \emph{J. Heat Transfer} \textbf{143}, 060801 (2021).
+\bibitem{jalili2025} D. Jalili, Y. Mahmoudi, Physics-informed neural networks for two-phase film boiling heat transfer. \emph{Int. J. Heat Mass Transfer} \textbf{241}, 126680 (2025).
+\bibitem{krishnapriyan2021} A. S. Krishnapriyan, A. Gholami, S. Zhe, R. M. Kirby, M. W. Mahoney, Characterizing possible failure modes in physics-informed neural networks. \emph{Adv. Neural Inf. Process. Syst.} \textbf{34}, 26548--26560 (2021).
+\bibitem{wang2021gradient} S. Wang, Y. Teng, P. Perdikaris, Understanding and mitigating gradient flow pathologies in physics-informed neural networks. \emph{SIAM J. Sci. Comput.} \textbf{43}, A3055--A3081 (2021).
+\bibitem{lagaris1998} I. E. Lagaris, A. Likas, D. I. Fotiadis, Artificial neural networks for solving ordinary and partial differential equations. \emph{IEEE Trans. Neural Netw.} \textbf{9}, 987--1000 (1998).
+\bibitem{gondret1997} P. Gondret, M. Rabaud, Shear instability of two-fluid parallel flow in a Hele-Shaw cell. \emph{Phys. Fluids} \textbf{9}, 3267--3274 (1997).
+\bibitem{brinkman1949} H. C. Brinkman, A calculation of the viscous force exerted by a flowing fluid on a dense swarm of particles. \emph{Appl. Sci. Res.} \textbf{1}, 27--34 (1949).
+\bibitem{park1984} C.-W. Park, G. M. Homsy, Two-phase displacement in Hele-Shaw cells: Theory. \emph{J. Fluid Mech.} \textbf{139}, 291--308 (1984).
+\bibitem{tancik2020} M. Tancik, P. P. Srinivasan, B. Mildenhall, S. Fridovich-Keil, N. Raghavan, U. Singhal, R. Ramamoorthi, J. T. Barron, R. Ng, Fourier features let networks learn high frequency functions in low dimensional domains. \emph{Adv. Neural Inf. Process. Syst.} \textbf{33}, 7537--7547 (2020).
+\bibitem{fairweather1998} G. Fairweather, A. Karageorghis, The method of fundamental solutions for elliptic boundary value problems. \emph{Adv. Comput. Math.} \textbf{9}, 69--95 (1998).
+\bibitem{wang2022causal} S. Wang, S. Sankaran, P. Perdikaris, Respecting causality for training physics-informed neural networks. \emph{Comput. Methods Appl. Mech. Eng.} \textbf{421}, 116813 (2024).
+\end{thebibliography}
+\end{multicols}
+\endgroup

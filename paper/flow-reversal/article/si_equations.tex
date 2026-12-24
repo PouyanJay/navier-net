@@ -1,0 +1,223 @@
+This note starts from the general equations of a liquid and its vapour separated by an evaporating interface, states the scales of the present problem, and then reduces the equations step by step to the two-dimensional model that is actually solved. Each simplification is named and, where possible, justified with the numbers of this experiment. Where a simplification is an assumption that cannot be checked with the available data, this is said. All assumptions are collected again in \cref{sec:assumptions}.
+
+\subsection{General formulation}
+\label{sec:general}
+
+Let $\vect{U}=(U_x,U_y,U_z)$ be the velocity, $P$ the pressure and $T$ the temperature in three dimensions, with $x$ along the channel, $y$ across its width and $z$ across its depth, and let $\nabla_3$ be the gradient in these three coordinates. Both phases are treated as incompressible Newtonian fluids with constant properties. In the liquid,
+\begin{align}
+\nabla_3\cdot\vect{U} &= 0, \label{eq:3dmass}\\
+\rho_l\left(\pd{\vect{U}}{t}+\vect{U}\cdot\nabla_3\vect{U}\right) &= -\nabla_3 P+\mu_l\nabla_3^2\vect{U}+\rho_l\vect{g}, \label{eq:3dmom}\\
+\rho_l c_{p,l}\left(\pd{T}{t}+\vect{U}\cdot\nabla_3 T\right) &= k_l\nabla_3^2 T, \label{eq:3denergy}
+\end{align}
+where $\vect{g}$ is the acceleration of gravity, and the same equations hold in the vapour with its own properties. Viscous heating is omitted (the ratio of viscous heating to conduction, $\mu_lU_0^2/(k_l\Delta T_0)$ with the scales of \cref{sec:scales}, is $3\times10^{-4}$). At the interface $\Gamma$, with unit normal $\nn$ pointing from the vapour into the liquid and normal velocity $V_n$, the two phases are coupled by the jump conditions
+\begin{align}
+\dot m'' &= \rho_l\,(V_n-\vect{U}_l\cdot\nn)=\rho_v\,(V_n-\vect{U}_v\cdot\nn), \label{eq:jumpmass}\\
+P_v-P_l &= \sigma\kappa-\dot m''^{\,2}\left(\frac{1}{\rho_v}-\frac{1}{\rho_l}\right)+\nn\cdot\left(\vect{\tau}_v-\vect{\tau}_l\right)\cdot\nn, \label{eq:jumpnormal}\\
+\vect{t}\cdot\vect{\tau}_l\cdot\nn &= \vect{t}\cdot\vect{\tau}_v\cdot\nn-\vect{t}\cdot\nabla_s\sigma, \label{eq:jumptang}\\
+\dot m''\,\hlv &= k_l\,\pd{T}{n}\Big|_l-k_v\,\pd{T}{n}\Big|_v, \label{eq:jumpenergy}\\
+T_l=T_v &= \Tsat(P_v). \label{eq:jumptemp}
+\end{align}
+Here $\dot m''$ is the mass flux from liquid to vapour (positive for evaporation), $\kappa$ is the sum of the two principal curvatures of the interface (positive for a convex bubble), $\vect{\tau}=\mu(\nabla_3\vect{U}+\nabla_3\vect{U}^{\mathsf T})$ is the viscous stress, $\vect{t}$ is any unit tangent and $\nabla_s$ the surface gradient. \Cref{eq:jumpmass} conserves mass. \Cref{eq:jumpnormal,eq:jumptang} are the normal and tangential momentum balances, and the second term of \cref{eq:jumpnormal} is the recoil of the evaporating liquid. \Cref{eq:jumpenergy} is the energy balance (the Stefan condition), and \cref{eq:jumptemp} states local thermodynamic equilibrium. On solid walls the velocity vanishes. On the heated floor the liquid receives the flux $q''(x)$, and the cover and the side walls are taken adiabatic.
+
+\subsection{Scales and dimensionless groups}
+\label{sec:scales}
+
+Lengths are scaled with the channel width $W$, velocities with $U_0=\SI{0.2}{\metre\per\second}$ (the order of the measured nose speed, \cref{tab:kinematics}), time with $t_0=W/U_0=\SI{1.5}{\milli\second}$, pressure with $\rho_lU_0^2=\SI{64.1}{\pascal}$, and temperature differences with $\Delta T_0=\SI{1}{\kelvin}$, so that $\theta=(T-\Tsat)/\Delta T_0$ is the superheat in kelvin. Dimensionless variables carry an asterisk. The resulting groups are listed in \cref{tab:groups}. They lead to the following simplifications.
+
+\begin{table}[!htbp]
+\centering
+\caption{Dimensionless groups of the problem, evaluated with the properties of \cref{tab:fluid}, $W=\SI{300}{\micro\metre}$, $H=\SI{150}{\micro\metre}$, $D_h=\SI{200}{\micro\metre}$, $U_0=\SI{0.2}{\metre\per\second}$, $\Uin=\SI{92.6}{\milli\metre\per\second}$ and $\Delta T_0=\SI{1}{\kelvin}$.}
+\label{tab:groups}
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Group & Definition & Value & Meaning \\
+\midrule
+Reynolds number & $\Rey=\rho_lU_0W/\mu_l$ & 215 & inertia / in-plane viscous stress \\
+Inlet Reynolds number & $\rho_l\Uin D_h/\mu_l$ & 66.5 & at \SI{15}{\milli\litre\per\hour}, laminar \\
+Reduced Reynolds number & $\Rey\,(H/W)^2/12$ & 4.5 & inertia / wall friction \\
+Weber number & $\Web=\rho_lU_0^2W/\sigma$ & 2.30 & dynamic / capillary pressure \\
+Capillary number & $\Capn=\mu_lU_0/\sigma$ & 0.0107 & viscous / capillary stress \\
+Bond number & $\Bon=(\rho_l-\rho_v)|\vect{g}|D_h^2/\sigma$ & 0.075 & gravity / capillarity (0.042 on $H$) \\
+Prandtl number & $\Pran=c_{p,l}\mu_l/k_l$ & 9.41 & \\
+P\'eclet number & $\Pen=\Rey\,\Pran$ & 2028 & advection / conduction of heat \\
+Jakob number & $\Jak=c_{p,l}\Delta T_0/\hlv$ & 0.0130 & sensible / latent heat, per kelvin \\
+Density ratio & $\rho_l/\rho_v$ & 119.6 & \\
+Viscosity ratio & $\mu_l/\mu_v$ & 37.2 & \\
+Aspect ratio & $\varepsilon=H/W$ & 0.5 & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{enumerate}[leftmargin=1.6em,itemsep=0.15em,topsep=0.2em]
+\item \emph{Gravity is neglected.} The Bond number is 0.075, and the capillary length $\sqrt{\sigma/((\rho_l-\rho_v)|\vect{g}|)}=\SI{732}{\micro\metre}$ is five times the depth.
+\item \emph{The vapour is dynamically passive.} Its density and viscosity are 120 and 37 times smaller than the liquid's. A vapour stream at the nose speed in a slot \SI{150}{\micro\metre} deep loses $12\mu_vU_0/H^2\approx\SI{1.3}{\pascal}$ per millimetre, that is 1 to \SI{2}{\pascal} over the length of the bubble. This is two orders of magnitude below the capillary pressure and one order below its variation along the outline. The vapour pressure is therefore taken uniform in space, $P_v=p_v(t)$, and the vapour exerts no shear on the liquid. The neglected variation is, however, of the size of the residual mismatch of a few pascal that is analysed in \cref{sec:depthshare}, and it is one of its possible contributions.
+\item \emph{The vapour is at saturation temperature.} This is an assumption. No energy equation is solved in the vapour, and the heat that the floor delivers to a spot that has dried out is not accounted for.
+\item \emph{Surface tension is uniform.} The interface is at $\Tsat$ everywhere, so there is no Marangoni stress and the last term of \cref{eq:jumptang} vanishes. Together with item 2, the tangential condition becomes zero shear on the liquid side.
+\item \emph{Vapour recoil and viscous normal stress are dropped from \cref{eq:jumpnormal}.} Even at the highest heat flux used here, $\dot m''=q_h/\hlv=\SI{0.77}{\kilogram\per\metre\squared\per\second}$ gives a recoil pressure $\dot m''^{\,2}/\rho_v=\SI{0.04}{\pascal}$, which is negligible. The viscous normal stress of the liquid on the outline is $-2\mu_l(\kpar V_n+\partial u_t/\partial s)$, with $\kpar$ the curvature of the outline in the plane of the image, $u_t$ the tangential velocity and $s$ the arc length. At the nose, where the in-plane radius $R$ is about \SI{120}{\micro\metre}, its first part is $2\mu_lV_n/R\approx\SI{1.5}{\pascal}$, and the whole is of order 1 to \SI{4}{\pascal}. This is one to two percent of $\sigma\kappa$ (100 to \SI{350}{\pascal}) and is dropped, but like the vapour pressure loss it is not small compared with the residual mismatch of \cref{sec:depthshare}.
+\item \emph{The saturation temperature is constant.} By the Clausius--Clapeyron relation, $\dd \Tsat/\dd P=\Tsat(1/\rho_v-1/\rho_l)/\hlv=\SI{2.9e-4}{\kelvin\per\pascal}$ (with $\Tsat=\SI{329.8}{\kelvin}$), so pressure differences of a few hundred pascal shift $\Tsat$ by at most \SI{0.1}{\kelvin}.
+\item \emph{Evaporation does not move the liquid.} The liquid velocity relative to the interface is $\dot m''/\rho_l$. In units of $U_0$ it is $(\Jak/\Pen)\,\partial\theta/\partial n^*$, with $\Jak/\Pen=6.4\times10^{-6}$, which is below $10^{-4}$ for the temperature gradients found here. The liquid therefore moves with the interface, $\vect{U}_l\cdot\nn=V_n$, and the liquid volume consumed by evaporation is neglected: the liquid is divergence-free everywhere. The same mass flux is not negligible for the vapour, because one unit of liquid volume makes 120 units of vapour volume. It is the source of the bubble's growth (\cref{sec:evaporation}).
+\item \emph{Inertia must be kept.} The reduced Reynolds number is 4.5, so inertia exceeds the friction on the floor and the cover, and $\Web=2.3$ means that dynamic pressures of order $\rho_lU_0^2=\SI{64}{\pascal}$ are comparable with the capillary pressure differences that shape the bubble. A Darcy (Hele-Shaw) law without inertia is not adequate.
+\end{enumerate}
+
+\subsection{Depth-averaged flow of the liquid}
+\label{sec:momentum}
+
+The channel is shallower than it is wide, and the camera sees it from above. The model therefore resolves the plane $(x,y)$ and represents the depth by an assumed profile. Let $\langle\cdot\rangle=H^{-1}\int_0^H\cdot\,\dd z$ denote the average over the depth, and let
+\begin{equation}
+\uu(x,y,t)=\langle(U_x,U_y)\rangle,\qquad p_l(x,y,t),\qquad T(x,y,t)
+\end{equation}
+be the depth-averaged in-plane velocity, the pressure (taken independent of $z$) and the depth-averaged temperature. From here on $T$ denotes this average. The in-plane velocity is assumed to keep the parabolic profile of a developed flow between two plates, with no velocity across the depth,
+\begin{equation}
+(U_x,U_y)=\uu(x,y,t)\,\varphi(z),\qquad \varphi(z)=6\,\frac{z}{H}\left(1-\frac{z}{H}\right),\qquad U_z=0. \label{eq:profile}
+\end{equation}
+Averaging \cref{eq:3dmass,eq:3dmom} over the depth with this profile gives the continuity equation of the average and three statements about the momentum. The unsteady term keeps the coefficient one, because $\langle\varphi\rangle=1$. The convective term acquires the factor $\langle\varphi^2\rangle=6/5$~\citeS{si:gondret1997}. The viscous term splits into an in-plane part, $\mu_l\nabla^2\uu$, and the friction on the floor and the cover, $\mu_l\,[\partial_z(U_x,U_y)]_0^H/H=-12\mu_l\uu/H^2$. With $\nabla$ now the gradient in the plane, the liquid obeys
+\begin{align}
+\nabla\cdot\uu &= 0, \label{eq:continuity}\\
+\rho_l\left(\pd{\uu}{t}+\frac{6}{5}\,\uu\cdot\nabla\uu\right) &= -\nabla p_l-\frac{12\mu_l}{H^2}\,\uu+\mu_l\nabla^2\uu. \label{eq:momentum}
+\end{align}
+\Cref{eq:momentum} is the Hele-Shaw (Darcy) law~\citeS{si:saffman1958} extended by inertia and by the in-plane viscous term of Brinkman~\citeS{si:brinkman1949}. The Brinkman term is essential here. It lets the liquid satisfy no slip on the side walls, where the Darcy law alone admits only no penetration, and it carries the shear across the narrow gaps beside the head, which are only \SI{33}{\micro\metre} wide and therefore much narrower than the channel is deep. Far from walls and interface the Brinkman term is small and the velocity profile across the width is flat. Towards each side wall the velocity falls to zero within a layer of thickness $H/\sqrt{12}=\SI{43}{\micro\metre}$. In dimensionless form,
+\begin{equation}
+\pd{\uu^*}{t^*}+\frac{6}{5}\,\uu^*\cdot\nabla^*\uu^*=-\nabla^*p_l^*-\frac{12}{\varepsilon^2\Rey}\,\uu^*+\frac{1}{\Rey}\nabla^{*2}\uu^*, \label{eq:momentumstar}
+\end{equation}
+where the friction coefficient is $12/(\varepsilon^2\Rey)=0.223$.
+
+\paragraph{Limits of the depth average.} Three conditions behind \cref{eq:profile,eq:momentum} are not well met in this experiment, and they must be kept in mind when the results are read. First, the lubrication argument assumes that the flow varies slowly in the plane compared with the depth, whereas here $H/W=0.5$ and the gaps beside the head are narrower than the depth. Second, a parabolic profile needs time to establish. After a change of the driving force it relaxes with the time constant of its slowest mode, $H^2/(\pi^2\nu_l)=\SI{8.2}{\milli\second}$, almost twice the duration of the event, and in one frame interval vorticity diffuses from the floor and the cover over only $\sqrt{\nu_l\,\SI{0.5}{\milli\second}}=\SI{12}{\micro\metre}$. The steady inlet flow is developed, but the flow that the bubble sets up within milliseconds is closer to a plug with thin wall layers than to a parabola. Third, even where both conditions hold, the plain average of the parabolic profile is not the consistent first-order inertial correction of the Darcy law, which carries the coefficients $6/5$ on the unsteady term and $54/35$ on the convective term~\citeS{si:ruyerquil2001} instead of 1 and $6/5$. For all three reasons the true wall friction and the true inertia of the flow around the bubble differ from the terms of \cref{eq:momentum}, by amounts that the model cannot represent. The part of the interface force balance that the model does not close is quantified in \cref{sec:depthshare,sec:forces}.
+
+\subsection{Mass conservation as a kinematic identity}
+\label{sec:continuity}
+
+Because the liquid is divergence-free and the vapour is bounded by the outline, the volume of liquid that crosses any section of the channel follows from the motion of the outline and from the inlet flow rate, without reference to the momentum balance. Let $A_v(x,t)$ be the cross-section of vapour at station $x$, $V_{\mathrm{up}}(x,t)=\int_0^xA_v\,\dd x'$ the vapour volume upstream of that station, and $\dot M_{\mathrm{up}}(x,t)$ the rate at which liquid evaporates upstream of it. The mass balances of the two phases between the inlet and the station give the liquid flow rate through the section,
+\begin{equation}
+Q_l(x,t)=\Qin(t)+\pd{V_{\mathrm{up}}}{t}-\frac{\dot M_{\mathrm{up}}}{\rho_l}\;\simeq\;\Qin(t)+\pd{V_{\mathrm{up}}}{t},\qquad \dot M_{\mathrm{up}}=\rho_v\left(\pd{V_{\mathrm{up}}}{t}+Q_v\right), \label{eq:sectionflux}
+\end{equation}
+where $Q_v$ is the vapour flow rate through the section. The dropped term is the liquid consumed by evaporation upstream of the station. It is at most $(\rho_v/\rho_l)\,\dot V=\SI{0.11}{\milli\litre\per\hour}$, less than one percent of the inflow. \Cref{eq:sectionflux} is an identity. It holds for any flow field and for any inflow $\Qin(t)$, constant or not, and it contains no model of the momentum, and it is the basis of the backflow analysis of \cref{sec:backflow}.
+
+The accuracy of the identity is that of its inputs. The inflow $\Qin$ is known only within a range (\cref{sec:experiment}). The vapour cross-section is taken as $A_v=w(x,t)\,H$, with $w$ the width of the traced outline: the vapour is assumed to fill the depth inside the outline. This ignores the liquid films on the floor and the cover (a few percent of the section) and the rounding of the meniscus across the depth, and it depends on which line within the dark band is taken as the outline (\cref{sec:outline}). These uncertainties are larger than the dropped term.
+
+The inlet flow rate is written $\Qin(t)=f(t)\,Q_0$ with $Q_0=\SI{15}{\milli\litre\per\hour}$ and a smooth factor $f(t)$ confined to $0.933\le f\le1.067$, which is the range 14 to \SI{16}{\milli\litre\per\hour}. The factor is an unknown of the problem. A fixed inflow is the special case $f=1$. Allowing a small variation acknowledges that a growing bubble pushes against its supply line, and it shows whether the momentum balance favours a change of the inflow (\cref{sec:backflow}). Whatever the bubble does, the inlet carries $\Qin(t)$, so all liquid displaced by the growth of the bubble leaves through the outlet. The backflow analysis of \cref{sec:backflow} and the control-volume model of \cref{si:cvmodel} compare the transfer rate with this inflow at the same instant, so they hold for the inflow as it changes in time.
+
+\subsection{Energy equation of the liquid}
+\label{sec:energy}
+
+Averaging \cref{eq:3denergy} over the depth, the conduction across the depth integrates to the wall fluxes, $k_l[\partial_zT]_0^H/H=q''(x)/H$ for a heated floor and an adiabatic cover. The advective term is closed by assuming that the temperature is uniform across the depth, so that $\langle (U_x,U_y)T\rangle=\uu\,T$. This gives, in the liquid,
+\begin{equation}
+\rho_lc_{p,l}\left(\pd{T}{t}+\uu\cdot\nabla T\right)=k_l\nabla^2T+\frac{q''(x)}{H}, \label{eq:energy}
+\end{equation}
+or, in dimensionless form,
+\begin{equation}
+\pd{\theta}{t^*}+\uu^*\cdot\nabla^*\theta=\frac{1}{\Pen}\nabla^{*2}\theta+q^*\chi(x), \label{eq:energystar}
+\end{equation}
+with $q^*=q_wW/(\rho_lc_{p,l}U_0\Delta T_0H)=0.0425$ and $\chi(x)=q''(x)/q_w$ equal to 0, 8.67 and 1 in the three heater zones of \cref{fig:setup}. The source acts only where the floor is covered by liquid. Under the bubble the same wall flux evaporates the liquid film instead (\cref{sec:evaporation}). The velocity and the pressure do not depend on the temperature in this model (properties are constant), so the uncertain heat input does not affect the reconstructed flow.
+
+\paragraph{Limit of the depth average.} Heat diffuses even more slowly than vorticity. In the \SI{4.5}{\milli\second} of the event it penetrates $\sqrt{a_l\,\SI{4.5}{\milli\second}}=\SI{12}{\micro\metre}$ from the floor, and a liquid particle moving at the mean inlet speed crosses the heated part of the field of view in about \SI{16}{\milli\second}, during which heat penetrates about \SI{22}{\micro\metre}. The real liquid therefore carries a thin hot layer on the floor under a core at inlet temperature, and $T(x,y,t)$ of \cref{eq:energy} is the mean enthalpy of the liquid column, not the temperature at any particular height. The difference is large. After the \SI{4}{\milli\second} that the liquid needs to cross the hot zone, the surface temperature of a floor heated at $q_h$ has risen by $2q_h\sqrt{a_lt/\pi}/k_l\approx\SI{15}{\kelvin}$, while the depth-averaged superheat is about \SI{1}{\kelvin}. The closure $\langle(U_x,U_y)T\rangle=\uu T$ also transports this heat at the mean speed, although a layer 10 to \SI{20}{\micro\metre} thick on the floor moves at less than three quarters of it. The temperature field of this work must be read with these limits in mind.
+
+\subsection{Evaporation and the growth of the bubble}
+\label{sec:evaporation}
+
+Vapour is produced in two places.
+
+\emph{At the outline}, the liquid conducts heat to the interface, which is at $\Tsat$. With the vapour at uniform temperature, \cref{eq:jumpenergy} reduces to
+\begin{equation}
+\dot m''=\frac{k_l}{\hlv}\,\pd{T}{n}\Big|_{l}. \label{eq:mflux}
+\end{equation}
+
+\emph{Under the bubble}, the advancing meniscus leaves a thin liquid film on the floor (\cref{fig:setup}b). The film model is deliberately minimal. A film of uniform initial thickness $\delta_\mu$ is deposited at the instant $t_c(x,y)$ at which the outline first covers the point $(x,y)$. It is evaporated by the local floor flux at the rate $q''(x)/(\rho_l\hlv)$ and is therefore gone after its lifetime
+\begin{equation}
+t_f(x)=\frac{\rho_l\hlv\,\delta_\mu}{q''(x)}. \label{eq:filmlife}
+\end{equation}
+While the film lasts, the whole floor flux under it goes into latent heat. Afterwards the spot is dry and produces no vapour. The thickness $\delta_\mu$ is one unknown constant of the problem, identified from the measured growth. For orientation, the film that a meniscus moving at $U_0$ deposits between two plates is of order $1.34\,\Capn^{2/3}(H/2)=\SI{4.9}{\micro\metre}$~\citeS{si:bretherton1961,si:aussillous2000}.
+
+To write the balance of vapour volume, let $\uu$ denote, in this subsection only, the depth-averaged velocity of whichever phase occupies the point $(x,y)$. It is divergence-free inside each phase except for the two sources of vapour volume, $\nabla\cdot\uu=S$, with
+\begin{equation}
+S=\underbrace{\frac{q''(x)\,\omega}{\hlv H}\left(\frac{1}{\rho_v}-\frac{1}{\rho_l}\right)}_{\text{film under the bubble}}\;+\;\underbrace{\dot m''\left(\frac{1}{\rho_v}-\frac{1}{\rho_l}\right)\delta_\Gamma}_{\text{outline}}, \label{eq:source}
+\end{equation}
+where $\omega(x,y,t)$ equals one where the floor under the bubble is wet and zero elsewhere, and $\delta_\Gamma$ is the Dirac distribution carried by the outline. The source has no support in the liquid, so \cref{eq:continuity} is unchanged. (In the computation the second term is spread over a Gaussian band with a standard deviation of \SI{15}{\micro\metre}, and the edges of the heater zones and the end of the film's life are smoothed in the same spirit.) Integrating $\nabla\cdot\uu=S$ over the region enclosed by a contour on the liquid side of the outline, where $\uu\cdot\nn=V_n$, and using $\oint_\Gamma V_n\,\dd s=\dd A/\dd t$ gives the growth law of the projected area $A$ of the bubble,
+\begin{equation}
+\frac{\dd A}{\dd t}=\left(\frac{1}{\rho_v}-\frac{1}{\rho_l}\right)\left[\frac{1}{\hlv H}\int_{\text{bubble}}q''\,\omega\;\dd x\,\dd y+\oint_\Gamma\dot m''\,\dd s\right]. \label{eq:growth}
+\end{equation}
+The left-hand side is taken from the images (as differences of the segmented bubble area between neighbouring frames). \Cref{eq:growth} is one condition per instant on the sum of the two contributions. It cannot separate them. How the growth is divided between the film and the outline rests on the film model and on the heat flux distribution, which was itself identified from the same growth data (\cref{sec:experiment}).
+
+\subsection{Conditions on the bubble outline}
+\label{sec:interface}
+
+In the two-dimensional model the interface is the measured outline $\Gamma(t)$, with in-plane normal $\nn$, tangent $\vect{t}$, in-plane curvature $\kpar$ (positive where the bubble is convex) and normal speed $V_n$. They follow from the traced outlines and their interpolation in time (\cref{sec:outline}). The conditions on the liquid at the outline are
+\begin{align}
+\uu\cdot\nn &= V_n, &&\text{(kinematic)} \label{eq:kinematic}\\
+\vect{t}\cdot\left(\nabla\uu+\nabla\uu^{\mathsf T}\right)\cdot\nn &= 0, &&\text{(zero shear)} \label{eq:shear}\\
+T &= \Tsat, &&\text{(equilibrium)} \label{eq:tsat}\\
+p_v(t)-p_l &= \sigma\left(\frac{\pi}{4}\,\kpar+\kappa_\perp\right). &&\text{(pressure jump)} \label{eq:laplace}
+\end{align}
+\Cref{eq:kinematic,eq:tsat} follow from the simplifications of \cref{sec:scales}. \Cref{eq:shear,eq:laplace} are closures: they carry the tangential and the normal stress balance of a three-dimensional meniscus over to the depth-averaged description. \Cref{eq:shear} applies the zero-shear condition to the depth-averaged velocity. \Cref{eq:laplace} is the depth-averaged form of the Young--Laplace law for a meniscus between two wetted plates~\citeS{si:park1984}, and will be called the two-curvature rule. The meniscus is curved in two directions (\cref{fig:setup}c). Its curvature across the depth, $\kappa_\perp$, is not resolved by a two-dimensional model and must be supplied. For a static meniscus it is $2/H$, which gives a pressure jump $2\sigma/H=\SI{111}{\pascal}$. For a moving meniscus that deposits or collects a film it depends on the local speed through the local capillary number $\Capn_n=\mu_lV_n/\sigma$~\citeS{si:bretherton1961,si:park1984},
+\begin{equation}
+\kappa_\perp=\frac{2}{H}\times
+\begin{cases}
+1+\beta_a\,\Capn_n^{2/3}, & V_n>0\ \text{(advancing)},\\[2pt]
+1-\beta_r\,|\Capn_n|^{2/3}, & V_n<0\ \text{(receding)}.
+\end{cases} \label{eq:kperp}
+\end{equation}
+At $V_n=U_0$ the advancing correction is 18\%, or \SI{20}{\pascal}. The in-plane curvature enters with the weight $\pi/4$, which accounts for the fact that the outline stands for a meniscus that is rounded across the depth. Near the root the bubble is taken to be attached to the floor over a dry patch. There $\kappa_\perp$ is replaced by $(1-a)\,\kappa_\perp+a\,(1+\cos\theta_a)/H$, where $(1+\cos\theta_a)/H$ is the value for a meniscus that meets the floor at an apparent contact angle $\theta_a$ and the wetted cover at zero angle, and the weight $a$ falls from one at the root tip to zero over a patch of fitted length. The angle $\theta_a$ is a fitted constant between 0 and \ang{39}. The upper bound is the evaporating contact angle of FC-72 at \SI{1}{\kelvin} superheat~\citeS{si:raj2012} plus an assumed margin of \ang{30}.
+
+Three remarks on the validity of \cref{eq:laplace,eq:kperp} are needed.
+\begin{itemize}[leftmargin=1.6em,itemsep=0.1em,topsep=0.2em]
+\item The rule is an expansion for an in-plane radius of curvature much larger than the half depth $H/2=\SI{75}{\micro\metre}$. At the nose the in-plane radius is about \SI{120}{\micro\metre} in all frames, only 1.6 times the half depth, so the rule is used at the limit of its range even there. At the root it is used outside its range (\cref{sec:depthshare}).
+\item The speed correction of \cref{eq:kperp} was derived for creeping flow. Here $\rho_lU_0^2(H/2)/\sigma=0.58$, so inertia may alter it~\citeS{si:aussillous2000}.
+\item The coefficients are $\beta_a=3.72$ and $\beta_r=1.13$. The advancing value is Bretherton's original one. Accurate solutions of the underlying lubrication problem give $\beta_a=3.88$, which is close. On the receding parts of the outline (about two thirds to four fifths of its length, where the body thins, with $|V_n|$ up to \SI{50}{\milli\metre\per\second}) the speed correction lowers the required jump by up to \SI{2.4}{\pascal}.
+\end{itemize}
+
+\Cref{eq:laplace} is the condition that makes the shape of the bubble a consequence of the forces on it. Since $p_v$ is uniform, the liquid pressure along the outline must mirror the outline's curvature: where the outline is strongly curved the liquid pressure must be low. A reconstruction of the pressure field is credible only to the extent that it satisfies this condition on the measured shape, and \cref{sec:forces} tests it by rebuilding the shape from the reconstructed pressure.
+
+\subsection{What the two-dimensional edge condition cannot carry: the third-dimension share}
+\label{sec:depthshare}
+
+The problem as posed is over-determined. With the outline prescribed, the kinematic and the zero-shear condition already close the flow problem for a given inflow. The pressure-jump condition is then one further condition at every point of the outline, against only a few remaining freedoms: the vapour pressure $p_v(t)$, the inflow factor $f(t)$ and the constants of the root patch. It can be satisfied only as far as the model and the measurement are mutually consistent. The mismatch that remains is therefore a central result, and it is defined at every point of the outline as
+\begin{equation}
+r=p_v-p_l-\sigma\left(\frac{\pi}{4}\,\kpar+\kappa_\perp\right). \label{eq:mismatch}
+\end{equation}
+It would vanish if the two-dimensional model, the traced outline, the assumed conditions and the numerical solution were all exact. It collects the errors of all four.
+
+Two contributions are expected from the geometry alone. At the root, the in-plane radius of the traced outline is 26 to \SI{34}{\micro\metre}, well below the half depth, and the in-plane term of the rule alone amounts to 190 to \SI{250}{\pascal} there. The rule cannot be expected to hold at such a tip. (Whether the tip is a three-dimensional meniscus attached to the floor, or whether its small radius partly reflects the tracing of a dark band that is solid over its last \SI{97}{\micro\metre}, cannot be decided from the images.) At the head in the late frames, the liquid turns around the nose within a distance comparable with the depth (\cref{sec:backflow}), and the depth-averaged momentum law of \cref{eq:momentum} can be expected to misrepresent the pressure this produces.
+
+To keep these contributions visible instead of hiding them in a single number, the mismatch is split into three parts,
+\begin{equation}
+r=\underbrace{\mathcal{R}(\xi)}_{\text{root law}}+\underbrace{r_d}_{\text{drained}}+\underbrace{r_k}_{\text{kept}}. \label{eq:split}
+\end{equation}
+
+\emph{The root law} $\mathcal{R}(\xi)$ is a fixed function of the axial distance $\xi$ from the root tip, the same at every instant, and zero beyond $\xi=\SI{150}{\micro\metre}$. It is fitted once, by least squares, to the mismatch that an intermediate solution shows on the tail of the bubble (the part upstream of the widest section), and is then held. Whatever part of that mismatch depends only on the distance from the root tip is absorbed at the time of the fit, whatever its origin. After the fit the law cannot change, so it cannot absorb errors that develop later.
+
+\emph{The drained part} $r_d$ is the smallest correction, in the least-squares sense along the edge, that is needed for the forces to be compatible with the measured shape. It is defined through a shape test on each half of the outline (above and below the centreline) at each instant. A pressure error $e$ on the edge is equivalent to an error $e/(\sigma\pi/4)$ in its in-plane curvature. Integrated once along the edge it tilts the edge, and integrated a second time it displaces it. With $s$ the arc length from the nose tip, the displacement of the edge rebuilt from a pressure error $e$ is, to first order,
+\begin{equation}
+\Delta\vect{x}(s)=-\frac{4}{\pi\sigma}\int_0^{s}\nn(s')\int_0^{s'}\left[e(s'')+c\right]\dd s''\,\dd s'+\lambda\left[\vect{x}(s)-\vect{x}(0)\right],\qquad \eta=\nn\cdot\Delta\vect{x}, \label{eq:rebuildlin}
+\end{equation}
+where $c$ is a uniform pressure offset (the level of $p_v$ is immaterial), $\lambda$ a uniform stretch, and $\eta$ the displacement normal to the edge. The drained part is the solution of
+\begin{equation}
+\min_{r_d,\,c,\,\lambda}\int_{\Gamma_h}r_d^{\,2}\,\dd s\quad\text{subject to}\quad\left[\frac{1}{|\Gamma_h|}\int_{\Gamma_h}\eta^2\,\dd s\right]^{1/2}\le\epsilon_s\quad\text{and}\quad\Delta\vect{x}(s_{\mathrm{root}})=\vect{0}, \label{eq:drain}
+\end{equation}
+with $e=r-\mathcal{R}-r_d$ in \cref{eq:rebuildlin}, $\Gamma_h$ one half of the outline of length $|\Gamma_h|$, and $\epsilon_s=\SI{5}{\micro\metre}$ the shape tolerance (three camera pixels, about one seventh of the liquid gap beside the head). Both tips are held: the nose tip is the start of the integration and the root tip is fixed by the last condition, which determines $c$ and $\lambda$. If the outline rebuilt from the forces as they are already lies within the tolerance, nothing is drained.
+
+\emph{The kept part} $r_k$ is what remains. The sum $r-\mathcal{R}=r_d+r_k$ is called the mismatch outside the root law.
+
+Four points define the status of this split.
+\begin{enumerate}[leftmargin=1.6em,itemsep=0.1em,topsep=0.2em]
+\item \emph{The split does not relax the pressure-jump condition.} Only the root law changes what the fields are asked to satisfy. In the computation, the whole of $r-\mathcal{R}$, drained part included, is penalised at the full weight of the condition, and the drained part is penalised a second time in proportion to its size (\cref{sec:loss}). The drained part is a diagnostic of the solution and an additional penalty. It is not a force that has been removed from the two-dimensional balance.
+\item \emph{The split cannot identify causes.} The mismatch lumps together the three-dimensional effects named above, the terms dropped from the jump condition (the vapour pressure loss and the viscous normal stress, each of order 1 to \SI{4}{\pascal}), errors in the curvature and the speed of the traced outline, and the residual error of the numerical solution. The root law and the drained part are called the \emph{third-dimension share} in this work because they are large where the depth-averaged description is known to fail, at the pointed root and around the head in the late frames. This attribution is an interpretation.
+\item \emph{Agreement after the split is not a test.} The root law and the drained part are both defined from the solution's own mismatch. A bubble rebuilt from the forces with the drained part taken out fits the measured outline within $\epsilon_s$ by construction. The informative results are how much has to be drained, in which frames, and how well the forces rebuild the shape when nothing is drained (\cref{sec:forces}).
+\item \emph{The drained part is a lower bound.} It is the smallest correction that restores the shape. Its distribution along the edge shows where a correction restores the shape most efficiently, which need not be where the model fails.
+\end{enumerate}
+On the root cap (the last \SI{60}{\micro\metre} of arc before the root tip) and downstream of the field of view the pointwise pressure-jump condition is not enforced, and no split is made in the start-up frames.
+
+\subsection{Summary of the model and of its assumptions}
+\label{sec:assumptions}
+
+The unknowns are the liquid velocity $\uu(x,y,t)$, the liquid pressure $p_l(x,y,t)$, the liquid temperature $T(x,y,t)$, the vapour pressure $p_v(t)$, the inflow factor $f(t)$, the film thickness $\delta_\mu$, and the apparent contact angle $\theta_a$ with the two constants that set the length of the root patch. They are required to satisfy \cref{eq:continuity,eq:momentum,eq:energy} in the liquid, the conditions of \cref{eq:kinematic,eq:shear,eq:tsat,eq:laplace} on the measured outline (with the split of \cref{eq:split}), the growth law of \cref{eq:growth}, and the boundary and initial conditions of \cref{tab:bcs}. No initial condition is imposed on the velocity. Its irrotational part is fixed at every instant by the outline and the inflow, and the memory of its initial rotational part decays with the time constant $H^2/(12\nu_l)=\SI{6.7}{\milli\second}$, comparable with the \SI{5}{\milli\second} of start-up that precede the first image. No condition is imposed at the outlet. Only pressure differences are determined, because no pressure level is imposed anywhere, and pressures are reported relative to the vapour pressure.
+
+The main assumptions are:
+\begin{enumerate}[leftmargin=1.6em,itemsep=0.1em,topsep=0.2em]
+\item The flow and temperature are depth-averaged with a parabolic velocity profile and a uniform temperature across the depth. This is not well satisfied for a millisecond event in a channel with $H/W=0.5$ (\cref{sec:momentum,sec:energy}).
+\item The outline is the centre of the dark band of the images, the vapour fills the depth inside it, and the outline is symmetric about the centreline (\cref{sec:outline}). The kinematic results of \cref{sec:backflow} rest on this assumption and on the inflow.
+\item The pressure jump follows the two-curvature rule of \cref{eq:laplace,eq:kperp}, with the root law and the drained part accounting for what it does not carry (\cref{sec:depthshare}).
+\item The inlet flow is a developed profile with a flow rate between 14 and \SI{16}{\milli\litre\per\hour}. The floor heat flux is the three-zone distribution inferred from the growth, and the inlet liquid is at saturation (\cref{sec:experiment}).
+\item The liquid film under the bubble has one initial thickness everywhere and is evaporated by the local floor flux without lateral flow or conduction (\cref{sec:evaporation}). The dry patch assumed at the root in the pressure-jump condition is a separate closure and is not coupled to this film model.
+\item The vapour is passive (uniform pressure, saturation temperature, no shear), the interface is at constant $\Tsat$ in local equilibrium, properties are constant, and gravity, vapour recoil, the viscous normal stress, Marangoni stress and viscous heating are neglected (\cref{sec:scales}).
+\item The side walls and the cover are adiabatic. Heat conduction in the solid walls and the thermal mass of the heater are not modelled.
+\end{enumerate}

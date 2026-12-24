@@ -1,0 +1,12 @@
+[2026-08-09 00:39:48,404][naviernet.cli][INFO] - run_name=nose-probe-warmup dataset=Series-1 stage=train
+[2026-08-09 00:39:48,404][naviernet.cli][INFO] - output dir: ~/Developer/personal/naviernet-nose-bench/outputs/nose-probe-warmup
+[2026-08-09 00:39:48,407][naviernet.pipeline][INFO] - === stage: train ===
+[2026-08-09 00:39:48,435][naviernet.training][INFO] - front geometry on: root (x*=0.7493, y*=0.4877), nose from x*=2.5912 at rate 0.860, w0=0.4550
+[2026-08-09 00:39:48,756][naviernet.training][INFO] - root supervision on: 9 frames [1, 2, 3, 4, 5, 6, 7, 8, 9], bluntness targets 0.638 -> 0.872, 48 cap samples
+[2026-08-09 00:39:48,757][naviernet.training][INFO] - training steps 1-1500 on cpu
+[2026-08-09 00:39:49,466][naviernet.training][INFO] - step     1 | lr=2.00e-03 | data=1.80e-01 vof=1.74e+00 div=5.66e-03 src=1.45e-03 bc=2.99e-02 darcy=5.42e-04 kinematic=3.62e-02 laplace=3.59e+00 energy=1.82e+00 evap=1.75e+00 root_sdf=1.44e-01 root_blunt=6.67e-03
+[2026-08-09 00:44:51,992][naviernet.training][INFO] - step   500 | lr=2.00e-03 | data=4.66e-02 vof=5.80e-03 div=2.48e-03 src=4.59e-02 bc=8.20e-04 darcy=5.56e-03 kinematic=8.50e-03 laplace=4.51e+00 energy=1.20e+00 evap=8.76e-01 root_sdf=1.85e-03 root_blunt=2.17e-04
+[2026-08-09 00:49:54,529][naviernet.training][INFO] - step  1000 | lr=1.00e-03 | data=4.49e-02 vof=6.12e-03 div=1.21e-03 src=4.16e-02 bc=4.71e-04 darcy=6.40e-03 kinematic=8.26e-03 laplace=4.50e+00 energy=1.24e+00 evap=8.59e-01 root_sdf=1.76e-03 root_blunt=1.61e-04
+[2026-08-09 00:54:59,177][naviernet.training][INFO] - step  1500 | rebalanced weights: data=10 vof=1.61 div=1.45 src=0.1 bc=20.7 darcy=5.59 kinematic=1.9 laplace=1 energy=0.571 evap=1
+[2026-08-09 00:54:59,679][naviernet.training][INFO] - step  1500 | lr=1.00e-03 | data=4.75e-02 vof=5.10e-03 div=5.91e-03 src=5.35e-02 bc=3.19e-04 darcy=6.86e-03 kinematic=7.46e-03 laplace=4.56e+00 energy=1.28e+00 evap=8.36e-01 root_sdf=1.36e-03 root_blunt=1.14e-04
+[2026-08-09 00:54:59,693][naviernet.training][INFO] - checkpoint written to ~/Developer/personal/naviernet-nose-bench/outputs/nose-probe-warmup/checkpoints/ckpt.pt (1500 steps total)

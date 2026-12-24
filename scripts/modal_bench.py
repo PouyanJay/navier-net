@@ -1,4 +1,5 @@
-"""Run the trusted-fields acceptance benchmark on a rented GPU through Modal.
+"""Run the paper's reconstruction, and the other benchmarks, on a rented GPU
+through Modal.
 
 The pipeline is unchanged: each remote function runs the ``naviernet`` CLI on a
 container that holds this checkout's ``src`` and ``configs`` and the processed
@@ -8,9 +9,13 @@ kept on a Modal volume as well.
 
 Usage, from the repository root (after ``modal token new`` once)::
 
-    modal run scripts/modal_bench.py --mode time                 # 60 steps, per-step cost
-    modal run scripts/modal_bench.py --mode bench --seeds 0,1,2  # the acceptance run
-    modal run scripts/modal_bench.py --mode bench --seeds 0 --gpu A100
+    modal run scripts/modal_bench.py                  # the paper's run, paper-s0
+    modal run scripts/modal_bench.py --mode time      # 60 steps, per-step cost
+    modal run scripts/modal_bench.py --mode bench --prefix my-run --overrides "..."
+
+The default is the run of the paper (paper/flow-reversal): the recipe below,
+seed 0, on one H100, in two launches (steps 1 to 5,000, then 5,001 to 12,000
+with the drained part on). It takes about three hours.
 
 Each seed is one container; the seeds run in parallel. Only the code, the
 configs and the 2.7 MB processed archive leave this machine.
@@ -20,6 +25,7 @@ from __future__ import annotations
 
 import io
 import os
+import shutil
 import subprocess
 import sys
 import tarfile
@@ -31,11 +37,16 @@ import modal
 REPO = Path(__file__).resolve().parents[1]
 REMOTE_ROOT = "/root/navier-net"
 DATASET = "Series-1-w300"
-# The acceptance configuration (docs/plans/trustworthy-hidden-fields-plan.md).
-RECIPE = ["experiment=trusted_w300", "model=trusted", "training=trusted"]
-RUN_PREFIX = "trust-wpf"
-GPU = "A10G"
+# The paper's reconstruction (paper/flow-reversal, the run ghost15-15-s0):
+# tests/test_paper_run.py holds this recipe to that run's saved config.
+RECIPE = ["experiment=ghost_w300", "model=paper", "training=paper", "scales=paper"]
+RUN_PREFIX = "paper"
+GPU = "H100"
 CPUS = 4
+# The step the drained part starts at. Its root law is fitted to the pressure
+# the physics stage has trained by then and held, so the run stops there and
+# is continued with model.depth_drain=true (training._require_trained_pressure).
+DRAIN_FROM_STEP = 5000
 # The exact kinematic condition costs about 70% more per step (about 7 h for
 # 12000 steps on the A10); a timeout is not retried, so leave room.
 TIMEOUT_S = 12 * 3600
@@ -180,6 +191,23 @@ def _completed_steps(run_name: str) -> int:
     return int(state["done"])
 
 
+def _train_and_evaluate(run_name: str, seed: int, extra: list[str]) -> str | None:
+    """Train the steps left to the target, then evaluate (with the audit);
+    returns the evaluate stage's failure, if any."""
+    remaining = _target_steps(extra) - _completed_steps(run_name)
+    if remaining > 0:
+        print(f"{run_name}: {remaining} steps to train", flush=True)
+        _cli(_common(run_name, seed, [*extra, f"training.steps={remaining}", "stage=train"]))
+        volume.commit()
+    failure = None
+    try:
+        _cli(_common(run_name, seed, [*extra, "stage=evaluate"]))
+    except subprocess.CalledProcessError as exc:
+        failure = f"evaluate stage failed: {exc}"
+    volume.commit()
+    return failure
+
+
 @app.function(
     image=image, gpu=GPU, cpu=CPUS, memory=8192, timeout=TIMEOUT_S, volumes={OUTPUTS: volume}
 )
@@ -199,24 +227,40 @@ def bench(
     ``overrides`` are extra Hydra overrides, space-separated, applied after the
     recipe to both stages, so an experiment on top of the recipe is recorded in
     the run's own config snapshot."""
-    extra = overrides.split()
     run_name = f"{prefix}-s{seed}"
-    remaining = _target_steps(extra) - _completed_steps(run_name)
-    if remaining > 0:
-        print(f"{run_name}: {remaining} steps to train", flush=True)
-        _cli(_common(run_name, seed, [*extra, f"training.steps={remaining}", "stage=train"]))
-        volume.commit()
-    failure = None
-    try:
-        _cli(_common(run_name, seed, [*extra, "stage=evaluate"]))
-    except subprocess.CalledProcessError as exc:
-        failure = f"evaluate stage failed: {exc}"
-    volume.commit()
+    failure = _train_and_evaluate(run_name, seed, overrides.split())
     return run_name, _pack(run_name), failure
 
 
+@app.function(
+    image=image, gpu=GPU, cpu=CPUS, memory=8192, timeout=TIMEOUT_S, volumes={OUTPUTS: volume}
+)
+def paper(seed: int, prefix: str = RUN_PREFIX) -> tuple[str, bytes | None, bytes, str | None]:
+    """The paper's run in its two launches, in one container: the recipe to
+    DRAIN_FROM_STEP without the drained part, its state kept aside on the
+    volume as ``<run>-step5000``, then on to the recipe's 12,000 steps with it.
+
+    Returns the run's name, the first launch's directory, the run's directory
+    and any evaluate failure. A restarted container skips what is done."""
+    run_name = f"{prefix}-s{seed}"
+    early_name = f"{run_name}-step{DRAIN_FROM_STEP}"
+    failures = []
+    if _completed_steps(run_name) < DRAIN_FROM_STEP:
+        failures.append(
+            _train_and_evaluate(run_name, seed, [f"training.steps={DRAIN_FROM_STEP}"])
+        )
+        shutil.copytree(f"{OUTPUTS}/{run_name}", f"{OUTPUTS}/{early_name}", dirs_exist_ok=True)
+        volume.commit()
+    failures.append(_train_and_evaluate(run_name, seed, ["model.depth_drain=true"]))
+    early = _pack(early_name) if Path(OUTPUTS, early_name).exists() else None
+    failure = "; ".join(f for f in failures if f) or None
+    return run_name, early, _pack(run_name), failure
+
+
 # --- the step-cost sweep (--mode sweep) ----------------------------------------
-# What the next runs train: the trusted recipe with the test settings on top.
+# What the runs after it trained (October 2026): the trusted recipe with the
+# test settings on top.
+SWEEP_RECIPE = ["experiment=trusted_w300", "model=trusted", "training=trusted"]
 SWEEP_EXTRAS = [
     "training.weights.energy_liquid=10.0",
     "training.weights.brinkman=5.0",
@@ -253,7 +297,7 @@ def _time_physics_steps(label: str, scale: int, device: str, threads: int) -> di
     run_name = f"sweep-{label}-x{scale}"
     overrides = [
         f"dataset={DATASET}",
-        *RECIPE,
+        *SWEEP_RECIPE,
         *SWEEP_EXTRAS,
         f"run_name={run_name}",
         f"training.device={device}",
@@ -325,14 +369,15 @@ def _unpack(run_name: str, payload: bytes) -> Path:
 
 @app.local_entrypoint()
 def main(
-    mode: str = "time",
-    seeds: str = "0,1,2",
+    mode: str = "paper",
+    seeds: str = "0",
     gpu: str = GPU,
     prefix: str = RUN_PREFIX,
     overrides: str = "",
 ) -> None:
-    """``time`` measures the per-step cost; ``bench`` runs the seeds in parallel
-    under ``prefix`` (a new prefix for a new configuration; the same one resumes)."""
+    """``paper`` makes the paper's run; ``time`` measures the per-step cost;
+    ``bench`` runs the recipe with ``overrides`` for the seeds in parallel under
+    ``prefix`` (a new prefix for a new configuration; the same one resumes)."""
     # The functions as declared, unless another card is asked for: a function
     # re-optioned at run time is a separate object, and only the declared one
     # has been seen to dispatch a `.map` promptly.
@@ -347,9 +392,12 @@ def main(
     if mode == "sweep":
         _sweep()
         return
-    if mode != "bench":
-        raise SystemExit("mode must be 'time', 'sweep' or 'bench'")
     wanted = [int(s) for s in seeds.split(",") if s.strip()]
+    if mode == "paper":
+        _paper(wanted, gpu, prefix)
+        return
+    if mode != "bench":
+        raise SystemExit("mode must be 'paper', 'time', 'sweep' or 'bench'")
     print(
         f"dispatching seeds {wanted} on {gpu} as {prefix}-s* {overrides}".rstrip(), flush=True
     )
@@ -364,6 +412,26 @@ def main(
             print(f"a seed failed: {result}", flush=True)
             continue
         run_name, payload, failure = result
+        print(f"downloaded {_unpack(run_name, payload)}", flush=True)
+        if failure:
+            print(f"{run_name}: {failure}; audit it locally", flush=True)
+
+
+def _paper(wanted: list[int], gpu: str, prefix: str) -> None:
+    """The paper's run for each seed, both launches in one container; each
+    download lands beside the others, never over one."""
+    runner = paper if gpu == GPU else paper.with_options(gpu=gpu)
+    print(f"dispatching the paper's run, seeds {wanted} on {gpu} as {prefix}-s*", flush=True)
+    for result in runner.map(
+        wanted, kwargs={"prefix": prefix}, order_outputs=False, return_exceptions=True
+    ):
+        if isinstance(result, Exception):
+            print(f"a seed failed: {result}", flush=True)
+            continue
+        run_name, early, payload, failure = result
+        if early is not None:
+            early_name = f"{run_name}-step{DRAIN_FROM_STEP}"
+            print(f"downloaded {_unpack(early_name, early)}", flush=True)
         print(f"downloaded {_unpack(run_name, payload)}", flush=True)
         if failure:
             print(f"{run_name}: {failure}; audit it locally", flush=True)

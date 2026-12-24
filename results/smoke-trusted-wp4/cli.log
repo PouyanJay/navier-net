@@ -1,0 +1,35 @@
+[2026-10-15 02:23:16,019][naviernet.cli][INFO] - run_name=smoke-trusted-wp4 dataset=Series-1-w300 stage=train
+[2026-10-15 02:23:16,019][naviernet.cli][INFO] - output dir: ./outputs/smoke-trusted-wp4
+[2026-10-15 02:23:16,023][naviernet.pipeline][INFO] - === stage: train ===
+[2026-10-15 02:23:16,076][naviernet.training][INFO] - front geometry on: root (x*=0.7725, y*=0.5028), nose from x*=2.6713 at rate 0.887, w0=0.4691
+[2026-10-15 02:23:16,645][naviernet.training][INFO] - root supervision on: 9 frames [1, 2, 3, 4, 5, 6, 7, 8, 9], bluntness targets 0.637 -> 0.872, 48 cap samples
+[2026-10-15 02:23:16,646][naviernet.training][INFO] - background flux by energy balance: latent_power_mW_mean=3.08 latent_power_mW_max=3.84 cavity_power_mW=0.628 heated_footprint_mm2=0.517 q_wall_estimate_W_cm2=0.475
+[2026-10-15 02:23:16,647][naviernet.training][INFO] - training steps 1-20 on cpu
+[2026-10-15 02:23:21,004][naviernet.training][INFO] - step     1 | lr=2.00e-03 | data=1.99e-01 vof=4.79e-01 div=3.19e-03 bc=3.14e-02 brinkman=1.53e-04 vapour_potential=1.05e-03 kinematic=3.76e-02 laplace=4.20e+00 energy_liquid=2.72e-03 theta_bc=8.49e-01 root_sdf=1.44e-01 root_blunt=6.66e-03 mass_bal=1.02e+00 mass_bal_max=1.20e+00 causal_eps=1.00e-02 causal_min_weight=9.29e-01
+[2026-10-15 02:23:36,271][naviernet.training][INFO] - step     5 | lr=2.00e-03 | data=1.77e-01 vof=4.18e-01 div=2.47e-03 bc=3.03e-02 brinkman=5.19e-04 vapour_potential=9.91e-04 kinematic=2.54e-02 laplace=4.20e+00 energy_liquid=1.69e-02 theta_bc=1.33e+00 root_sdf=1.30e-01 root_blunt=2.89e-03 mass_bal=1.06e-02 mass_bal_max=2.17e-01 causal_eps=1.00e-02 causal_min_weight=9.37e-01
+[2026-10-15 02:23:36,902][naviernet.training][INFO] - step     6 | Stage-B physics engaged (brinkman, vapour_potential, kinematic, laplace, energy_liquid, theta_bc)
+[2026-10-15 02:23:50,830][naviernet.training][INFO] - step    10 | rebalanced weights: data=10 vof=1.29 div=31.6 bc=6.94 brinkman=1 vapour_potential=91.3 kinematic=9.4 laplace=1 energy_liquid=4.62 theta_bc=1.46
+[2026-10-15 02:23:53,334][naviernet.training][INFO] - step    10 | lr=2.00e-03 | data=1.66e-01 vof=3.12e-01 div=1.50e-03 bc=1.64e-02 brinkman=2.48e-01 vapour_potential=5.61e-04 kinematic=2.46e-02 laplace=9.23e-01 energy_liquid=2.10e-02 theta_bc=4.75e-01 root_sdf=1.29e-01 root_blunt=7.06e-04 mass_bal=1.69e-01 mass_bal_max=5.55e-01 causal_eps=1.00e-02 causal_min_weight=8.86e-01
+[2026-10-15 02:24:08,039][naviernet.training][INFO] - step    15 | lr=2.00e-03 | data=1.62e-01 vof=2.16e-01 div=3.81e-04 bc=2.80e-02 brinkman=3.53e-03 vapour_potential=1.28e-04 kinematic=1.92e-02 laplace=3.21e-01 energy_liquid=1.59e-02 theta_bc=4.84e-01 root_sdf=1.15e-01 root_blunt=6.13e-04 mass_bal=7.18e-03 mass_bal_max=2.13e-01 causal_eps=1.00e-02 causal_min_weight=9.43e-01
+[2026-10-15 02:24:24,254][naviernet.training][INFO] - step    20 | rebalanced weights: data=10 vof=1.61 div=160 bc=9.96 brinkman=9.68 vapour_potential=571 kinematic=21.1 laplace=1 energy_liquid=20.5 theta_bc=8.4
+[2026-10-15 02:24:28,026][naviernet.training][INFO] - step    20 | lr=2.00e-03 | data=1.69e-01 vof=2.31e-01 div=3.66e-04 bc=1.65e-02 brinkman=1.40e-02 vapour_potential=9.85e-05 kinematic=1.77e-02 laplace=1.90e-01 energy_liquid=8.06e-03 theta_bc=4.88e-01 root_sdf=9.27e-02 root_blunt=9.60e-04 mass_bal=4.73e-02 mass_bal_max=4.00e-01 causal_eps=1.00e-02 causal_min_weight=8.86e-01
+[2026-10-15 02:24:28,046][naviernet.training][INFO] - checkpoint written to ./outputs/smoke-trusted-wp4/checkpoints/ckpt.pt (20 steps total)
+[2026-10-15 02:25:04,416][naviernet.cli][INFO] - run_name=smoke-trusted-wp4 dataset=Series-1-w300 stage=evaluate
+[2026-10-15 02:25:04,418][naviernet.cli][INFO] - output dir: ./outputs/smoke-trusted-wp4
+[2026-10-15 02:25:04,422][naviernet.pipeline][INFO] - === stage: evaluate ===
+[2026-10-15 02:25:04,519][naviernet.training][INFO] - front geometry on: root (x*=0.7725, y*=0.5028), nose from x*=2.6713 at rate 0.887, w0=0.4691
+[2026-10-15 02:25:05,081][naviernet.evaluation][INFO] - trajectory written to ./outputs/smoke-trusted-wp4/trajectory.json
+[2026-10-15 02:25:05,911][naviernet.front_kinematics][INFO] - front-velocity report written to ./outputs/smoke-trusted-wp4/front_velocity.json
+[2026-10-15 02:25:06,043][naviernet.evaluation][INFO] - IoU per frame: {1: 0.754, 2: 0.72, 3: 0.711, 4: 0.694, 5: 0.668, 6: 0.632, 7: 0.6, 8: 0.558, 9: 0.506, 10: 0.459}
+[2026-10-15 02:25:06,043][naviernet.evaluation][INFO] - inferred nose speed: 145 mm/s
+[2026-10-15 02:25:06,044][naviernet.evaluation][INFO] - metrics written to ./outputs/smoke-trusted-wp4/metrics.json
+[2026-10-15 02:31:42,784][naviernet.cli][INFO] - run_name=smoke-trusted-wp4 dataset=Series-1-w300 stage=evaluate
+[2026-10-15 02:31:42,784][naviernet.cli][INFO] - output dir: ./outputs/smoke-trusted-wp4
+[2026-10-15 02:31:42,788][naviernet.pipeline][INFO] - === stage: evaluate ===
+[2026-10-15 02:31:42,878][naviernet.training][INFO] - front geometry on: root (x*=0.7725, y*=0.5028), nose from x*=2.6713 at rate 0.887, w0=0.4691
+[2026-10-15 02:31:43,483][naviernet.evaluation][INFO] - trajectory written to ./outputs/smoke-trusted-wp4/trajectory.json
+[2026-10-15 02:31:44,320][naviernet.front_kinematics][INFO] - front-velocity report written to ./outputs/smoke-trusted-wp4/front_velocity.json
+[2026-10-15 02:31:44,451][naviernet.evaluation][INFO] - IoU per frame: {1: 0.754, 2: 0.72, 3: 0.711, 4: 0.694, 5: 0.668, 6: 0.632, 7: 0.6, 8: 0.558, 9: 0.506, 10: 0.459}
+[2026-10-15 02:31:44,451][naviernet.evaluation][INFO] - inferred nose speed: 145 mm/s
+[2026-10-15 02:31:44,457][naviernet.evaluation][INFO] - metrics written to ./outputs/smoke-trusted-wp4/metrics.json
+[2026-10-15 02:31:52,146][naviernet.audit][INFO] - audit: mirror=FAIL(4.58) residuals=FAIL(0.461) flux=FAIL(0.289) heat=FAIL(0.997)

@@ -1,0 +1,40 @@
+\begin{tikzpicture}[font=\footnotesize,>=Latex,line cap=round,line join=round,x=1cm,y=1cm]
+\definecolor{liq}{HTML}{EAF1F8}\definecolor{ink}{HTML}{1C2430}\definecolor{mut}{HTML}{5B6675}\definecolor{acc}{HTML}{2F6FB5}\definecolor{org}{HTML}{D9631E}
+% channel
+\fill[liq] (0,0) rectangle (13.6,3.0);
+\draw[ink,line width=0.9pt] (0,0) -- (13.6,0); \draw[ink,line width=0.9pt] (0,3.0) -- (13.6,3.0);
+\fill[pattern=north east lines,pattern color=mut!60] (0,3.0) rectangle (13.6,3.22); \fill[pattern=north east lines,pattern color=mut!60] (0,-0.22) rectangle (13.6,0);
+% bubble: pinned root, thinning body, wide head
+\draw[ink,line width=0.9pt,fill=white] (1.6,1.5)
+  .. controls (1.75,1.95) and (2.6,2.12) .. (4.0,2.12)
+  .. controls (5.6,2.12) and (6.2,1.93) .. (7.2,1.98)
+  .. controls (8.2,2.03) and (8.7,2.66) .. (9.75,2.66)
+  .. controls (10.75,2.66) and (11.3,2.1) .. (11.3,1.5)
+  .. controls (11.3,0.9) and (10.75,0.34) .. (9.75,0.34)
+  .. controls (8.7,0.34) and (8.2,0.97) .. (7.2,1.02)
+  .. controls (6.2,1.07) and (5.6,0.88) .. (4.0,0.88)
+  .. controls (2.6,0.88) and (1.75,1.05) .. (1.6,1.5) -- cycle;
+\fill[ink] (1.6,1.5) circle (1.4pt);
+\node[ink,anchor=north] at (1.6,-0.3) {root, pinned};
+% inlet
+\foreach \y in {0.5,1.0,1.5,2.0,2.5} {\draw[acc,->,line width=0.5pt] (-0.9,\y) -- (-0.15,\y);}
+\node[acc,anchor=east,align=right] at (-1.0,1.5) {inflow\\$\Qin$};
+% growth
+\node[ink] at (3.9,1.5) {vapour, growth $\dot V$};
+% thinning
+\draw[org,->,line width=0.7pt] (6.6,2.55) -- (6.6,2.02); \draw[org,->,line width=0.7pt] (6.6,0.45) -- (6.6,0.98);
+\node[org,anchor=south] at (6.6,3.28) {body thins};
+\node[org,anchor=north] at (6.6,-0.3) {vapour moves into the head};
+\draw[org,->,line width=0.7pt] (7.0,1.5) -- (8.6,1.5);
+% nose speed
+\draw[ink,->,line width=0.8pt] (11.35,1.5) -- (12.35,1.5) node[anchor=south,pos=0.55] {$\Un$};
+% liquid ahead
+\foreach \y in {0.45,2.55} {\draw[acc,->,line width=0.5pt] (12.6,\y) -- (13.35,\y);}
+\node[acc,anchor=west,align=left] at (13.7,1.5) {liquid ahead:\\$\Ua=\dfrac{\Qin+\dot V}{WH}$};
+% gap flux
+\draw[acc,->,line width=0.9pt] (10.6,2.83) -- (9.0,2.83); \draw[acc,->,line width=0.9pt] (10.6,0.17) -- (9.0,0.17);
+\node[acc,anchor=south,align=center] at (10.3,3.28) {gap flow $Q_l=\Qin-D$,\\backward when $D>\Qin$};
+% head width
+\draw[ink,<->,line width=0.4pt] (9.75,0.34) -- (9.75,2.66); \node[ink,fill=white,inner sep=1pt] at (9.75,1.5) {$w_h=\beta W$};
+\node[ink,anchor=north,align=center] at (10.5,-0.3) {head sweeps $\Un\,\beta WH$};
+\end{tikzpicture}

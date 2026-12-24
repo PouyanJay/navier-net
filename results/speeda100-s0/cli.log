@@ -1,0 +1,21 @@
+[2026-10-28 04:42:04,598][__main__][INFO] - run_name=speeda100-s0 dataset=Series-1-w300 stage=train
+[2026-10-28 04:42:04,599][__main__][INFO] - output dir: /root/navier-net/outputs/speeda100-s0
+[2026-10-28 04:42:04,618][naviernet.pipeline][INFO] - === stage: train ===
+[2026-10-28 04:42:06,881][naviernet.warmup_cache][INFO] - warm-up reused from /root/navier-net/outputs/_warmup/Series-1-w300/52c9c22754cc6853 (3000 steps not retrained)
+[2026-10-28 04:42:07,027][naviernet.training][INFO] - mirror symmetry on: root height set to the channel centreline y*=0.4860
+[2026-10-28 04:42:07,028][naviernet.training][INFO] - front geometry on: root (x*=0.7837, y*=0.4860), nose from x*=2.6713 at rate 0.889, w0=0.3820
+[2026-10-28 04:42:11,326][naviernet.training][INFO] - front velocity on: 8 frame pairs [(1, 2), (2, 3), (3, 4), (4, 5), (5, 6), (6, 7), (7, 8), (8, 9)], v_ref=0.8890, 16 body / 4 cap bins at 4 samples each, blur 1.5 px
+[2026-10-28 04:42:11,327][naviernet.training][INFO] - front velocity: no target from frames [9] (held out of supervision, or across an excluded frame)
+[2026-10-28 04:42:11,347][naviernet.training][INFO] - root supervision on: 9 frames [1, 2, 3, 4, 5, 6, 7, 8, 9], bluntness targets 0.653 -> 0.875, 48 cap samples
+[2026-10-28 04:42:11,393][naviernet.training][INFO] - energy budget of the measured growth: latent_power_mW_mean=3.25 latent_power_mW_max=4.03 footprint_power_mW_mean=2.93 wet_fraction_estimate=0.891
+[2026-10-28 04:42:11,468][naviernet.training][INFO] - resuming from /root/navier-net/outputs/speeda100-s0/checkpoints/ckpt.pt at step 3000 across model.exact_continuity's stream net
+[2026-10-28 04:42:11,470][naviernet.training][WARNING] - outline guard: this run was resumed past its warm-up without a record of the warm-up's fit, so the guard cannot fire; the audit's outline_drop verdict is absent for the same reason.
+[2026-10-28 04:42:11,471][naviernet.training][INFO] - geometry frozen at the warm-up's fit: the physics stage trains the fields
+[2026-10-28 04:42:11,471][naviernet.training][INFO] - training steps 3001-5250 on cuda
+[2026-10-28 04:42:18,541][naviernet.training][INFO] - warm-up fit recorded: IoU mean 0.984, min 0.977
+[2026-10-28 04:42:18,543][naviernet.training][INFO] - geometry frozen at the warm-up's fit: the physics stage trains the fields
+[2026-10-28 04:42:18,544][naviernet.training][INFO] - physics-stage weights: vof 0.0, div 1.0
+[2026-10-28 04:42:18,545][naviernet.training][INFO] - step  3001 | Stage-B physics engaged (brinkman, vapour_potential, kinematic, laplace, interface_shear, energy_liquid, theta_bc)
+[2026-10-28 04:42:24,710][naviernet.training][INFO] - step  3001 | lr=1.00e-03 | data=3.02e-04 vof=1.97e-02 div=2.33e-02 bc=1.38e-01 brinkman=1.37e-02 vapour_potential=2.06e-01 kinematic=1.97e-05 laplace=4.52e+00 interface_shear=1.79e-04 energy_liquid=3.06e-03 theta_bc=1.99e+00 mass_bal=9.05e-02 mass_bal_max=7.90e-01 growth_closure=1.38e-01 growth_closure_max=6.66e-01 film_um=5.01e-01 grad_norm=6.09e+01 causal_eps=1.00e-02 causal_min_weight=6.87e-01
+[2026-10-28 04:58:08,331][naviernet.training][INFO] - step  3125 | outline guard: IoU mean 0.984 (floor 0.934)
+[2026-10-28 04:58:09,792][naviernet.training][INFO] - step  3125 | lr=1.00e-03 | data=2.90e-04 vof=3.27e-02 div=3.60e-04 bc=2.08e-03 brinkman=1.35e-02 vapour_potential=2.85e-04 kinematic=6.20e-05 laplace=3.34e-03 interface_shear=8.05e-04 energy_liquid=5.40e-02 theta_bc=1.04e-02 mass_bal=5.22e-02 mass_bal_max=9.51e-01 growth_closure=2.09e-01 growth_closure_max=7.32e-01 film_um=4.43e-01 grad_norm=3.71e+00 causal_eps=1.00e-02 causal_min_weight=9.07e-01

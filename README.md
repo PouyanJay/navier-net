@@ -30,27 +30,31 @@ The physics, in the depth-averaged 2D model:
 | | |
 |---|---|
 | Flow | Brinkman law with the liquid's inertia: pressure against the floor and ceiling drag and in-plane viscous friction |
-| Channel | Developed velocity profile at the inlet (15 mL/h); a stress-free outlet 1 mm past the view, its pressure left free |
+| Channel | Developed velocity profile at the inlet, its rate learned in time between 14 and 16 mL/h; a stress-free outlet 1 mm past the view, its pressure left free |
 | Bubble edge | Moves with the liquid; held at the boiling point; Young–Laplace imposed point by point away from the root, which sets the vapour pressure |
 | Heat | Liquid energy equation, two heater zones on the floor |
 | Evaporation | A thin film under the bubble dries out as the floor heats it; the total vapour made is held to the bubble's measured growth |
 
 ## Where it stands
 
-The default run is `ghost8-15-s0` (15 mL/h, one seed). It starts about 5 ms before the first image from
-a seed bubble, runs the channel 1 mm past the camera's view, includes the liquid's inertia, and holds
-frame 6 out of every target. Measured against the images and against each equation's own terms:
+The default run is the one the paper reports (`paper/flow-reversal`): `ghost15-15-s0`, one seed. It
+starts about 5 ms before the first image from a seed bubble, runs the channel 1 mm past the camera's
+view, includes the liquid's inertia, learns the inflow in time between 14 and 16 mL/h, and holds
+frame 6 out of every target. From step 5,000 it also reports the drained part: the smallest
+correction to the forces on the bubble's edge that makes them agree with the measured shape. From
+the paper:
 
 | | |
 |---|---|
-| Blind frame 6 | IoU 0.990, never trained on, the traced outline included |
-| Outline against the frames | IoU 0.981 to 0.992 |
-| Liquid volume | conserved exactly; the bubble's growth matches the images within a few percent at frames 1 to 10 |
-| Backflow beside the head | present from frame 7, as mass conservation on the images requires |
-| Pressure along the channel | matches friction plus the liquid's braking in the open liquid (frame 9: 40 Pa/mm against 39) |
-| Momentum residual (rms) | 0.18 at frames 1 to 9, 0.19 at frame 10 |
-| Pressure jump at the edge | 22 Pa from Young–Laplace away from the root |
-| Still open | the root's pressure jump (about 170 Pa off); frame 10's braking rests on growth after frame 11 leaves the view |
+| Backflow beside the head | The liquid in the gaps reverses during the event. It sets in when the inflow falls below a critical inflow, which rises from about 5 to 23.5 mL/h as the body thins; for 14 to 20 mL/h it begins 3.0 to 4.1 ms after the first image |
+| Pressure jump at the edge | 2.1 to 3.3 Pa (rms) off Young–Laplace in the first eight frames, the root law taken out, for a jump of 100 to 190 Pa |
+| Outline rebuilt from the pressure | Overlap 0.94 to 0.97 in the first seven frames with the drained part left in (it is at most 0.2 Pa there); 0.78 in the last frame, where it is 8.3 Pa |
+| Momentum residual | 5 to 26% of the size of its terms |
+| Forecast | The outline one frame ahead, from its history: about 2 µm (rms) |
+| Still open | The momentum balance in the open liquid; zero shear beside the head; the force balance at the head in the last frame |
+
+Every run's results are in `results/`, one folder per run, and the studies behind the drained part
+and the forecast in `studies/`.
 
 Every run ends with an audit and a report: the five-check gate, these relative errors, and figures of
 every field.
@@ -63,24 +67,27 @@ make test   # Python and web tests
 make lint   # ruff, eslint, tsc
 ```
 
-Run the pipeline from the command line:
+The paper's run from the command line, in its two launches (the drained part starts at step
+5,000, fitted to the pressure trained by then):
 
 ```bash
-naviernet dataset=Series-1-w300 experiment=trusted_w300 model=trusted training=trusted
+naviernet dataset=Series-1-w300 experiment=ghost_w300 model=paper training=paper scales=paper run_name=paper-s0 training.steps=5000
+naviernet dataset=Series-1-w300 experiment=ghost_w300 model=paper training=paper scales=paper run_name=paper-s0 model.depth_drain=true training.steps=7000
 naviernet --cfg job --resolve        # print the composed config, run nothing
 ```
 
-The default run's full command is at the top of `configs/experiment/ghost_w300.yaml`.
-
-On a rented GPU through [Modal](https://modal.com), with a report afterwards:
+The second command trains the 7,000 steps left to 12,000; the paper's run was made on an H100.
+On a rented H100 through [Modal](https://modal.com), both launches in one container (about three
+hours), with a report afterwards:
 
 ```bash
-modal run scripts/modal_bench.py --mode bench --seeds 0 --prefix my-run
-python scripts/run_report.py my-run-s0
+modal run scripts/modal_bench.py
+python scripts/run_report.py paper-s0
 ```
 
-The outline fit is cached and reused by every later run on the same outlines, settings and code, so a
-run is about 45 minutes after the first.
+`tests/test_paper_run.py` holds this recipe to the paper's run, setting for setting.
+
+The outline fit is cached and reused by every later run on the same outlines, settings and code.
 
 The raw camera frames are not in the repository. Put TIFFs in `data/raw/<name>/` with a matching
 `configs/experiment/<name>.yaml`, or upload them in the browser.
@@ -90,9 +97,12 @@ The raw camera frames are not in the repository. Put TIFFs in `data/raw/<name>/`
 | | |
 |---|---|
 | `src/naviernet` | The solver: models, physics, training, audit |
-| `configs` | [Hydra](https://hydra.cc) configs; `experiment/ghost_w300.yaml` holds the default run's full command |
+| `configs` | [Hydra](https://hydra.cc) configs; `model/paper.yaml`, `training/paper.yaml` and `scales/paper.yaml` with `experiment/ghost_w300.yaml` are the paper's run |
 | `apps/api`, `apps/web` | FastAPI server and React app over the same pipeline |
 | `scripts` | Modal runs, run reports |
+| `results` | Every run's configs, logs and scores (no checkpoints) |
+| `studies` | The drain-loss study, the frame-11 forecast and the pinch-off reading |
+| `paper/flow-reversal` | The paper on the run `ghost15-15-s0`: report, article, evidence, figures and slides |
 
 The server has no authentication and can start training jobs. Keep it on a local or trusted network.
 

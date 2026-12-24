@@ -1,0 +1,85 @@
+=== RUN hardpin-base-s0 start 15:21:54 ===
+fields=['phi', 'u', 'v', 's', 'T', 'p'] steps=3000 rebalance_every=1500 val_fraction=0.1
+per-frame IoU: 1:0.961 2:0.949 3:0.959 4:0.957 5:0.965 6:0.958 7:0.975 8:0.974 9:0.938 10:0.727 11:0.526
+RESULT mean=0.899 val_iou=0.627 validation_frames=[10, 11]
+root anchor x*=0.7493
+per-frame root x*(drift): 1:0.787(+0.038) 2:0.787(+0.038) 3:0.787(+0.038) 4:0.809(+0.060) 5:0.809(+0.060) 6:0.809(+0.060) 7:0.787(+0.038) 8:0.787(+0.038) 9:0.831(+0.082) 10:1.027(+0.278) 11:1.223(+0.474)
+=== RUN hardpin-base-s0 done 15:34:08 ===
+=== RUN hardpin-causal-s0 start 15:34:08 ===
+fields=['phi', 'u', 'v', 's', 'T', 'p'] steps=3000 rebalance_every=1500 val_fraction=0.1
+per-frame IoU: 1:0.969 2:0.971 3:0.991 4:0.993 5:0.995 6:0.995 7:0.997 8:0.996 9:0.993 10:0.783 11:0.493
+RESULT mean=0.925 val_iou=0.638 validation_frames=[10, 11]
+root anchor x*=0.7493
+per-frame root x*(drift): 1:0.766(+0.016) 2:0.766(+0.016) 3:0.766(+0.016) 4:0.744(-0.005) 5:0.766(+0.016) 6:0.766(+0.016) 7:0.766(+0.016) 8:0.744(-0.005) 9:0.766(+0.016) 10:0.918(+0.169) 11:1.114(+0.365)
+=== RUN hardpin-causal-s0 done 16:09:11 ===
+=== RUN hardpin-pin-s0 start 16:09:11 ===
+fields=['phi', 'u', 'v', 's', 'T', 'p'] steps=3000 rebalance_every=1500 val_fraction=0.1
+per-frame IoU: 1:0.944 2:0.94 3:0.951 4:0.954 5:0.961 6:0.952 7:0.964 8:0.966 9:0.944 10:0.728 11:0.538
+RESULT mean=0.895 val_iou=0.633 validation_frames=[10, 11]
+root anchor x*=0.7493
+per-frame root x*(drift): 1:0.809(+0.060) 2:0.853(+0.104) 3:0.853(+0.104) 4:0.853(+0.104) 5:0.853(+0.104) 6:0.831(+0.082) 7:0.853(+0.104) 8:0.831(+0.082) 9:0.831(+0.082) 10:0.831(+0.082) 11:0.809(+0.060)
+=== RUN hardpin-pin-s0 done 16:21:16 ===
+=== RUN hardpin-pincausal-s0 start 16:21:16 ===
+fields=['phi', 'u', 'v', 's', 'T', 'p'] steps=3000 rebalance_every=1500 val_fraction=0.1
+per-frame IoU: 1:0.965 2:0.968 3:0.985 4:0.989 5:0.993 6:0.986 7:0.992 8:0.994 9:0.989 10:0.768 11:0.482
+RESULT mean=0.919 val_iou=0.625 validation_frames=[10, 11]
+root anchor x*=0.7493
+per-frame root x*(drift): 1:0.744(-0.005) 2:0.766(+0.016) 3:0.766(+0.016) 4:0.766(+0.016) 5:0.766(+0.016) 6:0.766(+0.016) 7:0.766(+0.016) 8:0.766(+0.016) 9:0.766(+0.016) 10:0.853(+0.104) 11:0.962(+0.213)
+=== RUN hardpin-pincausal-s0 done 16:55:26 ===
+=== RUN hardpin-base-s1 start 16:55:26 ===
+fields=['phi', 'u', 'v', 's', 'T', 'p'] steps=3000 rebalance_every=1500 val_fraction=0.1
+per-frame IoU: 1:0.955 2:0.958 3:0.965 4:0.962 5:0.971 6:0.958 7:0.962 8:0.97 9:0.948 10:0.716 11:0.518
+RESULT mean=0.898 val_iou=0.617 validation_frames=[10, 11]
+root anchor x*=0.7493
+per-frame root x*(drift): 1:0.787(+0.038) 2:0.787(+0.038) 3:0.787(+0.038) 4:0.787(+0.038) 5:0.787(+0.038) 6:0.787(+0.038) 7:0.809(+0.060) 8:0.809(+0.060) 9:0.809(+0.060) 10:0.896(+0.147) 11:0.940(+0.191)
+=== RUN hardpin-base-s1 done 17:07:35 ===
+=== RUN hardpin-causal-s1 start 17:07:35 ===
+fields=['phi', 'u', 'v', 's', 'T', 'p'] steps=3000 rebalance_every=1500 val_fraction=0.1
+per-frame IoU: 1:0.971 2:0.972 3:0.992 4:0.994 5:0.994 6:0.996 7:0.996 8:0.997 9:0.994 10:0.775 11:0.53
+RESULT mean=0.928 val_iou=0.652 validation_frames=[10, 11]
+root anchor x*=0.7493
+per-frame root x*(drift): 1:0.766(+0.016) 2:0.766(+0.016) 3:0.766(+0.016) 4:0.766(+0.016) 5:0.766(+0.016) 6:0.766(+0.016) 7:0.766(+0.016) 8:0.744(-0.005) 9:0.766(+0.016) 10:0.809(+0.060) 11:0.853(+0.104)
+=== RUN hardpin-causal-s1 done 17:43:32 ===
+=== RUN hardpin-pin-s1 start 17:43:32 ===
+fields=['phi', 'u', 'v', 's', 'T', 'p'] steps=3000 rebalance_every=1500 val_fraction=0.1
+per-frame IoU: 1:0.968 2:0.964 3:0.97 4:0.959 5:0.97 6:0.963 7:0.968 8:0.956 9:0.928 10:0.713 11:0.52
+RESULT mean=0.898 val_iou=0.617 validation_frames=[10, 11]
+root anchor x*=0.7493
+per-frame root x*(drift): 1:0.744(-0.005) 2:0.744(-0.005) 3:0.766(+0.016) 4:0.787(+0.038) 5:0.766(+0.016) 6:0.722(-0.027) 7:0.744(-0.005) 8:0.766(+0.016) 9:0.787(+0.038) 10:0.809(+0.060) 11:0.766(+0.016)
+=== RUN hardpin-pin-s1 done 17:58:01 ===
+=== RUN hardpin-pincausal-s1 start 17:58:01 ===
+fields=['phi', 'u', 'v', 's', 'T', 'p'] steps=3000 rebalance_every=1500 val_fraction=0.1
+per-frame IoU: 1:0.958 2:0.971 3:0.982 4:0.989 5:0.988 6:0.987 7:0.991 8:0.99 9:0.99 10:0.79 11:0.565
+RESULT mean=0.927 val_iou=0.677 validation_frames=[10, 11]
+root anchor x*=0.7493
+per-frame root x*(drift): 1:0.766(+0.016) 2:0.766(+0.016) 3:0.766(+0.016) 4:0.766(+0.016) 5:0.787(+0.038) 6:0.766(+0.016) 7:0.766(+0.016) 8:0.766(+0.016) 9:0.766(+0.016) 10:0.787(+0.038) 11:0.787(+0.038)
+=== RUN hardpin-pincausal-s1 done 18:32:54 ===
+=== RUN hardpin-base-s2 start 18:32:54 ===
+fields=['phi', 'u', 'v', 's', 'T', 'p'] steps=3000 rebalance_every=1500 val_fraction=0.1
+per-frame IoU: 1:0.952 2:0.949 3:0.953 4:0.952 5:0.964 6:0.954 7:0.961 8:0.963 9:0.929 10:0.743 11:0.561
+RESULT mean=0.898 val_iou=0.652 validation_frames=[10, 11]
+root anchor x*=0.7493
+per-frame root x*(drift): 1:0.809(+0.060) 2:0.787(+0.038) 3:0.809(+0.060) 4:0.809(+0.060) 5:0.831(+0.082) 6:0.831(+0.082) 7:0.831(+0.082) 8:0.809(+0.060) 9:0.831(+0.082) 10:0.962(+0.213) 11:1.071(+0.322)
+=== RUN hardpin-base-s2 done 18:44:49 ===
+=== RUN hardpin-causal-s2 start 18:44:49 ===
+fields=['phi', 'u', 'v', 's', 'T', 'p'] steps=3000 rebalance_every=1500 val_fraction=0.1
+per-frame IoU: 1:0.97 2:0.971 3:0.993 4:0.996 5:0.997 6:0.993 7:0.996 8:0.997 9:0.996 10:0.809 11:0.572
+RESULT mean=0.935 val_iou=0.690 validation_frames=[10, 11]
+root anchor x*=0.7493
+per-frame root x*(drift): 1:0.766(+0.016) 2:0.766(+0.016) 3:0.766(+0.016) 4:0.766(+0.016) 5:0.766(+0.016) 6:0.766(+0.016) 7:0.766(+0.016) 8:0.744(-0.005) 9:0.766(+0.016) 10:0.875(+0.125) 11:0.984(+0.234)
+=== RUN hardpin-causal-s2 done 19:19:46 ===
+=== RUN hardpin-pin-s2 start 19:19:46 ===
+fields=['phi', 'u', 'v', 's', 'T', 'p'] steps=3000 rebalance_every=1500 val_fraction=0.1
+per-frame IoU: 1:0.943 2:0.938 3:0.952 4:0.958 5:0.973 6:0.957 7:0.964 8:0.962 9:0.921 10:0.759 11:0.578
+RESULT mean=0.901 val_iou=0.668 validation_frames=[10, 11]
+root anchor x*=0.7493
+per-frame root x*(drift): 1:0.809(+0.060) 2:0.831(+0.082) 3:0.809(+0.060) 4:0.787(+0.038) 5:0.787(+0.038) 6:0.787(+0.038) 7:0.787(+0.038) 8:0.787(+0.038) 9:0.766(+0.016) 10:0.766(+0.016) 11:0.787(+0.038)
+=== RUN hardpin-pin-s2 done 19:31:58 ===
+=== RUN hardpin-pincausal-s2 start 19:31:58 ===
+fields=['phi', 'u', 'v', 's', 'T', 'p'] steps=3000 rebalance_every=1500 val_fraction=0.1
+per-frame IoU: 1:0.952 2:0.968 3:0.987 4:0.992 5:0.993 6:0.991 7:0.995 8:0.993 9:0.992 10:0.791 11:0.578
+RESULT mean=0.930 val_iou=0.685 validation_frames=[10, 11]
+root anchor x*=0.7493
+per-frame root x*(drift): 1:0.787(+0.038) 2:0.766(+0.016) 3:0.766(+0.016) 4:0.766(+0.016) 5:0.766(+0.016) 6:0.766(+0.016) 7:0.766(+0.016) 8:0.766(+0.016) 9:0.766(+0.016) 10:0.831(+0.082) 11:0.003(-0.747)
+=== RUN hardpin-pincausal-s2 done 20:06:15 ===
+=== BENCH COMPLETE Thu Jul 30 20:06:15 PDT 2026 ===

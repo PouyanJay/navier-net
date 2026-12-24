@@ -1,0 +1,2 @@
+== trust-wp1-s2: evaluate + audit
+{'mirror': {'worst': 0.5468567276536953, 'max': 0.05, 'pass': False}, 'residuals': {'worst': 1.6235085352181566, 'max': 0.05, 'pass': False}, 'flux': {'worst': 4.250409126281738, 'max': 0.05, 'pass': False}, 'heat': {'worst': 0.2764976078550316, 'max': 0.3, 'pass': True}}

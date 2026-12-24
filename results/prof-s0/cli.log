@@ -1,0 +1,22 @@
+[2026-10-28 23:30:55,866][__main__][INFO] - run_name=prof-s0 dataset=Series-1-w300 stage=train
+[2026-10-28 23:30:55,867][__main__][INFO] - output dir: /root/navier-net/outputs/prof-s0
+[2026-10-28 23:30:55,904][naviernet.pipeline][INFO] - === stage: train ===
+[2026-10-28 23:30:56,147][naviernet.warmup_cache][INFO] - warm-up reused from /root/navier-net/outputs/_warmup/Series-1-w300/52c9c22754cc6853 (3000 steps not retrained)
+[2026-10-28 23:30:56,248][naviernet.training][INFO] - mirror symmetry on: root height set to the channel centreline y*=0.4860
+[2026-10-28 23:30:56,248][naviernet.training][INFO] - front geometry on: root (x*=0.7837, y*=0.4860), nose from x*=2.6713 at rate 0.889, w0=0.3820
+[2026-10-28 23:30:58,943][naviernet.training][INFO] - front velocity on: 8 frame pairs [(1, 2), (2, 3), (3, 4), (4, 5), (5, 6), (6, 7), (7, 8), (8, 9)], v_ref=0.8890, 16 body / 4 cap bins at 4 samples each, blur 1.5 px
+[2026-10-28 23:30:58,944][naviernet.training][INFO] - front velocity: no target from frames [9] (held out of supervision, or across an excluded frame)
+[2026-10-28 23:30:58,960][naviernet.training][INFO] - root supervision on: 9 frames [1, 2, 3, 4, 5, 6, 7, 8, 9], bluntness targets 0.653 -> 0.875, 48 cap samples
+[2026-10-28 23:30:58,999][naviernet.training][INFO] - energy budget of the measured growth: latent_power_mW_mean=3.25 latent_power_mW_max=4.03 footprint_power_mW_mean=2.93 wet_fraction_estimate=0.891
+[2026-10-28 23:30:59,083][naviernet.training][INFO] - resuming from /root/navier-net/outputs/prof-s0/checkpoints/ckpt.pt at step 3000 across model.exact_continuity's stream net
+[2026-10-28 23:30:59,086][naviernet.training][WARNING] - outline guard: this run was resumed past its warm-up without a record of the warm-up's fit, so the guard cannot fire; the audit's outline_drop verdict is absent for the same reason.
+[2026-10-28 23:30:59,086][naviernet.training][INFO] - geometry frozen at the warm-up's fit: the physics stage trains the fields
+[2026-10-28 23:30:59,086][naviernet.training][INFO] - training steps 3001-3100 on cuda
+[2026-10-28 23:31:02,635][naviernet.training][INFO] - warm-up fit recorded: IoU mean 0.984, min 0.977
+[2026-10-28 23:31:02,636][naviernet.training][INFO] - geometry frozen at the warm-up's fit: the physics stage trains the fields
+[2026-10-28 23:31:02,638][naviernet.training][INFO] - physics-stage weights: vof 0.0, div 1.0
+[2026-10-28 23:31:02,638][naviernet.training][INFO] - step  3001 | Stage-B physics engaged (brinkman, vapour_potential, kinematic, laplace, interface_shear, energy_liquid, theta_bc)
+[2026-10-28 23:31:05,088][naviernet.training][INFO] - step  3001 | lr=1.00e-03 | data=3.02e-04 vof=1.97e-02 div=2.33e-02 bc=1.38e-01 brinkman=1.37e-02 vapour_potential=2.06e-01 kinematic=1.97e-05 laplace=4.52e+00 interface_shear=1.79e-04 energy_liquid=3.06e-03 theta_bc=1.99e+00 mass_bal=9.05e-02 mass_bal_max=7.90e-01 growth_closure=1.38e-01 growth_closure_max=6.66e-01 film_um=5.01e-01 grad_norm=6.09e+01 causal_eps=1.00e-02 causal_min_weight=6.87e-01
+[2026-10-28 23:34:21,708][naviernet.training][INFO] - step  3050 | lr=1.00e-03 | data=2.90e-04 vof=3.19e-02 div=1.71e-03 bc=1.13e-02 brinkman=3.51e-02 vapour_potential=1.89e-03 kinematic=4.82e-05 laplace=3.37e-02 interface_shear=4.90e-04 energy_liquid=4.23e-02 theta_bc=1.44e-02 mass_bal=6.08e-02 mass_bal_max=8.69e-01 growth_closure=2.19e-01 growth_closure_max=7.10e-01 film_um=4.78e-01 grad_norm=6.25e+00 causal_eps=1.00e-02 causal_min_weight=8.28e-01
+[2026-10-28 23:37:42,790][naviernet.training][INFO] - step  3100 | lr=1.00e-03 | data=2.97e-04 vof=3.09e-02 div=3.69e-04 bc=3.15e-03 brinkman=1.87e-02 vapour_potential=3.44e-04 kinematic=5.52e-05 laplace=7.75e-03 interface_shear=6.64e-04 energy_liquid=5.52e-02 theta_bc=1.10e-02 mass_bal=4.50e-02 mass_bal_max=7.66e-01 growth_closure=2.15e-01 growth_closure_max=7.30e-01 film_um=4.54e-01 grad_norm=3.79e+00 causal_eps=1.00e-02 causal_min_weight=9.00e-01
+[2026-10-28 23:37:42,885][naviernet.training][INFO] - checkpoint written to /root/navier-net/outputs/prof-s0/checkpoints/ckpt.pt (3100 steps total)

@@ -255,8 +255,30 @@ CLAUDE.md
 # journey skill tracking files (feature requirements/implementation state)
 .memory/
 
-# manuscript sources, generated figures, and their build artefacts
-paper/
+# The first manuscript stays local. The paper on the flow reversal and the
+# studies are tracked; their LaTeX build files, built documents and the runs'
+# saves are not (paper/flow-reversal/BUILD.md and results/README.md record them).
+/paper/*
+!/paper/flow-reversal/
+/paper/flow-reversal/*.pdf
+/paper/flow-reversal/*.docx
+/paper/flow-reversal/tex/main.pdf
+/paper/flow-reversal/article/article.pdf
+/paper/flow-reversal/docx/tools/
+/paper/flow-reversal/docx/work/
+/studies/pinch-off/pinchoff_note.pdf
+/studies/**/*.pt
+/paper/**/*.aux
+/paper/**/*.bbl
+/paper/**/*.blg
+/paper/**/*.fdb_latexmk
+/paper/**/*.fls
+/paper/**/*.out
+/paper/**/*.toc
+/paper/**/*.synctex.gz
+/studies/**/*.aux
+/studies/**/*.fdb_latexmk
+/studies/**/*.fls
 
 # ---------------------------------------------------------------------------
 # Web platform (apps/web) — product code is tracked; deps and build output not

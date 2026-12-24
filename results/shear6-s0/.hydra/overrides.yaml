@@ -1,0 +1,12 @@
+- paths.root=/root/navier-net
+- dataset=Series-1-w300
+- experiment=trusted_w300
+- model=trusted
+- training=trusted
+- run_name=shear6-s0
+- training.seed=0
+- training.device=cuda
+- training.checkpoint_every=1000
+- model.measured_outline=true
+- experiment.flow_rate_mL_hr=5.0
+- stage=evaluate

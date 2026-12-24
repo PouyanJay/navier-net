@@ -1,0 +1,12 @@
+---
+name: drain-loss-plan
+description: Plan agreed 2026-11-16 to build a "2.5D" drain into the solver's loss (fixed inflow); the free offline step is done on ghost10 and gives the per-frame split a loss would find; the solver change and the paid run still need the user's go
+metadata:
+  type: project
+---
+
+On 2026-11-16 the user asked whether the per-frame split of the edge error (see [[error-share-fixed-inflow]]) can be built into the solver's loss so the drain to the third dimension happens automatically: a 2.5D solution. Answer given: yes, if the drain is tied down. Design: edge rule = 2D shape term + a learned depth part made of (a) the root curve, one curve of the distance from the root tip, the same at all times, and (b) a drain on the rest of the edge that is penalised (so as much as possible stays in 2D) and limited by a shape term (the bubble rebuilt from the kept forces must stay within a tolerance of the measured outline). A fully free drain is only a softer edge rule (same as a lower edge weight), so it must not be free. New option off by default; one 4,000-step run from ghost10's step-8000 checkpoint, about $11 on an H100. Not built and not launched: both need the user's go.
+
+**Free offline step, done (scripts `drainloss/min_drain.py`, `drainloss/min_drain_fig.py`; data `drainloss/min_drain_ghost10_0.85.json`; figure `drainloss/ghost10_min_drain_0.85.png`):** per frame, the smallest drain (least sum of squares) that keeps the rebuilt bubble at overlap 0.85, root on its curve, found with a linear model of the rebuild (pressure error tilts the edge, the tilt carried along the edge moves it) and checked with the full rebuild. Result, share of the whole error force that stays in 2D / is drained from nose, head and body / goes to the root curve, frames 1 to 11: 18/0/82, 19/0/81, 13/0/87, 9/0/91, 11/0/89, 14/0/86, 15/4/81, 26/8/66, 37/9/54, 28/35/37, 23/54/24 %. Of the error outside the root curve it drains 0% in frames 1 to 6, then 21, 31, 25, 65, 83% (the one-share split needed 34, 65, 76, 67, 76%). At overlap 0.85 the rebuilt edge sits 10 to 15 um (rms) from the real one in frames 7 to 11, so a shape tolerance of about 12 um is the equivalent setting for the loss. The drain sits about half on the nose and head; in frames 10 and 11 it is strong at the nose tip and shoulder.
+
+**How to apply:** keep it fixed-inflow and simple. This offline result uses ghost10's forces as they are; inside training the forces themselves will change, so the trained split may differ.

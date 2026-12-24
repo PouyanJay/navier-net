@@ -1,0 +1,26 @@
+[2026-08-09 01:04:49,760][naviernet.cli][INFO] - run_name=nose-rel-s0 dataset=Series-1 stage=train
+[2026-08-09 01:04:49,761][naviernet.cli][INFO] - output dir: ~/Developer/personal/naviernet-nose-bench/outputs/nose-rel-s0
+[2026-08-09 01:04:49,763][naviernet.pipeline][INFO] - === stage: train ===
+[2026-08-09 01:04:49,795][naviernet.training][INFO] - front geometry on: root (x*=0.7493, y*=0.4877), nose from x*=2.5912 at rate 0.860, w0=0.4550
+[2026-08-09 01:04:50,132][naviernet.training][INFO] - root supervision on: 9 frames [1, 2, 3, 4, 5, 6, 7, 8, 9], bluntness targets 0.638 -> 0.872, 48 cap samples
+[2026-08-09 01:04:50,135][naviernet.training][INFO] - nose supervision on: 9 frames [1, 2, 3, 4, 5, 6, 7, 8, 9], bluntness targets 0.605 -> 1.370 (above 1 = the overhang), 48 cap samples
+[2026-08-09 01:04:50,135][naviernet.training][INFO] - nose DOF frozen through the warm-up (releases at step 1501)
+[2026-08-09 01:04:50,135][naviernet.training][INFO] - training steps 1-3000 on cpu
+[2026-08-09 01:04:50,857][naviernet.training][INFO] - step     1 | lr=2.00e-03 | data=1.80e-01 vof=1.74e+00 div=5.66e-03 src=1.45e-03 bc=2.99e-02 darcy=5.42e-04 kinematic=3.62e-02 laplace=3.59e+00 energy=1.82e+00 evap=1.75e+00 root_sdf=1.44e-01 root_blunt=6.67e-03 nose_sdf=1.06e-02 nose_blunt=5.69e-02
+[2026-08-09 01:15:03,180][naviernet.training][INFO] - step  1000 | lr=1.00e-03 | data=3.50e-02 vof=5.59e-03 div=1.01e-03 src=4.31e-02 bc=8.27e-04 darcy=5.29e-03 kinematic=2.63e-04 laplace=5.36e+00 energy=1.23e+00 evap=9.87e-01 root_sdf=4.22e-03 root_blunt=6.09e-04 nose_sdf=9.73e-02 nose_blunt=5.85e-03
+[2026-08-09 01:20:08,903][naviernet.training][INFO] - step  1500 | rebalanced weights: data=10 vof=27.7 div=30.6 src=0.1 bc=93.4 darcy=34.4 kinematic=339 laplace=1 energy=0.621 evap=1
+[2026-08-09 01:20:09,522][naviernet.training][INFO] - nose DOF released: w_nose(t) may move
+[2026-08-09 01:20:09,522][naviernet.training][INFO] - step  1501 | Stage-B physics engaged (darcy, kinematic, laplace, energy, evap)
+[2026-08-09 01:25:15,115][naviernet.training][INFO] - step  2000 | lr=5.00e-04 | data=1.54e-02 vof=1.22e-02 div=6.88e-02 src=4.38e-02 bc=3.34e-04 darcy=1.13e+01 kinematic=2.89e-04 laplace=5.36e-02 energy=6.41e-01 evap=4.99e-01 root_sdf=1.48e-03 root_blunt=2.84e-04 nose_sdf=2.04e-02 nose_blunt=7.76e-04
+[2026-08-09 01:35:25,245][naviernet.training][INFO] - step  3000 | rebalanced weights: data=10 vof=0.914 div=1.03 src=0.1 bc=77.8 darcy=0.501 kinematic=131 laplace=1 energy=0.509 evap=1
+[2026-08-09 01:35:25,761][naviernet.training][INFO] - step  3000 | lr=2.50e-04 | data=2.18e-02 vof=1.13e-02 div=1.46e-01 src=3.90e-02 bc=1.46e-04 darcy=3.41e+01 kinematic=1.78e-04 laplace=3.08e-02 energy=3.37e-01 evap=2.43e-01 root_sdf=1.32e-03 root_blunt=1.12e-04 nose_sdf=4.90e-02 nose_blunt=7.94e-04
+[2026-08-09 01:35:25,778][naviernet.training][INFO] - checkpoint written to ~/Developer/personal/naviernet-nose-bench/outputs/nose-rel-s0/checkpoints/ckpt.pt (3000 steps total)
+[2026-08-09 01:35:27,113][naviernet.cli][INFO] - run_name=nose-rel-s0 dataset=Series-1 stage=evaluate
+[2026-08-09 01:35:27,113][naviernet.cli][INFO] - output dir: ~/Developer/personal/naviernet-nose-bench/outputs/nose-rel-s0
+[2026-08-09 01:35:27,116][naviernet.pipeline][INFO] - === stage: evaluate ===
+[2026-08-09 01:35:27,171][naviernet.training][INFO] - front geometry on: root (x*=0.7493, y*=0.4877), nose from x*=2.5912 at rate 0.860, w0=0.4550
+[2026-08-09 01:35:27,497][naviernet.evaluation][INFO] - trajectory written to ~/Developer/personal/naviernet-nose-bench/outputs/nose-rel-s0/trajectory.json
+[2026-08-09 01:35:27,986][naviernet.front_kinematics][INFO] - front-velocity report written to ~/Developer/personal/naviernet-nose-bench/outputs/nose-rel-s0/front_velocity.json
+[2026-08-09 01:35:28,081][naviernet.evaluation][INFO] - IoU per frame: {1: 0.886, 2: 0.856, 3: 0.853, 4: 0.86, 5: 0.865, 6: 0.899, 7: 0.937, 8: 0.886, 9: 0.814, 10: 0.719, 11: 0.615}
+[2026-08-09 01:35:28,081][naviernet.evaluation][INFO] - inferred nose speed: 139 mm/s
+[2026-08-09 01:35:28,082][naviernet.evaluation][INFO] - metrics written to ~/Developer/personal/naviernet-nose-bench/outputs/nose-rel-s0/metrics.json

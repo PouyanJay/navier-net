@@ -1,0 +1,16 @@
+- paths.root=/root/navier-net
+- dataset=Series-1-w300
+- experiment=trusted_w300
+- model=trusted
+- training=trusted
+- run_name=kin4-s0
+- training.seed=0
+- training.device=cuda
+- training.checkpoint_every=1000
+- model.smooth_apex=true
+- model.per_field.T.fourier_scales=[3.0,10.0]
+- training.energy_relative=true
+- model.hard_walls=true
+- training.growth_closure_outline_gradient=true
+- model.hard_kinematics=true
+- stage=evaluate

@@ -1,0 +1,57 @@
+✓ Finished downloading files to local!
+overlap ghost14_12k 0.97 0.97 0.95 0.96 0.97 0.98 0.89 0.94 0.87 0.58
+overlap ghost15_12k 0.95 0.96 0.94 0.95 0.97 0.94 0.95 0.89 0.83 0.78
+overlap ghost15_12k 0.95 0.96 0.94 0.95 0.97 0.94 0.95 0.89 0.83 0.78
+overlap ghost15_12k 0.95 0.96 0.95 0.95 0.97 0.95 0.96 0.94 0.94 0.92
+./studies/drain-loss/ghost15/step12000/shapes_tol5.log:ghost14_10k (step 10000)
+./studies/drain-loss/ghost15/step12000/shapes_tol5.log:   overlap   :  0.98  0.98  0.96  0.96  0.97  0.96  0.94  0.82  0.74  0.70  0.26
+./studies/drain-loss/ghost15/step12000/shapes_tol5.log:   head law in:  0.98  0.98  0.96  0.96  0.97  0.96  0.94  0.82  0.74  0.70  0.26
+./studies/drain-loss/ghost15/step12000/shapes_tol5.log:   after drain:  0.98  0.98  0.96  0.96  0.97  0.96  0.94  0.95  0.93  0.92  0.92
+./studies/drain-loss/ghost15/step12000/shapes_tol5.log:   drain Pa   :  0.00  0.00  0.00  0.00  0.00  0.00  0.00  1.21  2.44 14.72 21.18
+./studies/drain-loss/ghost15/step12000/shapes_tol5.log:   end gap um:   0.0   0.0   0.0   0.0   0.0   0.0   0.0   0.0   0.0   0.0  71.1
+./studies/drain-loss/ghost15/step12000/shapes_tol5.log:   closing c :  -1.2   0.4  -0.5  -0.4  -0.2  -0.1  -0.6   0.8   0.8  -2.2  -7.4
+./studies/drain-loss/ghost15/step12000/shapes_tol5.log:   closing l :  1.00  1.00  0.99  0.99  0.99  1.00  0.99  1.01  1.02  1.06  1.25
+./studies/drain-loss/ghost15/step12000/shapes_tol5.log:ghost14_12k (step 12000)
+./studies/drain-loss/ghost15/step12000/shapes_tol5.log:   overlap   :  0.97  0.97  0.95  0.96  0.97  0.98  0.89  0.94  0.87  0.58  0.25
+./studies/drain-loss/ghost15/step12000/shapes_tol5.log:   head law in:  0.97  0.97  0.95  0.96  0.97  0.98  0.89  0.94  0.87  0.58  0.25
+./studies/drain-loss/ghost15/step12000/shapes_tol5.log:   after drain:  0.97  0.97  0.96  0.96  0.97  0.98  0.95  0.94  0.92  0.92  0.92
+./studies/drain-loss/ghost15/step12000/shapes_tol5.log:   drain Pa   :  0.00  0.00  0.11  0.00  0.00  0.00  0.38  0.00  0.89 11.73 22.34
+./studies/drain-loss/ghost15/step12000/shapes_tol5.log:   end gap um:   0.0   0.0   0.0   0.0   0.0   0.0   0.0   0.0   0.0   0.0 244.4
+./studies/drain-loss/ghost15/step12000/shapes_tol5.log:   closing c :  -0.4   1.3   0.7   0.8   1.1   0.9   0.0   1.0   0.6  -1.2  -8.6
+./studies/drain-loss/ghost15/step12000/shapes_tol5.log:   closing l :  1.00  0.99  0.99  0.99  0.99  1.00  0.99  1.00  1.01  1.05  1.11
+./studies/drain-loss/ghost15/step12000/shapes_tol5.log:ghost15_12k (step 12000)
+./studies/drain-loss/ghost15/step12000/shapes_tol5.log:   overlap   :  0.95  0.96  0.94  0.95  0.97  0.94  0.95  0.89  0.83  0.78  0.25
+./studies/drain-loss/ghost15/step12000/shapes_tol5.log:   head law in:  0.95  0.96  0.94  0.95  0.97  0.94  0.95  0.89  0.83  0.78  0.25
+./studies/drain-loss/ghost15/step12000/shapes_tol5.log:   after drain:  0.95  0.96  0.95  0.95  0.97  0.95  0.96  0.94  0.94  0.92  0.92
+./studies/drain-loss/ghost15/step12000/shapes_tol5.log:   drain Pa   :  0.00  0.00  0.16  0.00  0.00  0.10  0.10  0.47  0.94  8.29 20.10
+./studies/drain-loss/ghost15/step12000/shapes_tol5.log:   end gap um:   0.0   0.0   0.0   0.0   0.0   0.0   0.0   0.0   0.0   0.0 176.8
+./studies/drain-loss/ghost15/step12000/shapes_tol5.log:   closing c :  -1.9  -0.1  -0.8  -0.3  -0.5  -0.8  -1.2  -0.1   0.6  -2.1 -11.0
+./studies/drain-loss/ghost15/step12000/shapes_tol5.log:   closing l :  1.01  1.00  1.00  1.00  0.99  0.99  0.99  1.00  1.01  1.03  1.15
+./studies/drain-loss/ghost15/step12000/eval.log:ghost14_10k (step 10000): mean drain 1.920 Pa (to frame 9: 0.052, after: 9.63) | plain rule 27.66e-3 | edge error 10.65 Pa | instants over 10 um, to frame 9: 6 of 33
+./studies/drain-loss/ghost15/step12000/eval.log:   drain Pa  :  0.00  0.00  0.00  0.00  0.00  0.00  0.00  0.62  1.22 10.68 15.68
+./studies/drain-loss/ghost15/step12000/eval.log:   drained uN:  0.00  0.00  0.00  0.00  0.00  0.00  0.00  0.18  0.39  3.39  5.53
+./studies/drain-loss/ghost15/step12000/eval.log:   move um   :   2.5   1.7   3.7   3.6   3.2   3.4   4.9  18.7  30.3  39.0 152.1
+./studies/drain-loss/ghost15/step12000/eval.log:   edge Pa   :   2.5   2.8   3.1   2.8   2.6   2.1   3.0   4.5   7.4  20.3  30.7
+./studies/drain-loss/ghost15/step12000/eval.log:   overlap   :  0.98  0.98  0.96  0.96  0.97  0.96  0.94  0.82  0.74  0.70  0.26
+./studies/drain-loss/ghost15/step12000/eval.log:   head law in:  0.98  0.98  0.96  0.96  0.97  0.96  0.94  0.82  0.74  0.70  0.26
+./studies/drain-loss/ghost15/step12000/eval.log:   momentum  : 0.244 0.193 0.244 0.184 0.228 0.266 0.290 0.250 0.244 0.378 1.438   mean 0.3599
+./studies/drain-loss/ghost15/step12000/eval.log:ghost14_12k (step 12000): mean drain 1.656 Pa (to frame 9: 0.013, after: 8.43) | plain rule 24.16e-3 | edge error 9.96 Pa | instants over 10 um, to frame 9: 3 of 33
+./studies/drain-loss/ghost15/step12000/eval.log:   drain Pa  :  0.00  0.00  0.00  0.00  0.00  0.00  0.00  0.00  0.00  7.63 17.47
+./studies/drain-loss/ghost15/step12000/eval.log:   drained uN:  0.00  0.00  0.00  0.00  0.00  0.00  0.00  0.00  0.00  2.50  6.15
+./studies/drain-loss/ghost15/step12000/eval.log:   move um   :   2.5   2.9   5.6   3.1   2.4   1.9   9.9   4.6   6.9  24.7 234.2
+./studies/drain-loss/ghost15/step12000/eval.log:   edge Pa   :   2.7   3.2   3.3   2.9   2.8   2.1   2.9   3.9   6.6  17.3  31.3
+./studies/drain-loss/ghost15/step12000/eval.log:   overlap   :  0.97  0.97  0.95  0.96  0.97  0.98  0.89  0.94  0.87  0.58  0.25
+./studies/drain-loss/ghost15/step12000/eval.log:   head law in:  0.97  0.97  0.95  0.96  0.97  0.98  0.89  0.94  0.87  0.58  0.25
+./studies/drain-loss/ghost15/step12000/eval.log:   momentum  : 0.229 0.189 0.239 0.178 0.228 0.266 0.281 0.247 0.235 0.324 1.058   mean 0.3157
+./studies/drain-loss/ghost15/step12000/eval.log:ghost15_12k (step 12000): mean drain 1.219 Pa (to frame 9: 0.001, after: 6.25) | plain rule 17.55e-3 | edge error 8.49 Pa | instants over 10 um, to frame 9: 1 of 33
+./studies/drain-loss/ghost15/step12000/eval.log:   drain Pa  :  0.00  0.00  0.00  0.00  0.00  0.00  0.00  0.00  0.47  4.53 15.60
+./studies/drain-loss/ghost15/step12000/eval.log:   drained uN:  0.00  0.00  0.00  0.00  0.00  0.00  0.00  0.00  0.16  1.62  5.77
+./studies/drain-loss/ghost15/step12000/eval.log:   move um   :   4.9   4.0   5.9   3.9   3.4   6.1   6.1  10.0  18.3  24.7 204.6
+./studies/drain-loss/ghost15/step12000/eval.log:   edge Pa   :   3.0   2.6   3.3   2.7   2.4   2.1   2.9   3.3   5.3  13.5  28.4
+./studies/drain-loss/ghost15/step12000/eval.log:   overlap   :  0.95  0.96  0.94  0.95  0.97  0.94  0.95  0.89  0.83  0.78  0.25
+./studies/drain-loss/ghost15/step12000/eval.log:   head law in:  0.95  0.96  0.94  0.95  0.97  0.94  0.95  0.89  0.83  0.78  0.25
+./studies/drain-loss/ghost15/step12000/eval.log:   momentum  : 0.193 0.173 0.216 0.170 0.206 0.248 0.283 0.211 0.184 0.262 0.820   mean 0.2697
+./studies/drain-loss/ghost15/step12000/inflow.log:step 12000: inflow mL/h at frames 1 to 11
+./studies/drain-loss/ghost15/step12000/inflow.log:    14.01  14.01  14.02  14.03  14.06  14.26  15.28  15.94  15.99  16.00  16.00
+./studies/drain-loss/ghost15/step12000/inflow.log:   lowest 14.01, highest 16.00 over the imaged window
+check done: ./studies/drain-loss/ghost15/step12000

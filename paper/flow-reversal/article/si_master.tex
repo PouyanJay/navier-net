@@ -1,0 +1,170 @@
+% ---- numbering and names of the supplement: notes S1, S2, ..., figures, tables and equations numbered within them
+\pagenumbering{arabic}
+\renewcommand{\thepage}{S\arabic{page}}
+\setcounter{section}{0}\setcounter{figure}{0}\setcounter{table}{0}\setcounter{equation}{0}
+\numberwithin{equation}{section}\numberwithin{figure}{section}\numberwithin{table}{section}
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\theHsection}{SI.\arabic{section}}
+\renewcommand{\theHequation}{SI.\arabic{section}.\arabic{equation}}
+\renewcommand{\theHfigure}{SI.\arabic{section}.\arabic{figure}}
+\renewcommand{\theHtable}{SI.\arabic{section}.\arabic{table}}
+\newcommand{\asec}[1]{Section~\ref{#1}}\newcommand{\aeq}[1]{Eq.~(\ref{#1})}\newcommand{\aeqs}[2]{Eqs.~(\ref{#1}) and (\ref{#2})}\newcommand{\afig}[1]{Fig.~\ref{#1}}% numbers of the article, taken from its labels
+\crefalias{section}{sinote}\crefalias{subsection}{sinote}\crefalias{equation}{siequation}\crefalias{figure}{sifigure}
+\renewcommand{\citenumfont}[1]{S#1}
+\renewcommand{\bibnumfmt}[1]{[S#1]}
+\titleformat*{\section}{\Large\bfseries}
+\titleformat*{\subsection}{\large\bfseries}
+\titlespacing*{\section}{0pt}{3.5ex plus 1ex minus .2ex}{2.3ex plus .2ex}
+\titlespacing*{\subsection}{0pt}{3.25ex plus 1ex minus .2ex}{1.5ex plus .2ex}
+\addtocontents{toc}{\protect\setcounter{tocdepth}{2}}
+
+\begin{center}
+{\Large\bfseries Supplementary Information\par}
+\vspace{0.6em}
+{\large\bfseries \articletitle\par}
+\vspace{0.6em}
+{\small December 2026}
+\end{center}
+\vspace{0.4em}
+
+\noindent This Supplementary Information contains the full account of the work that the article summarises. It is organised in eleven notes, S1 to S11, grouped in five parts by subject. Each note begins with a line that names the part of the article it supports, and \cref{tab:simap} lists the notes and their subsections with the section, the equations and the figure of the article to which it belongs. Sections, equations and figures of the article are cited with plain numbers (\asec{m:equations}, \aeq{m:eq:jump}, \afig{m:fig:fields}). Notes, equations, figures, tables and references of this document carry the prefix S. The symbols are those of the article, and they are defined in \cref{sec:nomenclature} or, for the control-volume model, in \cref{tab:cvsymbols}, with one difference: the potential $\Phi_f$ of \aeq{m:eq:velocity} of the article is written out as $\Phi+(f-1)R$ in \cref{eq:velocity}.
+
+{\small\renewcommand{\thetable}{S0}\renewcommand{\theHtable}{SI.0}
+\setlength{\LTleft}{0pt}\setlength{\LTright}{0pt}\setlength{\LTcapwidth}{\textwidth}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.105\textwidth}>{\raggedright\arraybackslash}p{0.45\textwidth}>{\raggedright\arraybackslash}p{0.375\textwidth}@{}}
+\caption{Map of the Supplementary Information: the content of each note and the part of the article it supports.}\label{tab:simap}\\
+\toprule
+Note & Content & Supports (in the article) \\
+\midrule
+\endfirsthead
+\toprule
+Note & Content & Supports (in the article) \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\multicolumn{3}{@{}l}{\textbf{Part A. Problem, experiment and data}} \\*
+\ref{sec:problem} & Extended problem statement: background, the five questions, the approach & \asec{m:intro} (Introduction), \asec{m:problem} \\
+\ref{sec:experiment} & The experiment: channel, calibration, the twelve frames, conditions as recorded and as used, fluid properties & \asec{m:problem}, \afig{m:fig:frames}; \asec{m:equations} (inferred heat flux in \aeq{m:eq:energy}) \\
+\ref{sec:outline} & From images to the bubble outline, and what the outline assumes & \asec{m:problem}, \afig{m:fig:frames} \\
+\ref{sec:kinematics} & Observed motion: geometry of the outline in every frame, nose speed, growth rate, thinning of the body & \asec{m:problem}; inputs of \asec{m:backflow} and \asec{m:cvevent} \\
+\ref{sec:domain} & Computational domain, boundary conditions, start-up frames before the first image & \asec{m:method} (start-up outlines, boundary conditions) \\
+\addlinespace
+\multicolumn{3}{@{}l}{\textbf{Part B. Model and method}} \\*
+\ref{sec:general} & General two-phase formulation and jump conditions & \asec{m:equations} \\
+\ref{sec:scales} & Scales, dimensionless groups and the simplifications they justify & \asec{m:equations} \\
+\ref{sec:momentum} & Depth-averaged flow of the liquid and the limits of the depth average & \asec{m:equations}, \aeqs{m:eq:cont}{m:eq:mom} \\
+\ref{sec:continuity} & Mass conservation as a kinematic identity; the inflow factor & \asec{m:equations}, \aeq{m:eq:flux} \\
+\ref{sec:energy} & Energy equation of the liquid and its limits & \asec{m:equations}, \aeq{m:eq:energy} \\
+\ref{sec:evaporation} & Evaporation, the film under the bubble and the growth law & \asec{m:equations} \\
+\ref{sec:interface} & Conditions on the outline; the two-curvature rule & \asec{m:equations}, \aeqs{m:eq:kin}{m:eq:jump} \\
+\ref{sec:depthshare} & The mismatch of the pressure jump: root law, drained part, kept part & \asec{m:equations}, \aeq{m:eq:split} \\
+\ref{sec:assumptions} & Summary of the model and of its assumptions & \asec{m:equations} \\
+\ref{sec:inverse} & The inverse problem and the idea of the method & \asec{m:method} \\
+\ref{sec:networks} & Network representation & \asec{m:method} \\
+\ref{sec:hard} & Structure built into the solution: interface, symmetry, velocity, temperature & \asec{m:method}, \aeq{m:eq:velocity} \\
+\ref{sec:loss} & Loss function, causal weighting, the price of the drained part & \asec{m:method} \\
+\ref{sec:sampling}, \ref{sec:training} & Sampling and training procedure & \asec{m:method} \\
+\ref{sec:verifymethod} & How the solution is checked & \asec{m:method}, \asec{m:fields} \\
+\ref{app:repro}, \ref{app:details} & Computational settings, reproducibility and implementation details & \asec{m:method} \\
+\addlinespace
+\multicolumn{3}{@{}l}{\textbf{Part C. Results}} \\*
+\ref{sec:overview} & Overview of the reconstruction and the fitted unknowns & \asec{m:fields} \\
+\ref{sec:fields} & The reconstructed fields in all ten frames: pressure, velocity, temperature, vapour source & \asec{m:fields}, \afig{m:fig:fields} \\
+\ref{sec:verification} & How far the solution can be trusted: every check, with its failures & \asec{m:fields} \\
+\ref{app:audit}, \ref{app:tables} & Internal acceptance tests; momentum budget and heat balance & \asec{m:fields} \\
+\ref{sec:backflow} & Backflow of liquid beside the head: map, range, kinematics, dimensionless form & \asec{m:backflow}, \aeq{m:eq:lambda}, \afig{m:fig:threshold} \\
+\ref{si:cv:picture}, \ref{si:cv:balance} & Control-volume model: geometry, notation, assumptions (inflow free to change in time), mass balance with a moving face & \asec{m:cvshape} \\
+\ref{si:cv:shape}, \ref{si:cv:length} & Shape factor; taper, necking and head widening; equation for the length of the bubble; the transfer rate through the vapour production and its relation to the split of \cref{sec:backflow} & \asec{m:cvshape}, \aeqs{m:eq:cvterms}{m:eq:cvlength}, \aeq{m:eq:cvsplit}, \afig{m:fig:cvmodel}a \\
+\ref{si:cv:vapour}, \ref{si:cv:onset} & Vapour production; steady-shape criterion, onset length and boiling-number threshold & \asec{m:cvshape}, \aeqs{m:eq:cvpi}{m:eq:cvonset} \\
+\ref{si:cv:evaluation}, \ref{si:cv:limits} & Evaluation of the model on the traced outlines: tables, necking at fixed sections, sensitivity to the cross-section, comparison with the reconstruction, limits & \asec{m:cvevent}, \afig{m:fig:cvmodel}b to d \\
+\ref{sec:nosepressure} & From the flow past the head to pressure & \asec{m:forces} \\
+\ref{sec:forces} & Forces on the interface, the rebuilt bubble in all ten frames, the root law & \asec{m:forces}, \afig{m:fig:forces} \\
+\ref{sec:forecast} & Forecasting the outline from its history & \asec{m:forecast} \\
+\addlinespace
+\multicolumn{3}{@{}l}{\textbf{Part D. Discussion}} \\*
+\ref{si:findings} & Full statement of the findings & Sections~\ref{m:results}, \ref{m:cvmodel} and \ref{m:conclusions} \\
+\ref{si:discussion} & Extended discussion, limitations and outlook & \asec{m:discussion}, \asec{m:conclusions} \\
+\addlinespace
+\multicolumn{3}{@{}l}{\textbf{Part E. Reference material}} \\*
+\ref{sec:nomenclature} & Nomenclature & all sections \\
+ & Supplementary references & all notes \\
+\end{longtable}
+\addtocounter{table}{-1}}
+
+\tableofcontents
+
+% =====================================================================================================
+\SIpart{A}{Problem, experiment and data}
+
+\SInote{Extended problem statement}
+\label{sec:problem}
+\supports{\asec{m:intro} (Introduction) and \asec{m:problem} (Problem definition) of the article. This note lists the five questions that the work answers and states the approach.}
+\input{si_problem}
+
+\SInote{Physical setting: experiment, geometry, conditions and observed motion}
+\label{sec:setup}
+\supports{\asec{m:problem} (Problem definition) and \afig{m:fig:frames} of the article, the inferred floor heat flux of \aeq{m:eq:energy} in \asec{m:equations}, and the start-up outlines named in \asec{m:method}. The observed motion of \cref{sec:kinematics} is also the input of the backflow analysis of \asec{m:backflow}.}
+\input{si_setup}
+
+% =====================================================================================================
+\SIpart{B}{Model and method}
+
+\SInote{Governing equations}
+\label{sec:equations}
+\supports{\asec{m:equations} (Depth-averaged model) of the article. Eqs.~(\ref{m:eq:cont}) to (\ref{m:eq:energy}) of the article are derived in \cref{sec:momentum,sec:energy}, \aeqs{m:eq:kin}{m:eq:jump} in \cref{sec:interface}, \aeq{m:eq:flux} in \cref{sec:continuity}, and the split of \aeq{m:eq:split} is defined in \cref{sec:depthshare}.}
+\input{si_equations}
+
+\SInote{Method: a physics-informed neural network with the kinematics built in}
+\label{sec:method}
+\supports{\asec{m:method} of the article. The velocity construction of \aeq{m:eq:velocity} is given in full in \cref{sec:hard}, where the potential $\Phi_f$ of the article is written out as $\Phi+(f-1)R$, and the loss function in \cref{sec:loss}. The settings and details needed to reproduce the computation are in \cref{app:repro,app:details}.}
+\input{si_method}
+
+% =====================================================================================================
+\SIpart{C}{Results}
+
+\SInote{The reconstructed fields and their verification}
+\label{si:fields}
+\supports{\asec{m:fields} and \afig{m:fig:fields} of the article. This note shows the fields in all ten frames, reports every check of the solution, and lists the internal acceptance tests that are not passed.}
+\input{si_fields}
+
+\SInote{Backflow of liquid beside the head}
+\label{sec:backflow}
+\supports{\asec{m:backflow}, \aeq{m:eq:lambda} and \afig{m:fig:threshold} of the article. This note adds the reconstructed velocity around the head, the map of the backflow in position and time, the robustness of the critical inflow, a split of the critical inflow in terms of the blockage averaged over the bubble and its relation to the split of the control-volume model, and the dimensionless form of the criterion with the backflow number $\Lambda$.}
+\input{si_backflow}
+
+\SInote{Control-volume model of the backflow: derivation and evaluation on the traced outlines}
+\label{si:cvmodel}
+\supports{\asec{m:cvmodel} of the article, Eqs.~(\ref{m:eq:cvterms}) to (\ref{m:eq:cvonset}) and \afig{m:fig:cvmodel}. This note gives the full derivation of the model for an inflow that may change in time, the identity of \aeq{m:eq:cvsplit} that links its split to that of \cref{sec:backflow}, its closures for the vapour production, the steady-shape limit with the boiling-number threshold, and the evaluation on the traced outlines with tables, the test of the necking at fixed sections, the sensitivity to the assumed vapour cross-section and the comparison with the reconstruction.}
+\input{cv_model_note}
+
+\SInote{Pressure at the nose and the force balance on the interface}
+\label{si:forces}
+\supports{\asec{m:forces} and \afig{m:fig:forces} of the article. This note gives the pressure at the nose frame by frame, the pressure balance along the edge, the root law, and the rebuilt bubble in all ten frames.}
+\input{si_forces}
+
+\SInote{Forecasting the outline from its history}
+\label{sec:forecast}
+\supports{\asec{m:forecast} of the article.}
+\input{si_forecast}
+
+% =====================================================================================================
+\SIpart{D}{Discussion}
+
+\SInote{Findings, extended discussion, limitations and outlook}
+\label{sec:conclusion}
+\supports{\asec{m:discussion} (Discussion) and \asec{m:conclusions} (Conclusions) of the article.}
+\input{si_discussion}
+
+% =====================================================================================================
+\SIpart{E}{Reference material}
+
+\SInote{Nomenclature}
+\label{sec:nomenclature}
+\supports{All sections of the article and all notes of this document.}
+\input{si_nomenclature}
+
+\FloatBarrier
+\renewcommand{\bibsection}{\section*{Supplementary references}\phantomsection\addcontentsline{toc}{section}{Supplementary references}}
+\bibliographystyleS{unsrtnat}
+\bibliographyS{refs_si,refs_si_extra}

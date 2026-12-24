@@ -257,11 +257,11 @@ def test_wetting_groups_tolerate_a_pre_wetting_config_snapshot():
 
 # --- T2 (R0): the receding Bretherton branch ----------------------------------
 #
-# A rear/receding cap is FLATTER than static -- kappa R = 1 + beta (3Ca)^{2/3}
-# with beta_rear = -1.13 (Bretherton 1961; Balestra, Zhu & Gallaire 2018; the
-# coefficient as quoted by Lu et al. 2007) -- and until now the model clamped
-# every receding section to the static 2/H*. At our Ca that is an O(10%)
-# curvature overstatement on exactly the receding root body.
+# A rear/receding cap is FLATTER than static -- kappa R = 1 - beta Ca^{2/3}
+# with beta = 1.13, a coefficient of Ca^{2/3} itself (not of (3Ca)^{2/3}) --
+# and until now the model clamped every receding section to the static 2/H*.
+# At our Ca that is a 5% curvature overstatement on exactly the receding root
+# body.
 
 
 def _groups_fc72() -> dict:
@@ -291,9 +291,19 @@ def test_receding_sections_read_below_static_advancing_unchanged():
     # Receding samples: strictly below static, monotone in the receding speed.
     assert float(off[0]) == pytest.approx(static)  # the old clamp-to-static
     assert float(on[0]) < float(on[1]) < static
-    # The predicted magnitude at our regime: ~10% below static at v_n = -1
-    # (1.13 * (3 * 0.0107)^{2/3} = 0.114).
-    assert 0.05 < 1.0 - float(on[0]) / static < 0.20
+    # The predicted magnitude at our regime: 5.5% below static at v_n = -1
+    # (1.13 * 0.0107^{2/3} = 0.055).
+    assert 1.0 - float(on[0]) / static == pytest.approx(
+        1.13 * groups["Ca"] ** (2.0 / 3.0), rel=1e-5
+    )
+
+
+def test_the_receding_coefficient_multiplies_the_capillary_number_itself():
+    """1.13 is the coefficient of Ca^{2/3}. Scaling it by 3^{2/3} a second time,
+    as if it belonged to (3Ca)^{2/3}, made the receding reduction 2.08x too large."""
+    from naviernet.physics.residuals import BRETHERTON_RECEDING_COEFF
+
+    assert pytest.approx(1.13) == BRETHERTON_RECEDING_COEFF
 
 
 def test_a_fast_receding_section_floors_at_zero_not_negative():

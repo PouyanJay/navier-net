@@ -86,6 +86,7 @@ const DETAIL = {
     ghost_seed_um: 150,
     ghost_shape: "similar",
     ghost_growth: "parabola",
+    outlet_extension_um: 0,
     dT_ref_K: null,
   },
 };
@@ -1636,6 +1637,7 @@ describe("new series conditions", () => {
         ghost_seed_um: 150,
         ghost_shape: "similar",
         ghost_growth: "parabola",
+        outlet_extension_um: 0,
       },
     ]);
   });

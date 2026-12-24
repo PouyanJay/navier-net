@@ -1,0 +1,105 @@
+{
+  "v": 5,
+  "attachments": {},
+  "cover": "cover",
+  "createdOnFiles": {
+    "at": "2026-12-20T20:12:14Z",
+    "v": 1
+  },
+  "designSystems": [],
+  "faces": {
+    "inter": {
+      "family": "Inter",
+      "href": "https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap"
+    },
+    "space-grotesk": {
+      "family": "Space Grotesk",
+      "href": "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&display=swap"
+    },
+    "stix-two-text": {
+      "family": "STIX Two Text",
+      "href": "https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,600&display=swap"
+    }
+  },
+  "format": {
+    "shared": [
+      "project/deck.css"
+    ],
+    "v": 1
+  },
+  "lists": "css",
+  "order": [
+    "cover",
+    "ov-360",
+    "d-why",
+    "why-where",
+    "why-film",
+    "why-question",
+    "why-hidden",
+    "d-problem",
+    "pb-setup",
+    "pb-system",
+    "pb-3d",
+    "pb-frames",
+    "pb-anatomy",
+    "pb-known",
+    "d-method",
+    "me-model",
+    "me-edge",
+    "me-pinn",
+    "me-builtin",
+    "me-loop",
+    "me-decisions",
+    "me-predict",
+    "d-results",
+    "re-fields",
+    "re-statement",
+    "re-backflow",
+    "re-mass",
+    "re-critical",
+    "re-forces",
+    "re-trust",
+    "d-model",
+    "mo-idea",
+    "mo-terms",
+    "mo-shape",
+    "mo-split",
+    "mo-compare",
+    "mo-pinch",
+    "mo-supply",
+    "mo-inlet",
+    "mo-predict",
+    "cl-conclusions"
+  ],
+  "sections": {
+    "close": {
+      "description": "Conclusions.",
+      "start": "cl-conclusions"
+    },
+    "intro": {
+      "description": "The title of the paper and a one-slide summary of its contributions.",
+      "start": "cover"
+    },
+    "method": {
+      "description": "The governing equations, the neural network, and the decisions that make it work.",
+      "start": "d-method"
+    },
+    "model": {
+      "description": "The control-volume model of the flow reversal and its reading as the start of pinch-off.",
+      "start": "d-model"
+    },
+    "problem": {
+      "description": "The experiment, what was measured, and the exact problem that was solved.",
+      "start": "d-problem"
+    },
+    "results": {
+      "description": "The contributions of the paper and what the reconstruction shows.",
+      "start": "d-results"
+    },
+    "why": {
+      "description": "Why the liquid beside a confined bubble matters, and what is not known about it.",
+      "start": "d-why"
+    }
+  },
+  "title": "Hidden flow reversal around a growing confined bubble"
+}

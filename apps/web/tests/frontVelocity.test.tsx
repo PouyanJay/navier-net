@@ -286,15 +286,18 @@ describe("FrontVelocityTab", () => {
     expect(
       await screen.findByText("Normal speed along the front"),
     ).toBeInTheDocument();
-    const labels = [...container.querySelectorAll(".chart-band-label")].map(
-      (node) => node.textContent,
-    );
-    expect(labels).toEqual([
-      "root cap",
-      "upper body",
-      "nose cap",
-      "lower body",
-    ]);
+    // The chart draws after the heading renders, so wait for the bands.
+    await waitFor(() => {
+      const labels = [...container.querySelectorAll(".chart-band-label")].map(
+        (node) => node.textContent,
+      );
+      expect(labels).toEqual([
+        "root cap",
+        "upper body",
+        "nose cap",
+        "lower body",
+      ]);
+    });
   });
 
   it("marks the nose cap as a span the measurement deliberately omits", async () => {
@@ -308,8 +311,11 @@ describe("FrontVelocityTab", () => {
     );
     await screen.findByText("Normal speed along the front");
 
-    // Exactly one band is muted, and it is the one the report flagged.
-    expect(container.querySelectorAll(".chart-band.muted")).toHaveLength(1);
+    // Exactly one band is muted, and it is the one the report flagged. The
+    // chart draws after the heading renders, so wait for the bands.
+    await waitFor(() =>
+      expect(container.querySelectorAll(".chart-band.muted")).toHaveLength(1),
+    );
     expect(
       screen.getByText(/level-set estimate is first-order/),
     ).toBeInTheDocument();

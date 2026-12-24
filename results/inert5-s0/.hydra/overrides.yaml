@@ -1,0 +1,12 @@
+- paths.root=/root/navier-net
+- dataset=Series-1-w300
+- experiment=trusted_w300
+- model=trusted
+- training=trusted
+- run_name=inert5-s0
+- training.seed=0
+- training.device=cuda
+- training.checkpoint_every=1000
+- model.momentum_inertia=true
+- training.wall_weight_after_freeze=50.0
+- stage=evaluate

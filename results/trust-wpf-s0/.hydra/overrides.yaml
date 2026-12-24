@@ -1,0 +1,9 @@
+- paths.root=/root/navier-net
+- dataset=Series-1-w300
+- experiment=trusted_w300
+- model=trusted
+- training=trusted
+- run_name=trust-wpf-s0
+- training.seed=0
+- training.device=cuda
+- stage=train

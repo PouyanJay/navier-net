@@ -1,0 +1,10 @@
+[2026-10-16 08:51:06,553][__main__][INFO] - run_name=wpf5-check dataset=Series-1-w300 stage=evaluate
+[2026-10-16 08:51:06,554][__main__][INFO] - output dir: ./outputs/wpf5-check
+[2026-10-16 08:51:06,556][naviernet.pipeline][INFO] - === stage: evaluate ===
+[2026-10-16 08:51:06,633][naviernet.training][INFO] - front geometry on: root (x*=0.7725, y*=0.5028), nose from x*=2.6713 at rate 0.887, w0=0.4691
+[2026-10-16 08:51:06,946][naviernet.evaluation][INFO] - trajectory written to ./outputs/wpf5-check/trajectory.json
+[2026-10-16 08:51:07,478][naviernet.front_kinematics][INFO] - front-velocity report written to ./outputs/wpf5-check/front_velocity.json
+[2026-10-16 08:51:07,567][naviernet.evaluation][INFO] - IoU per frame: {1: 0.927, 2: 0.945, 3: 0.962, 4: 0.965, 5: 0.971, 6: 0.956, 7: 0.968, 8: 0.968, 9: 0.96, 10: 0.925}
+[2026-10-16 08:51:07,567][naviernet.evaluation][INFO] - inferred nose speed: 176 mm/s
+[2026-10-16 08:51:07,568][naviernet.evaluation][INFO] - metrics written to ./outputs/wpf5-check/metrics.json
+[2026-10-16 08:51:11,778][naviernet.audit][INFO] - audit: outline=pass(0.925) nose=FAIL(0.112) outline_drop=pass(0.0416) mirror=FAIL(0.929) residuals=FAIL(1.04) flux=FAIL(0.304) heat=FAIL(0.493)

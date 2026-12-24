@@ -1,0 +1,22 @@
+[2026-08-08 00:38:27,431][naviernet.cli][INFO] - run_name=film-capfree-s2 dataset=Series-1 stage=train
+[2026-08-08 00:38:27,431][naviernet.cli][INFO] - output dir: ~/Developer/personal/naviernet-film-bench/outputs/film-capfree-s2
+[2026-08-08 00:38:27,434][naviernet.pipeline][INFO] - === stage: train ===
+[2026-08-08 00:38:27,465][naviernet.training][INFO] - front geometry on: root (x*=0.7493, y*=0.4877), nose from x*=2.5912 at rate 0.860, w0=0.4550
+[2026-08-08 00:38:27,914][naviernet.training][INFO] - training steps 1-3000 on cpu
+[2026-08-08 00:38:29,096][naviernet.training][INFO] - step     1 | lr=2.00e-03 | data=1.72e-01 vof=5.94e-01 div=6.22e-03 src=6.67e-04 bc=7.81e-02 darcy=7.49e-04 kinematic=4.36e-02 laplace=4.20e+00 film=1.33e-04 film_depletion=7.09e-05 energy=6.25e-01 film_source=8.78e+00
+[2026-08-08 00:49:46,251][naviernet.training][INFO] - step  1000 | lr=1.00e-03 | data=1.80e-03 vof=3.38e-03 div=1.25e-03 src=1.72e-02 bc=6.49e-04 darcy=9.44e-03 kinematic=1.00e-04 laplace=5.24e+00 film=6.78e-05 film_depletion=7.09e-05 energy=1.09e+00 film_source=4.12e+00
+[2026-08-08 00:55:25,484][naviernet.training][INFO] - step  1500 | rebalanced weights: data=10 vof=2.07 div=1.21 src=0.1 bc=5.18 darcy=1.32 kinematic=16.2 laplace=1 film=1 film_depletion=1 energy=0.537 film_source=1
+[2026-08-08 00:55:26,168][naviernet.training][INFO] - step  1501 | Stage-B physics engaged (darcy, kinematic, laplace, film, film_depletion, energy, film_source)
+[2026-08-08 01:01:09,256][naviernet.training][INFO] - step  2000 | lr=5.00e-04 | data=2.41e-03 vof=1.88e-02 div=5.28e-01 src=1.90e-01 bc=3.98e-04 darcy=4.68e+00 kinematic=1.88e-03 laplace=3.19e-02 film=1.58e-05 film_depletion=1.66e-05 energy=3.00e-01 film_source=1.15e+00
+[2026-08-08 01:12:40,922][naviernet.training][INFO] - step  3000 | rebalanced weights: data=10 vof=0.925 div=0.532 src=0.1 bc=8.81 darcy=0.502 kinematic=6.09 laplace=1 film=1 film_depletion=1 energy=0.615 film_source=1
+[2026-08-08 01:12:41,449][naviernet.training][INFO] - step  3000 | lr=2.50e-04 | data=2.35e-03 vof=3.01e-02 div=6.44e-01 src=2.08e-01 bc=4.78e-04 darcy=7.85e+00 kinematic=2.30e-03 laplace=3.06e-02 film=1.01e-05 film_depletion=9.17e-06 energy=3.57e-01 film_source=9.54e-01
+[2026-08-08 01:12:41,466][naviernet.training][INFO] - checkpoint written to ~/Developer/personal/naviernet-film-bench/outputs/film-capfree-s2/checkpoints/ckpt.pt (3000 steps total)
+[2026-08-08 01:12:43,287][naviernet.cli][INFO] - run_name=film-capfree-s2 dataset=Series-1 stage=evaluate
+[2026-08-08 01:12:43,287][naviernet.cli][INFO] - output dir: ~/Developer/personal/naviernet-film-bench/outputs/film-capfree-s2
+[2026-08-08 01:12:43,289][naviernet.pipeline][INFO] - === stage: evaluate ===
+[2026-08-08 01:12:43,331][naviernet.training][INFO] - front geometry on: root (x*=0.7493, y*=0.4877), nose from x*=2.5912 at rate 0.860, w0=0.4550
+[2026-08-08 01:12:43,835][naviernet.evaluation][INFO] - trajectory written to ~/Developer/personal/naviernet-film-bench/outputs/film-capfree-s2/trajectory.json
+[2026-08-08 01:12:44,502][naviernet.front_kinematics][INFO] - front-velocity report written to ~/Developer/personal/naviernet-film-bench/outputs/film-capfree-s2/front_velocity.json
+[2026-08-08 01:12:44,627][naviernet.evaluation][INFO] - IoU per frame: {1: 0.923, 2: 0.942, 3: 0.953, 4: 0.964, 5: 0.958, 6: 0.953, 7: 0.947, 8: 0.954, 9: 0.95, 10: 0.911, 11: 0.837}
+[2026-08-08 01:12:44,627][naviernet.evaluation][INFO] - inferred nose speed: 170 mm/s
+[2026-08-08 01:12:44,628][naviernet.evaluation][INFO] - metrics written to ~/Developer/personal/naviernet-film-bench/outputs/film-capfree-s2/metrics.json

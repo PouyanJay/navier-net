@@ -1,0 +1,135 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype}
+\usepackage{amsmath}
+\usepackage{bm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{multicol}
+\usepackage{siunitx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,decorations.pathreplacing,decorations.pathmorphing,patterns,shapes.geometric,fit,backgrounds}
+\usepackage{pdflscape}
+\usepackage{afterpage}
+\usepackage{float}
+\usepackage{placeins}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[resetlabels]{multibib}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+
+\newcites{S}{Supplementary references}
+\crefname{equation}{Eq.}{Eqs.}\Crefname{equation}{Equation}{Equations}
+\crefname{figure}{Fig.}{Figs.}\Crefname{figure}{Figure}{Figures}
+\crefname{siequation}{Equation}{Equations}\Crefname{siequation}{Equation}{Equations}
+\creflabelformat{siequation}{#2\textup{(#1)}#3}
+\crefname{sifigure}{Figure}{Figures}\Crefname{sifigure}{Figure}{Figures}
+\crefname{sinote}{Note}{Notes}\Crefname{sinote}{Note}{Notes}
+
+\graphicspath{{../figs/}}
+\sisetup{mode=math,per-mode=symbol,separate-uncertainty=true,range-phrase={ to },range-units=single,retain-explicit-plus=true}
+\captionsetup{font=small,labelfont=bf,width=0.94\textwidth}
+\renewcommand{\topfraction}{0.9}\renewcommand{\bottomfraction}{0.8}\renewcommand{\textfraction}{0.08}\renewcommand{\floatpagefraction}{0.75}
+\setcounter{topnumber}{3}\setcounter{bottomnumber}{2}\setcounter{totalnumber}{5}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{1.2em}
+
+% ---- notation (the same as in the full report)
+\newcommand{\vect}[1]{\bm{#1}}
+\newcommand{\uu}{\vect{u}}
+\newcommand{\nn}{\vect{n}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\pd}[2]{\frac{\partial #1}{\partial #2}}
+\newcommand{\Tsat}{T_{\mathrm{sat}}}
+\newcommand{\Qin}{Q_{\mathrm{in}}}
+\newcommand{\Uin}{U_{\mathrm{in}}}
+\newcommand{\Un}{U_{\mathrm{n}}}
+\newcommand{\Ua}{U_{\mathrm{a}}}
+\newcommand{\hlv}{h_{lv}}
+\newcommand{\kpar}{\kappa_{\parallel}}
+\newcommand{\Rey}{\mathit{Re}}
+\newcommand{\Web}{\mathit{We}}
+\newcommand{\Capn}{\mathit{Ca}}
+\newcommand{\Pen}{\mathit{Pe}}
+\newcommand{\Pran}{\mathit{Pr}}
+\newcommand{\Jak}{\mathit{Ja}}
+\newcommand{\Bon}{\mathit{Bo}}
+\newcommand{\um}{\si{\micro\metre}}
+\newcommand{\mlh}{\si{\milli\litre\per\hour}}
+
+% ---- article and supplement
+\newcommand{\articletitle}{Uncovering hidden flow reversal in the liquid film around a growing confined bubble}
+% one entry of the nomenclature of the article, and the heading of a group of entries
+\newlength{\nomwidth}\setlength{\nomwidth}{28pt}
+\newcommand{\nom}[2]{\par{\interlinepenalty=10000\noindent\hangindent=\nomwidth\hangafter=1\makebox[\nomwidth][l]{#1}#2\par}}
+% rows of a table read from a file (the primitive \input, so that a rule may follow the last row)
+\makeatletter\newcommand*{\tabinput}[1]{\@@input #1.tex }\makeatother
+\newcommand{\nomhead}[1]{\par\vspace{0.25em}\noindent\textit{#1}\par\nopagebreak}
+\newcommand{\note}[1]{Note~\ref{#1}}
+\newcommand{\notes}[2]{Notes~\ref{#1} and~\ref{#2}}
+% a part of the supplement: one category of notes
+\newcommand{\SIpart}[2]{%
+  \clearpage
+  \phantomsection\addcontentsline{toc}{part}{Part #1.\quad #2}%
+  \noindent\rule{\textwidth}{0.8pt}\par\vspace{0.35em}
+  \noindent{\Large\bfseries Part #1\quad #2}\par\vspace{0.1em}
+  \noindent\rule{\textwidth}{0.8pt}\par\vspace{0.6em}}
+% the line under the title of a note that names the part of the article it supports
+\newcommand{\supports}[1]{%
+  \par\noindent\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\small\textbf{Supports:} #1}}\par\medskip}
+\newcommand{\SInote}{\FloatBarrier\section}
+
+% room for the numbers S1, S2.1, ... in the table of contents of the supplement
+\makeatletter
+\renewcommand*\l@section[2]{\ifnum\c@tocdepth>\z@\addpenalty\@secpenalty\addvspace{1.0em \@plus\p@}\setlength\@tempdima{2.4em}\begingroup\parindent\z@\rightskip\@pnumwidth\parfillskip-\@pnumwidth\leavevmode\bfseries\advance\leftskip\@tempdima\hskip-\leftskip #1\nobreak\hfil\nobreak\hb@xt@\@pnumwidth{\hss #2\kern-\p@\kern\p@}\par\endgroup\fi}
+\renewcommand*\l@subsection{\@dottedtocline{2}{2.4em}{2.6em}}
+\makeatother
+
+\begin{document}
+\addtocontents{toc}{\protect\setcounter{tocdepth}{-1}}
+
+% =====================================================================================================
+%  ARTICLE
+% =====================================================================================================
+% The article is set in 10 pt. The supplement keeps the 11 pt of the full report.
+\begingroup
+\renewcommand{\normalsize}{\fontsize{10}{12}\selectfont
+  \abovedisplayskip 6pt plus 2pt minus 3pt \belowdisplayskip \abovedisplayskip
+  \abovedisplayshortskip 0pt plus 2pt \belowdisplayshortskip 4pt plus 2pt minus 2pt}
+\renewcommand{\small}{\fontsize{9}{10.8}\selectfont}
+\renewcommand{\footnotesize}{\fontsize{8}{9.6}\selectfont}
+\renewcommand{\large}{\fontsize{11}{13.2}\selectfont}
+\renewcommand{\Large}{\fontsize{13.5}{16}\selectfont}
+\normalsize
+\setlength{\parskip}{0.12em}
+\setlength{\textfloatsep}{10pt plus 2pt minus 3pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{4pt}
+\titlespacing*{\section}{0pt}{1.1ex plus 0.4ex minus 0.2ex}{0.4ex plus 0.1ex}
+\titlespacing*{\subsection}{0pt}{0.8ex plus 0.3ex minus 0.2ex}{0.25ex plus 0.1ex}
+\titleformat*{\section}{\large\bfseries}
+\titleformat*{\subsection}{\normalsize\bfseries}
+
+\input{main_text}
+\clearpage
+\endgroup
+
+% =====================================================================================================
+%  SUPPLEMENTARY INFORMATION
+% =====================================================================================================
+\clearpage
+\input{si_master}
+
+\end{document}

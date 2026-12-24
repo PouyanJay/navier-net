@@ -1,0 +1,13 @@
+- dataset=Series-1-w300
+- experiment=trusted_w300
+- model=trusted
+- training=trusted
+- run_name=exp-sym-oneway
+- training.seed=0
+- stage=train
+- training.steps=1500
+- training.lr=1e-3
+- training.lr_halflife=1000000
+- training.log_every=250
+- training.checkpoint_every=500
+- training.one_way_advection=true
